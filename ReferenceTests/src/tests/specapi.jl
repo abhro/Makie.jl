@@ -90,7 +90,7 @@ function Makie.convert_arguments(::Type{<:AbstractPlot}, obj::PlotGrid)
         S.Lines(1:4; linewidth = 5, color = Cycled(1)),
         S.Lines(2:5; linewidth = 7, color = Cycled(2)),
     ]
-    axes = [S.Axis(; plots = plots) for i in 1:obj.nplots[1], j in 1:obj.nplots[2]]
+    axes = [S.Axis(; plots) for i in 1:obj.nplots[1], j in 1:obj.nplots[2]]
     return S.GridLayout(axes)
 end
 

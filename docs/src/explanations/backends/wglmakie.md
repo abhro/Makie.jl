@@ -95,7 +95,7 @@ spinner = WGLMakie.CircleSpinner(;
     background_color = "rgba(1, 0, 0, 0.9)",    # color of the background circle
     duration = 1                                # rotation speed in seconds
 )
-WGLMakie.activate!(; spinner = spinner)
+WGLMakie.activate!(; spinner)
 ```
 
 #### Using a Custom Spinner

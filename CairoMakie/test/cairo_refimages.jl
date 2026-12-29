@@ -15,7 +15,7 @@ function build_poly_refimg(yscale; kwargs...)
     f = Figure()
 
     Label(f[1, 1], "outline based", tellwidth = false)
-    ax = Axis(f[2, 1], yscale = yscale)
+    ax = Axis(f[2, 1]; yscale)
     ps = [(1.0, 1.0), (2.0, 1.0), (1.5, 1.5), (2.0, 2.0), (1.0, 2.0)]
     poly!(ax, ps; kwargs...)
     p = poly!(ax, [ps, [p .+ (2, 0) for p in ps]]; kwargs...)
@@ -23,7 +23,7 @@ function build_poly_refimg(yscale; kwargs...)
     poly!(ax, Circle(Point2f(3, 1.5), 0.25); kwargs...)
 
     Label(f[1, 2], "Rect/BezierPath", tellwidth = false)
-    ax = Axis(f[2, 2], yscale = yscale)
+    ax = Axis(f[2, 2]; yscale)
     poly!(ax, Rect2f(0, 0.5, 1, 1); kwargs...)
     poly!(ax, [Rect2f(0, 2, 1, 1), Rect2f(0, 3, 1, 1)], strokewidth = 1; kwargs...)
     p = poly!(ax, to_bezier(ps); kwargs...)
@@ -32,7 +32,7 @@ function build_poly_refimg(yscale; kwargs...)
     # poly!(ax, [to_bezier([p .+ (2, 2) for p in ps]), to_bezier([p .+ (2, 4) for p in ps])])
 
     Label(f[1, 3], "Polygon", tellwidth = false)
-    ax = Axis(f[2, 3], yscale = yscale)
+    ax = Axis(f[2, 3]; yscale)
     ps = to_ndim.(Point2f, ps, 0)
     poly!(ax, Polygon(ps); kwargs...)
     polys = [Polygon(ps .+ Ref(Point2f(2, 0))), Polygon(ps .+ Ref(Point2f(3, 0)))]

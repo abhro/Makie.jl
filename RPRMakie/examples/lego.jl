@@ -34,12 +34,12 @@ function plot_part!(scene, parent, name::String)
     origin = get(origins, name, nothing)
     if !isnothing(origin)
         centered = m.position .- origin
-        m = GeometryBasics.Mesh(meta(centered; normals = m.normals), faces(m))
+        m = GeometryBasics.Mesh(meta(centered; m.normals), faces(m))
         translate!(trans, origin)
     else
         translate!(trans, -ptrans.translation[])
     end
-    return mesh!(scene, m; color = color, transformation = trans)
+    return mesh!(scene, m; color, transformation = trans)
 end
 
 function plot_lego_figure(s, floor = true)
@@ -69,7 +69,7 @@ lights = [
     EnvironmentLight(1.5, rotl90(load(assetpath("sunflowers_1k.hdr"))')),
     PointLight(Vec3f(50, 0, 200), RGBf(radiance, radiance, radiance * 1.1)),
 ]
-s = Scene(size = (500, 500), lights = lights)
+s = Scene(; size = (500, 500), lights)
 
 cam3d!(s)
 c = cameracontrols(s)

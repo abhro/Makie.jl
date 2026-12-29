@@ -450,8 +450,8 @@ end
             # text!(a, Point2f(6,6), text = "$space", align = (:right, :top), transformation = :nothing)
             scatter!(
                 a,
-                [scale * Point2f(cos(x), sin(x)) for x in range(0.2, 1.3, length = 11)],
-                transformation = transform, space = space
+                [scale * Point2f(cos(x), sin(x)) for x in range(0.2, 1.3, length = 11)];
+                transformation = transform, space
             )
         end
     end

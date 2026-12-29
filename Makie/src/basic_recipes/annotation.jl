@@ -238,16 +238,16 @@ function plot!(p::Annotation)
     txt = text!(
         p,
         p.target_positions;
-        text = p.text,
-        align = p.align,
+        p.text,
+        p.align,
         offset = zeros(Vec2f, length(p.target_positions[])),
         color = p.computed_textcolor,
-        font = p.font,
-        fonts = p.fonts,
-        fontsize = p.fontsize,
-        justification = p.justification,
-        lineheight = p.lineheight,
-        visible = p.visible,
+        p.font,
+        p.fonts,
+        p.fontsize,
+        p.justification,
+        p.lineheight,
+        p.visible,
     )
 
     # text bounding boxes per string, excluding `offsets` (including them here
@@ -310,7 +310,7 @@ function plot!(p::Annotation)
             args.screenpoints_label,
             args.text_bbs,
             Rect2d((0, 0), widths(args.viewport));
-            labelspace = args.labelspace,
+            args.labelspace,
             maxiter = ifelse(advance, args.__advance_optimization, args.maxiter),
             # start with zero offsets whenever text positions or texts change
             # basically, so solutions are not influenced by previous ones
@@ -1057,8 +1057,8 @@ function annotation_style_plotspecs(s::Ann.Styles.WithText, path::BezierPath, p1
         specs,
         PlotSpec(
             :PathText, path;
-            text = s.text, fontsize = s.fontsize, align = s.align,
-            offset = s.offset, color = textcolor, space = :pixel,
+            s.text, s.fontsize, s.align,
+            s.offset, color = textcolor, space = :pixel,
         ),
     )
     return specs

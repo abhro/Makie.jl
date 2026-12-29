@@ -173,7 +173,7 @@ const DATAINSPECTOR_CSS = DOM.span(
 
 function Bonito.jsrender(session::Session, tt::ToolTip)
     scene = tt.scene
-    popup = DOM.div("", class = tt.class)
+    popup = DOM.div(""; tt.class)
     Bonito.evaljs(
         session, js"""
             $(scene).then(scene => {

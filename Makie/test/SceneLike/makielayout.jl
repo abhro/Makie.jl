@@ -1034,7 +1034,7 @@ end
     # This aims to prevent an infinite loop in layouting, see #5939/#5950.
     fig = Figure()
     for (bbox, aspect) in ((BBox(0, 1, 0, 2), 2), (BBox(0, 2, 0, 1), 0.5))
-        ax = Axis(fig, bbox = bbox, aspect = AxisAspect(aspect))
+        ax = Axis(fig; bbox, aspect = AxisAspect(aspect))
         @test ax.scene.viewport[].widths == Vec2i(1, 1)
     end
 end

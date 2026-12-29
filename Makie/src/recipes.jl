@@ -662,7 +662,7 @@ function extract_attribute_metadata(arg)
         type = left.args[2]
     end
 
-    return (docs = docs, symbol = attr_symbol, type = type, default = default)
+    return (; docs, symbol = attr_symbol, type, default)
 end
 
 function expand_mixins(attrblock::Expr)

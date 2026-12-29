@@ -27,7 +27,7 @@ function initialize_block!(b::Button)
     map!((s, _...) -> to_color(bcolors[s][]), scene, bcolor, mousestate, values(bcolors)...)
 
     button = poly!(
-        subscene, roundedrectpoints, strokewidth = b.strokewidth, strokecolor = b.strokecolor,
+        subscene, roundedrectpoints; b.strokewidth, b.strokecolor,
         color = bcolor, inspectable = false
     )
 
@@ -36,7 +36,7 @@ function initialize_block!(b::Button)
     map!((s, _...) -> to_color(lcolors[s][]), scene, lcolor, mousestate, values(lcolors)...)
 
     labeltext = text!(
-        subscene, textpos, text = b.label, fontsize = b.fontsize, font = b.font,
+        subscene, textpos; text = b.label, b.fontsize, b.font,
         color = lcolor, align = (:center, :center), markerspace = :data, inspectable = false
     )
 

@@ -385,7 +385,7 @@ function Transformation(
         trans,
         origin
     )
-    connect!(transformation(parent), trans; connect_func = connect_func)
+    connect!(transformation(parent), trans; connect_func)
     return trans
 end
 

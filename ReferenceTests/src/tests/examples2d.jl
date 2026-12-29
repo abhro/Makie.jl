@@ -91,9 +91,9 @@ end
     color = [0.0, 0.0, 0.0, 0.0, -0.375, 0.0, 0.0, 0.0, 0.0]
 
     f = Figure()
-    poly(f[1, 1], coordinates, connectivity, color = color, strokecolor = (:black, 0.6), strokewidth = 4)
+    poly(f[1, 1], coordinates, connectivity; color, strokecolor = (:black, 0.6), strokewidth = 4)
 
-    a, meshplot = mesh(f[2, 1], coordinates, connectivity, color = color, shading = NoShading)
+    a, meshplot = mesh(f[2, 1], coordinates, connectivity; color, shading = NoShading)
     wireframe!(meshplot[1], color = (:black, 0.6), linewidth = 3)
 
     cat = loadasset("cat.obj")
@@ -134,7 +134,7 @@ end
     k = [2, 3, 1, 3]
     # indices interpreted as triangles (every 3 sequential indices)
     indices = [1, 2, 3, 1, 3, 4, 1, 4, 2, 2, 3, 4]
-    mesh(f[2, 1], x, y, z, indices, color = color)
+    mesh(f[2, 1], x, y, z, indices; color)
 
     ax, p = poly(f[2, 2], [Rect2f(0, 0, 1, 1)], color = :green, strokewidth = 50, strokecolor = :black)
     xlims!(ax, -0.5, 1.5)
@@ -491,7 +491,7 @@ end
     grp_dodge = [grp_dodge1; grp_dodge2][perm]
     grp_stack = [grp_stack1; grp_stack2][perm]
 
-    tbl = (; x = x, grp_dodge = grp_dodge, grp_stack = grp_stack, y = y)
+    tbl = (; x, grp_dodge, grp_stack, y)
 
     fig = Figure()
     ax = Axis(fig[1, 1])
@@ -520,20 +520,20 @@ end
         for (j, mspace) in enumerate(spaces)
             s = 1.5scales[i]
             mesh!(
-                ax, Rect2f(xs[i][i] - 2s, xs[i][j] - 2s, 4s, 4s), space = space,
+                ax, Rect2f(xs[i][i] - 2s, xs[i][j] - 2s, 4s, 4s); space,
                 shading = NoShading, color = :blue
             )
             lines!(
-                ax, Rect2f(xs[i][i] - 2s, xs[i][j] - 2s, 4s, 4s),
-                space = space, linewidth = 2, color = :red
+                ax, Rect2f(xs[i][i] - 2s, xs[i][j] - 2s, 4s, 4s);
+                space, linewidth = 2, color = :red
             )
             scatter!(
-                ax, Point2f(xs[i][i], xs[i][j]), color = :orange, marker = Circle,
-                markersize = 5scales[j], space = space, markerspace = mspace
+                ax, Point2f(xs[i][i], xs[i][j]); color = :orange, marker = Circle,
+                markersize = 5scales[j], space, markerspace = mspace
             )
             text!(
-                ax, "$space\n$mspace", position = Point2f(xs[i][i], xs[i][j]),
-                fontsize = scales[j], space = space, markerspace = mspace,
+                ax, "$space\n$mspace"; position = Point2f(xs[i][i], xs[i][j]),
+                fontsize = scales[j], space, markerspace = mspace,
                 align = (:center, :center), color = :black
             )
         end
@@ -566,20 +566,20 @@ end
         for (j, mspace) in enumerate(spaces)
             s = 1.5scales[i]
             mesh!(
-                ax, Rect2f(xs[i][i] - 2s, xs[i][j] - 2s, 4s, 4s), space = space,
+                ax, Rect2f(xs[i][i] - 2s, xs[i][j] - 2s, 4s, 4s); space,
                 shading = NoShading, color = :blue
             )
             lines!(
-                ax, Rect2f(xs[i][i] - 2s, xs[i][j] - 2s, 4s, 4s),
-                space = space, linewidth = 2, color = :red
+                ax, Rect2f(xs[i][i] - 2s, xs[i][j] - 2s, 4s, 4s);
+                space, linewidth = 2, color = :red
             )
             scatter!(
-                ax, Point2f(xs[i][i], xs[i][j]), color = :orange, marker = Circle,
-                markersize = 5scales[j], space = space, markerspace = mspace
+                ax, Point2f(xs[i][i], xs[i][j]); color = :orange, marker = Circle,
+                markersize = 5scales[j], space, markerspace = mspace
             )
             text!(
-                ax, "$space\n$mspace", position = Point2f(xs[i][i], xs[i][j]),
-                fontsize = scales[j], space = space, markerspace = mspace,
+                ax, "$space\n$mspace"; position = Point2f(xs[i][i], xs[i][j]),
+                fontsize = scales[j], space, markerspace = mspace,
                 align = (:center, :center), color = :black
             )
         end
@@ -617,7 +617,7 @@ end
     img2 = load(Makie.assetpath("doge.png"))
     images = [img, img2]
     markersize = map(img -> Vec2f(reverse(size(img) ./ 10)), images)
-    scatter!(2:-1:1, 1:2, marker = images, markersize = markersize)
+    scatter!(2:-1:1, 1:2; marker = images, markersize)
     current_figure()
 end
 
@@ -638,7 +638,7 @@ end
         img[end, ib] = 255 - v
     end
 
-    kw(p, interpolate) = (axis = (title = "$(p)(interpolate=$(interpolate))", aspect = DataAspect()), interpolate = interpolate, colormap = [:white, :black])
+    kw(p, interpolate) = (; axis = (title = "$(p)(interpolate=$(interpolate))", aspect = DataAspect()), interpolate, colormap = [:white, :black])
 
     for (i, p) in enumerate([heatmap, image])
         for (j, interpolate) in enumerate([true, false])
@@ -658,9 +658,9 @@ end
     for (i, cat) in enumerate(categorical)
         for (j, scale) in enumerate(scales)
             cg = if cat
-                cgrad(:viridis, 5; scale = scale, categorical = true)
+                cgrad(:viridis, 5; scale, categorical = true)
             else
-                cgrad(:viridis; scale = scale, categorical = nothing)
+                cgrad(:viridis; scale, categorical = nothing)
             end
             lines!(ax, Point2f.(LinRange(i + 0.1, i + 0.9, n), j); color = 1:n, colormap = cg, linewidth = 10)
         end
@@ -904,7 +904,7 @@ end
     triangulation = hcat(triangulation_inner, triangulation_outer)
 
     f, ax, _ = tricontourf(
-        x, y, z, triangulation = triangulation,
+        x, y, z; triangulation,
         axis = (; aspect = 1, title = "Manual triangulation")
     )
     scatter!(x, y, color = z, strokewidth = 1, strokecolor = :black)
@@ -928,7 +928,7 @@ end
     inner = [n:-1:1; n] # clockwise inner
     outer = [(n + 1):(2n); n + 1] # counter-clockwise outer
     boundary_nodes = [[outer], [inner]]
-    tri = triangulate([x'; y'], boundary_nodes = boundary_nodes)
+    tri = triangulate([x'; y']; boundary_nodes)
     f, ax, _ = tricontourf(tri, z)
     scatter!(x, y, color = z, strokewidth = 1, strokecolor = :black)
     f
@@ -965,7 +965,7 @@ end
     boundary_nodes, points = convert_boundary_points_to_indices(curves; existing_points = points)
     edges = Set(((1, 19), (19, 12), (46, 4), (45, 12)))
 
-    tri = triangulate(points; boundary_nodes = boundary_nodes, segments = edges, check_arguments = false)
+    tri = triangulate(points; boundary_nodes, segments = edges, check_arguments = false)
     z = [(x - 1) * (y + 1) for (x, y) in DelaunayTriangulation.each_point(tri)]
     f, ax, _ = tricontourf(tri, z, levels = 30)
     f
@@ -980,7 +980,7 @@ end
         push!(xy, [[(cx[i] + 0.5cos(θ), 0.5sin(θ)) for θ in reverse(θ)]])
     end
     boundary_nodes, points = convert_boundary_points_to_indices(xy)
-    tri = triangulate(points; boundary_nodes = boundary_nodes, check_arguments = false)
+    tri = triangulate(points; boundary_nodes, check_arguments = false)
     z = [(x - 3 / 2)^2 + y^2 for (x, y) in DelaunayTriangulation.each_point(tri)]
 
     f, ax, tr = tricontourf(tri, z, colormap = :matter)
@@ -1103,7 +1103,7 @@ end
 
     # and now, we plot!
     fig, ax, srf = surface(xs, ys, fill(0.0f0, size(zs)); color = zs, shading = NoShading, axis = (; type = Axis, aspect = DataAspect()))
-    ctr = contour!(ax, xs, ys, zs; color = :orange, levels = levels, labels = true, labelfont = :bold, labelsize = 12)
+    ctr = contour!(ax, xs, ys, zs; color = :orange, levels, labels = true, labelfont = :bold, labelsize = 12)
 
     fig
 end
@@ -1117,7 +1117,7 @@ end
     zs = sqrt.(xs .^ 2 .+ (ys .- 10) .^ 2)
     levels = 0:4:20
     fig = Figure(size = (500, 600))
-    ax, ctr = contourf(fig[1, 1], xs, ys, zs; levels = levels)
+    ax, ctr = contourf(fig[1, 1], xs, ys, zs; levels)
 
     # contourf bug #3683 + clip planes
     x = y = LinRange(0, 1, 4)
@@ -1280,7 +1280,7 @@ end
 
     for (i, cellsize) in enumerate([0.1, 0.15, 0.2, 0.25])
         ax = Axis(f[fldmod1(i, 2)...], title = "cellsize = $cellsize", aspect = DataAspect())
-        hexbin!(ax, x, y, cellsize = cellsize)
+        hexbin!(ax, x, y; cellsize)
         wireframe!(ax, Rect2f(Point2f.(x, y)), color = :red)
         scatter!(ax, x, y, color = :red, markersize = 5)
     end
@@ -1296,7 +1296,7 @@ end
 
     for (i, threshold) in enumerate([1, 10, 100, 500])
         ax = Axis(f[fldmod1(i, 2)...], title = "threshold = $threshold", aspect = DataAspect())
-        hexbin!(ax, x, y, cellsize = 0.4, threshold = threshold)
+        hexbin!(ax, x, y; cellsize = 0.4, threshold)
     end
     f
 end
@@ -1687,7 +1687,7 @@ end
         (7.0, 7.8), (7.0, 7.4),
     ]
     boundary_nodes, points = convert_boundary_points_to_indices(curves; existing_points = points)
-    tri = triangulate(points; randomise = false, boundary_nodes = boundary_nodes, rng = RNG.STABLE_RNG)
+    tri = triangulate(points; randomise = false, boundary_nodes, rng = RNG.STABLE_RNG)
     fig, ax, sc = triplot(
         tri,
         show_points = true,
@@ -1741,7 +1741,7 @@ end
         cx += 3.0
     end
     boundary_nodes, points = convert_boundary_points_to_indices(xy)
-    tri = triangulate(points; boundary_nodes = boundary_nodes, check_arguments = false)
+    tri = triangulate(points; boundary_nodes, check_arguments = false)
     fig, ax, sc = triplot(tri, show_ghost_edges = true)
     fig
 end
@@ -1818,13 +1818,13 @@ end
     color = [:red, :blue, :green, :yellow, :cyan, :magenta, :black, :brown] # the polygon colors should not change even if some are not included (because they're outside of the box)
     fig = Figure()
     ax1 = Axis(fig[1, 1], title = "Default")
-    voronoiplot!(ax1, vorn, show_generators = true, markersize = 14, strokewidth = 4, color = color)
+    voronoiplot!(ax1, vorn; show_generators = true, markersize = 14, strokewidth = 4, color)
     ax2 = Axis(fig[1, 2], title = "Some excluded")
-    voronoiplot!(ax2, vorn, show_generators = true, markersize = 14, strokewidth = 4, color = color, clip = BBox(0.0, 5.0, -15.0, 15.0))
+    voronoiplot!(ax2, vorn; show_generators = true, markersize = 14, strokewidth = 4, color, clip = BBox(0.0, 5.0, -15.0, 15.0))
     ax3 = Axis(fig[2, 1], title = "Bigger range")
-    voronoiplot!(ax3, vorn, show_generators = true, markersize = 14, strokewidth = 4, color = color, clip = (-15.0, 15.0, -15.0, 15.0))
+    voronoiplot!(ax3, vorn; show_generators = true, markersize = 14, strokewidth = 4, color, clip = (-15.0, 15.0, -15.0, 15.0))
     ax4 = Axis(fig[2, 2], title = "Only one polygon")
-    voronoiplot!(ax4, vorn, show_generators = true, markersize = 14, strokewidth = 4, color = color, clip = (10.0, 12.0, 2.0, 5.0))
+    voronoiplot!(ax4, vorn; show_generators = true, markersize = 14, strokewidth = 4, color, clip = (10.0, 12.0, 2.0, 5.0))
     for ax in fig.content
         xlims!(ax4, -15, 15)
         ylims!(ax4, -15, 15)
@@ -1856,7 +1856,7 @@ end
     clip_points = ((xmin, ymin), (xmax, ymin), (xmax, ymax), (xmin, ymax))
     clip_vertices = (1, 2, 3, 4, 1)
     clip_polygon = (clip_points, clip_vertices)
-    clipped_vorn = voronoi(tri, clip = true, clip_polygon = clip_polygon)
+    clipped_vorn = voronoi(tri; clip = true, clip_polygon)
     voronoiplot(clipped_vorn)
 end
 
@@ -1873,7 +1873,7 @@ end
         @testset begin
             matr = [(px, scale) for px in [0.5, 1, 2], scale in [0.5, 1, 2]]
             imgs = map(matr) do (px_per_unit, scalefactor)
-                img = colorbuffer(ppu_test_plot(resolution, px_per_unit, scalefactor); px_per_unit = px_per_unit, scalefactor = scalefactor)
+                img = colorbuffer(ppu_test_plot(resolution, px_per_unit, scalefactor); px_per_unit, scalefactor)
                 @test size(img) == (800, 800) .* px_per_unit
                 return img
             end
@@ -1913,7 +1913,7 @@ end
 
     dodge = RNG.rand(1:2, 900)
     violin(
-        fig[1, 2], categories, values, dodge = dodge,
+        fig[1, 2], categories, values; dodge,
         color = map(d -> d == 1 ? :yellow : :orange, dodge),
         strokewidth = 2, strokecolor = :black, gap = 0.1, dodge_gap = 0.5
     )
@@ -2025,7 +2025,7 @@ end
 
     dodge = RNG.rand(1:2, 900)
     boxplot(
-        fig[1, 2], categories, values, dodge = dodge, show_notch = true,
+        fig[1, 2], categories, values; dodge, show_notch = true,
         color = map(d -> d == 1 ? :blue : :red, dodge),
         outliercolor = RNG.rand([:red, :green, :blue, :black, :orange], 900)
     )
@@ -2045,7 +2045,7 @@ end
 
     weights = 1.0 ./ (1.0 .+ abs.(values))
     boxplot!(
-        ax_vert, categories, values, orientation = :vertical, weights = weights,
+        ax_vert, categories, values; orientation = :vertical, weights,
         gap = 0.5,
         show_notch = true, notchwidth = 0.75,
         markersize = 5, outlierstrokewidth = 1.0, outlierstrokecolor = :red,
@@ -2057,8 +2057,8 @@ end
     boxplot!(ax_horiz, categories, values; orientation = :horizontal, width = categories ./ 3)
 
     boxplot(
-        fig[3:4, 1:2], categories, values,
-        orientation = :vertical, weights = weights,
+        fig[3:4, 1:2], categories, values;
+        orientation = :vertical, weights,
         gap = 0.5, show_notch = true, notchwidth = 0.75,
         show_outliers = false,
         strokewidth = 10, strokecolor = :darkred, strokejoinstyle = :round,
@@ -2079,11 +2079,11 @@ end
     ymaxs = ys .+ 1
     dodge = [1, 2, 1, 2, 1, 2]
 
-    crossbar(fig[1, 1], xs, ys, ymins, ymaxs, dodge = dodge, show_notch = true)
+    crossbar(fig[1, 1], xs, ys, ymins, ymaxs; dodge, show_notch = true)
 
     crossbar(
-        fig[1, 2], xs, ys, ymins, ymaxs,
-        dodge = dodge, dodge_gap = 0.25,
+        fig[1, 2], xs, ys, ymins, ymaxs;
+        dodge, dodge_gap = 0.25,
         gap = 0.05,
         midlinecolor = :blue, midlinewidth = 5,
         show_notch = true, notchwidth = 0.3,
@@ -2445,7 +2445,7 @@ function arrow_align_test(plotfunc, tail, taillength)
     draw_row!(ax, 1)
     draw_row!(ax, 3; lengthscale = 0.5, color = RGBf(0.8, 0.2, 0.1), alpha = 0.3)
     draw_row!(
-        ax, 5; tail = tail, taillength = taillength,
+        ax, 5; tail, taillength,
         tailcolor = :orange, shaftcolor = RGBAf(0.1, 0.9, 0.2, 0.5), tipcolor = :red
     )
 

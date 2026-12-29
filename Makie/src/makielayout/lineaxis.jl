@@ -798,7 +798,7 @@ function get_ticks(t::SymlogTicks, scale::Symlog10, formatter, vmin, vmax)
 
     kmin_pos = max(0, ceil(Int, log10(U)))
     kmin_neg = max(0, ceil(Int, log10(-L)))
-    ticks = _decade_auto_tickvalues(vmin, vmax, t.n_ideal; kmin_pos = kmin_pos, kmin_neg = kmin_neg)
+    ticks = _decade_auto_tickvalues(vmin, vmax, t.n_ideal; kmin_pos, kmin_neg)
     ticks === nothing && return get_ticks(automatic, identity, formatter, vmin, vmax)
     labels = formatter isa Automatic ?
         [_decade_label(t) for t in ticks] :
@@ -902,7 +902,7 @@ function get_ticks(m::AngularTicks, any_scale, ::Automatic, vmin, vmax)
     # We also need to be careful that we don't remove significant digits
     sigdigits = ceil(Int, log10(1000 * max(abs(vmin), abs(vmax)) / delta))
 
-    return multiples, format_ticks_plain(round.(multiples .* m.label_factor, sigdigits = sigdigits)) .* m.suffix
+    return multiples, format_ticks_plain(round.(multiples .* m.label_factor; sigdigits)) .* m.suffix
 end
 
 # identity or unsupported scales

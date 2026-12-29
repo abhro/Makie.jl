@@ -36,8 +36,8 @@ end
         end
         expected = reference_aggregation(seeded, bounds, resolution, op)
         for method in (AggSerial(), AggThreads())
-            canvas = Canvas(bounds; resolution = resolution, op = op)
-            aggregate!(canvas, seeded; method = method)
+            canvas = Canvas(bounds; resolution, op)
+            aggregate!(canvas, seeded; method)
             result = reshape(canvas.pixelbuffer, resolution)
             @test all(splat((a, b) -> a == b || (isnan(a) && isnan(b))), zip(result, expected))
             finite = filter(isfinite, vec(expected))
@@ -57,7 +57,7 @@ end
     @testset "zero width bounds put everything in the first bin" begin
         for method in (AggSerial(), AggThreads())
             canvas = Canvas(Rect2(1.0, 1.0, 0.0, 0.0); resolution = (4, 4), op = AggCount{Int}())
-            aggregate!(canvas, [Point2f(1, 1), Point2f(1, 1)]; method = method)
+            aggregate!(canvas, [Point2f(1, 1), Point2f(1, 1)]; method)
             @test reshape(canvas.pixelbuffer, (4, 4))[1, 1] == 2
             @test sum(canvas.pixelbuffer) == 2
         end
@@ -65,8 +65,8 @@ end
 
     @testset "points at the max bounds land in the last bin" begin
         for method in (AggSerial(), AggThreads())
-            canvas = Canvas(bounds; resolution = resolution, op = AggCount{Int}())
-            aggregate!(canvas, [Point2f(3, 3), Point2f(-3, -3)]; method = method)
+            canvas = Canvas(bounds; resolution, op = AggCount{Int}())
+            aggregate!(canvas, [Point2f(3, 3), Point2f(-3, -3)]; method)
             result = reshape(canvas.pixelbuffer, resolution)
             @test result[end, end] == 1
             @test result[1, 1] == 1
@@ -75,16 +75,16 @@ end
 
     @testset "NaN and out-of-bounds points are skipped" begin
         for method in (AggSerial(), AggThreads())
-            canvas = Canvas(bounds; resolution = resolution, op = AggCount{Int}())
-            aggregate!(canvas, [Point2f(NaN), Point2f(4, 0), Point2f(0, -4), Point2f(0, 0)]; method = method)
+            canvas = Canvas(bounds; resolution, op = AggCount{Int}())
+            aggregate!(canvas, [Point2f(NaN), Point2f(4, 0), Point2f(0, -4), Point2f(0, 0)]; method)
             @test sum(canvas.pixelbuffer) == 1
         end
     end
 
     @testset "empty input" begin
         for method in (AggSerial(), AggThreads())
-            canvas = Canvas(bounds; resolution = resolution, op = AggCount{Int}())
-            aggregate!(canvas, Point2f[]; method = method)
+            canvas = Canvas(bounds; resolution, op = AggCount{Int}())
+            aggregate!(canvas, Point2f[]; method)
             @test all(==(0), canvas.pixelbuffer)
         end
     end
@@ -131,8 +131,8 @@ end
         points = [Point2f(0.5, -1.5), Point2f(2.0, 1.0)]
         expected = reference_aggregation(map(reverse, points), bounds, resolution, AggCount{Int}())
         for method in (AggSerial(), AggThreads())
-            canvas = Canvas(bounds; resolution = resolution, op = AggCount{Int}())
-            aggregate!(canvas, points; method = method, point_transform = reverse)
+            canvas = Canvas(bounds; resolution, op = AggCount{Int}())
+            aggregate!(canvas, points; method, point_transform = reverse)
             @test reshape(canvas.pixelbuffer, resolution) == expected
         end
     end

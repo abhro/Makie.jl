@@ -10,7 +10,7 @@ img = begin
         PointLight(Vec3f(5), RGBf(radiance, radiance, radiance * 1.1)),
     ]
     fig = Figure(; size = (1500, 700))
-    ax = LScene(fig[1, 1]; show_axis = false, scenekw = (lights = lights,))
+    ax = LScene(fig[1, 1]; show_axis = false, scenekw = (; lights))
     screen = RPRMakie.Screen(ax.scene; plugin = RPR.Northstar, iterations = 500, resource = RPR.GPU0)
     matsys = screen.matsys
     marble_tiles = RPR.Matx(matsys, joinpath(material, "Pinwheel_Pattern_Marble_Tiles.mtlx"))

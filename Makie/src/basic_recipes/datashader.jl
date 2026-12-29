@@ -291,7 +291,7 @@ end
 using ..Aggregation
 using ..Aggregation: Canvas, bin_scale, change_op!, aggregate!
 
-equalize_histogram(matrix; nbins = 256) = equalize_histogram!(similar(matrix, Float32), matrix; nbins = nbins)
+equalize_histogram(matrix; nbins = 256) = equalize_histogram!(similar(matrix, Float32), matrix; nbins)
 
 """
     equalize_histogram!(result::AbstractMatrix{Float32}, matrix; nbins = 256)
@@ -430,7 +430,7 @@ end
 function canvas_computation!(p::DataShader)
     return register_computation!(p, [:axis_limits, :pixel_area, :binsize, :agg], [:canvas]) do (lims, pxarea, binsize, op), _, last
         if isnothing(last)
-            canvas = Canvas(lims; resolution = (widths(pxarea)...,), op = op)
+            canvas = Canvas(lims; resolution = (widths(pxarea)...,), op)
         else
             canvas = last.canvas
         end
@@ -459,7 +459,7 @@ function Makie.plot!(p::DataShader{<:Tuple{<:AbstractVector{<:Point}}})
     end
 
     register_computation!(p, [:canvas, :points, :point_transform, :method, :colorrange], [:canvas_with_aggregation, :raw_colorrange]) do (canvas, points, f, method, crange), changed, _
-        Aggregation.aggregate!(canvas, points; point_transform = f, method = method)
+        Aggregation.aggregate!(canvas, points; point_transform = f, method)
         if crange isa Automatic
             cr = Vec2f(distinct_extrema_nan(canvas.data_extrema))
         else
@@ -469,7 +469,7 @@ function Makie.plot!(p::DataShader{<:Tuple{<:AbstractVector{<:Point}}})
     end
     image!(
         p, p.canvas_with_aggregation, p.operation, p.local_operation;
-        interpolate = p.interpolate,
+        p.interpolate,
         generic_plot_attributes(p)...,
         colormap_attributes(p)...
     )
@@ -480,7 +480,7 @@ end
 function aggregate_categories!(canvases, categories; method = AggThreads())
     for (k, canvas) in canvases
         points = categories[k]
-        Aggregation.aggregate!(canvas, points; method = method)
+        Aggregation.aggregate!(canvas, points; method)
     end
     return
 end
@@ -511,7 +511,7 @@ function Makie.plot!(p::DataShader{<:Tuple{Dict{String, Vector{Point{2, Float32}
     categories = p.points[]
     canvas = p.canvas[]
     canvases = Dict(
-        k => Canvas(canvas.bounds; resolution = canvas.resolution, op = AggCount{Float32}())
+        k => Canvas(canvas.bounds; canvas.resolution, op = AggCount{Float32}())
             for (k, v) in categories
     )
 
@@ -547,7 +547,7 @@ data_limits(p::DataShader)::Rect3d = p.data_limits[]
 boundingbox(p::DataShader, space::Symbol = :data)::Rect3d = apply_transform_and_model(p, p.data_limits[])
 
 function convert_arguments(P::Type{<:Union{MeshScatter, Image, Surface, Contour, Contour3d}}, canvas::Canvas, operation = automatic, local_operation = identity)
-    pixel = Aggregation.get_aggregation(canvas; operation = operation, local_operation = local_operation)
+    pixel = Aggregation.get_aggregation(canvas; operation, local_operation)
     (xmin, ymin), (xmax, ymax) = extrema(canvas.bounds)
     return convert_arguments(P, xmin .. xmax, ymin .. ymax, pixel)
 end
@@ -560,12 +560,12 @@ Base.getindex(x::FakePlot, key::Symbol) = getindex(getfield(x, :attributes), key
 
 function get_plots(plot::DataShader)
     return map(plot._categories[]) do (name, color)
-        return FakePlot(Attributes(; plot = plot, label = name, color = color))
+        return FakePlot(Attributes(; plot, label = name, color))
     end
 end
 
 function legendelements(plot::FakePlot, legend)
-    return [PolyElement(; plots = plot.attributes.plot[], color = plot.attributes.color, strokecolor = legend.polystrokecolor, strokewidth = legend.polystrokewidth)]
+    return [PolyElement(; plots = plot.attributes.plot[], plot.attributes.color, strokecolor = legend.polystrokecolor, strokewidth = legend.polystrokewidth)]
 end
 
 # Sadly we must define the colorbar here and can't use the default fallback,
@@ -636,7 +636,7 @@ end
 # Built over axes `axs` (its own for a `Resampler` payload, the original image's for a `Pyramid` level).
 function FastInterpolant(axs, data::AbstractMatrix{T}, method::FastInterpolations.AbstractInterpMethod) where {T}
     # InBounds: resample_image / Pyramid never query outside the axes.
-    itp = FastInterpolations.interp(axs, data; method = method, extrap = FastInterpolations.InBounds())
+    itp = FastInterpolations.interp(axs, data; method, extrap = FastInterpolations.InBounds())
     return FastInterpolant{T, typeof(data), typeof(itp)}(data, itp)
 end
 
@@ -838,7 +838,7 @@ function Makie.plot!(p::Union{HeatmapShader, ImageShader})
     lp = image!(
         p, p.attributes,
         p.x, p.y, p.overview_image;
-        interpolate = p.interpolate, colorrange = p.computed_colorrange,
+        p.interpolate, colorrange = p.computed_colorrange,
         visible = p.background_visible, fxaa = false
     )
     translate!(lp, 0, 0, -1)
@@ -846,7 +846,7 @@ function Makie.plot!(p::Union{HeatmapShader, ImageShader})
     image!(
         p, p.attributes,
         p.lx_endpoints, p.ly_endpoints, p.limit_image;
-        interpolate = p.interpolate, colorrange = p.computed_colorrange,
+        p.interpolate, colorrange = p.computed_colorrange,
         visible = p.l_visible, fxaa = false
     )
 

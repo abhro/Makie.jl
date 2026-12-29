@@ -31,10 +31,10 @@ function initialize_block!(c::Checkbox)
 
     shp = poly!(
         scene,
-        shape,
+        shape;
         color = polycolor,
         strokewidth = c.checkboxstrokewidth,
-        strokecolor = strokecolor,
+        strokecolor,
     )
 
     on(checkboxrect, update = true) do rect

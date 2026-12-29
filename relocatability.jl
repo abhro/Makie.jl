@@ -83,7 +83,7 @@ exe = joinpath(pwd(), "executable", "bin", "MakieApp")
 # abort) would otherwise leave it waiting forever.
 function run_app(exe; timeout = 600)
     # `wait = false` swallows the child's stdio unless it is redirected explicitly.
-    p = run(pipeline(`$(exe)`; stdout = stdout, stderr = stderr); wait = false)
+    p = run(pipeline(`$(exe)`; stdout, stderr); wait = false)
     timer = Timer(timeout) do _
         @error "MakieApp did not exit within $(timeout)s, killing it"
         kill(p)

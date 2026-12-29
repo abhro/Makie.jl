@@ -30,7 +30,7 @@ function Stepper(figlike::FigureLike; backend = current_backend(), format = :png
     get!(config, :visible, visible)
     get!(config, :start_renderloop, false)
     screen = getscreen(backend, get_scene(figlike), config, JuliaNative)
-    display(screen, figlike; connect = connect)
+    display(screen, figlike; connect)
     return RamStepper(figlike, screen, Matrix{RGBf}[], format)
 end
 
@@ -39,7 +39,7 @@ function Stepper(figlike::FigureLike, path::String, step::Int; format = :png, ba
     get!(config, :visible, visible)
     get!(config, :start_renderloop, false)
     screen = getscreen(backend, get_scene(figlike), config, JuliaNative)
-    display(screen, figlike; connect = connect)
+    display(screen, figlike; connect)
     return FolderStepper(figlike, screen, path, format, step)
 end
 
@@ -145,13 +145,13 @@ end
 """
 function record(func, figlike::FigureLike, path::AbstractString; kw_args...)
     format = lstrip(splitext(path)[2], '.')
-    io = Record(func, figlike; format = format, visible = true, kw_args...)
+    io = Record(func, figlike; format, visible = true, kw_args...)
     return save(path, io)
 end
 
 function record(func, figlike::FigureLike, path::AbstractString, iter; kw_args...)
     format = lstrip(splitext(path)[2], '.')
-    io = Record(func, figlike, iter; format = format, kw_args...)
+    io = Record(func, figlike, iter; format, kw_args...)
     return save(path, io)
 end
 

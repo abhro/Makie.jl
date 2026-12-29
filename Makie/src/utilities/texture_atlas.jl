@@ -162,7 +162,7 @@ function cached_load(resolution::Int, pix_per_glyph::Int)
             rm(path; force = true)
         end
     end
-    atlas = TextureAtlas(; resolution = resolution, pix_per_glyph = pix_per_glyph)
+    atlas = TextureAtlas(; resolution, pix_per_glyph)
     @warn("Makie is caching fonts, this may take a while. This should usually not happen, unless you're getting your own texture atlas or are without internet!")
     render_default_glyphs!(atlas)
     store_texture_atlas(path, atlas) # cache it
@@ -217,7 +217,7 @@ end
 function regenerate_texture_atlas(resolution, pix_per_glyph)
     path = get_cache_path(resolution, pix_per_glyph)
     isfile(path) && rm(path; force = true)
-    atlas = TextureAtlas(; resolution = resolution, pix_per_glyph = pix_per_glyph)
+    atlas = TextureAtlas(; resolution, pix_per_glyph)
     render_default_glyphs!(atlas)
     store_texture_atlas(path, atlas) # cache it
     return atlas

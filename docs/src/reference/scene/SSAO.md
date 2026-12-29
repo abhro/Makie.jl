@@ -24,7 +24,7 @@ GLMakie.closeall() # close any open screen
 
 fig = Figure()
 ssao = Makie.SSAO(radius = 5.0, blur = 3)
-ax = LScene(fig[1, 1], scenekw = (ssao=ssao,))
+ax = LScene(fig[1, 1], scenekw = (; ssao))
 # SSAO attributes are per scene
 ax.scene.ssao.bias[] = 0.025
 

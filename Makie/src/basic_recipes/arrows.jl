@@ -863,8 +863,8 @@ function Makie.plot!(plot::Arrows3D)
     )
     meshscatter!(
         plot, plot.attributes,
-        plot.shaft_pos, markersize = plot.shaft_scale, rotation = plot.rot,
-        marker = plot.shaft_m, color = plot.resolved_shaftcolor, visible = plot.visible,
+        plot.shaft_pos; markersize = plot.shaft_scale, rotation = plot.rot,
+        marker = plot.shaft_m, color = plot.resolved_shaftcolor, plot.visible,
         transformation = :nothing, transform_marker = false,
     )
     meshscatter!(

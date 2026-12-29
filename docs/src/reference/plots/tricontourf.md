@@ -53,7 +53,7 @@ triangulation_inner = reduce(hcat, map(i -> [0, 1, n] .+ i, 1:n))
 triangulation_outer = reduce(hcat, map(i -> [n-1, n, 0] .+ i, 1:n))
 triangulation = hcat(triangulation_inner, triangulation_outer)
 
-f, ax, _ = tricontourf(x, y, z, triangulation = triangulation,
+f, ax, _ = tricontourf(x, y, z; triangulation,
     axis = (; aspect = 1, title = "Manual triangulation"))
 scatter!(x, y, color = z, strokewidth = 1, strokecolor = :black)
 
@@ -84,7 +84,7 @@ inner = [n:-1:1; n] # clockwise inner
 outer = [(n+1):(2n); n+1] # counter-clockwise outer
 boundary_nodes = [[outer], [inner]]
 points = [x'; y']
-tri = triangulate(points; boundary_nodes = boundary_nodes)
+tri = triangulate(points; boundary_nodes)
 f, ax, _ = tricontourf(tri, z;
     axis = (; aspect = 1, title = "Constrained triangulation\nvia DelaunayTriangulation.jl"))
 scatter!(x, y, color = z, strokewidth = 1, strokecolor = :black)
@@ -126,7 +126,7 @@ boundary_nodes, points = convert_boundary_points_to_indices(curves; existing_poi
 edges = Set(((1, 19), (19, 12), (46, 4), (45, 12)))
 
 ## Extract the x, y
-tri = triangulate(points; boundary_nodes = boundary_nodes, segments = edges)
+tri = triangulate(points; boundary_nodes, segments = edges)
 z = [(x - 1) * (y + 1) for (x, y) in DelaunayTriangulation.each_point(tri)] # note that each_point preserves the index order
 f, ax, _ = tricontourf(tri, z, levels = 30; axis = (; aspect = 1))
 f
@@ -146,7 +146,7 @@ for i in 1:2
     push!(xy, [[(cx[i] + 0.5cos(θ), 0.5sin(θ)) for θ in reverse(θ)]])
 end
 boundary_nodes, points = convert_boundary_points_to_indices(xy)
-tri = triangulate(points; boundary_nodes=boundary_nodes)
+tri = triangulate(points; boundary_nodes)
 z = [(x - 3/2)^2 + y^2 for (x, y) in DelaunayTriangulation.each_point(tri)] # note that each_point preserves the index order
 
 f, ax, tr = tricontourf(tri, z, colormap = :matter)

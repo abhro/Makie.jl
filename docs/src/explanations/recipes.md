@@ -466,7 +466,7 @@ function Makie.plot!(
 
     # Now we define how the StockChart is visualized through other plot types.
     # For this we pass the nodes we added to the StockChart plot:
-    linesegments!(sc, sc.linesegments, color = sc.color, colormap = sc.colormap)
+    linesegments!(sc, sc.linesegments; sc.color, sc.colormap)
 
     # We can also pass the graph directly, which will cause the child plot
     # (barplot) to connect the correctly named attributes (color and colormap)

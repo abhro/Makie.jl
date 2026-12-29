@@ -71,7 +71,7 @@ levels = Makie.get_tickvalues(Makie.LinearTicks(7), extrema(zs)...)
 
 # and now, we plot!
 fig, ax, srf = surface(xs, ys, fill(0f0, size(zs)); color=zs, shading = NoShading, axis = (; type = Axis, aspect = DataAspect()))
-ctr = contour!(ax, xs, ys, zs; color = :orange, levels = levels, labels = true, labelfont = :bold, labelsize = 12)
+ctr = contour!(ax, xs, ys, zs; color = :orange, levels, labels = true, labelfont = :bold, labelsize = 12)
 
 fig
 ```

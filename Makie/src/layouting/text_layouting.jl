@@ -53,9 +53,9 @@ function create_lineinfos(charinfos, word_wrap_width)
             # TODO Do we need to redo the metrics for newlines?
             charinfos[last_space_global_idx] = let
                 _, font, scale, lineheight, extent = charinfos[last_space_global_idx]
-                (
-                    char = '\n', font = font, scale = scale,
-                    lineheight = lineheight, extent = extent,
+                (;
+                    char = '\n', font, scale,
+                    lineheight, extent,
                 )
             end
         end
@@ -119,10 +119,10 @@ function glyph_collection(
     # collect information about every character in the string
     charinfos = broadcast((c for c in str), font_per_char, fontscale_px) do char, _font, scale
         font = find_font_for_char(char, _font)
-        (
-            char = char,
-            font = font,
-            scale = scale,
+        (;
+            char,
+            font,
+            scale,
             lineheight = Float32(font.height / font.units_per_EM * lineheight_factor * last(scale)),
             extent = GlyphExtent(font, char),
         )

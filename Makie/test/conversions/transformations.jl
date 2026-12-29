@@ -319,7 +319,7 @@ end
                     inherit_nothing => (false, false, false),
                 ]
                 for transformation in aliases
-                    p = scatter!(scene, rand(10), transformation = transformation)
+                    p = scatter!(scene, rand(10); transformation)
                     @test results[1] == (isassigned(p.transformation.parent) && (p.transformation.parent[] == scene.transformation))
                     @test results[2] == (p.transformation.transform_func[] == scene.transformation.transform_func[])
                     @test results[3] == (p.transformation.model[] == scene.transformation.model[])
@@ -340,7 +340,7 @@ end
             # these should only inherit if the camera results in the same space
             for space in [:clip, :pixel, :relative]
                 for transformation in inherit_auto
-                    p = scatter!(scene, Point2f(0), space = space, transformation = transformation)
+                    p = scatter!(scene, Point2f(0); space, transformation)
                     @test isassigned(p.transformation.parent) == (space === camspace)
                     @test p.transformation.model[][3, 4] == ifelse(space === camspace, 1.0, 0.0)
                 end
@@ -348,7 +348,7 @@ end
 
             # data is camera space so transformations should always inherit
             for transformation in inherit_auto
-                p = scatter!(scene, Point2f(0), space = :data, transformation = transformation)
+                p = scatter!(scene, Point2f(0); space = :data, transformation)
                 @test isassigned(p.transformation.parent)
                 @test p.transformation.model[][3, 4] == 1.0
             end

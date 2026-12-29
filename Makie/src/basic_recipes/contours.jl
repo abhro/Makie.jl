@@ -730,16 +730,16 @@ function plot!(plot::T) where {T <: Union{Contour, Contour3d}}
         plot, plot.masked_lines;
         color = plot.contour_colors,
         linewidth = plot.contour_linewidth,
-        linestyle = plot.linestyle,
-        linecap = plot.linecap,
-        joinstyle = plot.joinstyle,
-        miter_limit = plot.miter_limit,
-        visible = plot.visible,
-        transparency = plot.transparency,
-        overdraw = plot.overdraw,
-        inspectable = plot.inspectable,
-        depth_shift = plot.depth_shift,
-        space = plot.space,
+        plot.linestyle,
+        plot.linecap,
+        plot.joinstyle,
+        plot.miter_limit,
+        plot.visible,
+        plot.transparency,
+        plot.overdraw,
+        plot.inspectable,
+        plot.depth_shift,
+        plot.space,
     )
 
     # toggle to debug labels

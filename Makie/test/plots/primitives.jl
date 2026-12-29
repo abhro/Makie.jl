@@ -63,7 +63,7 @@ end
 @testset "scalar color for scatterlines" begin
     colorrange = (1, 5)
     colormap = :Blues
-    f, ax, sl = scatterlines(1:10, 1:10, color = 3, colormap = colormap, colorrange = colorrange)
+    f, ax, sl = scatterlines(1:10, 1:10; color = 3, colormap, colorrange)
     l = sl.plots[1]::Lines
     sc = sl.plots[2]::Scatter
     @test l.color[] == 3
@@ -89,7 +89,7 @@ end
 
     for plotfun in (errorbars, rangebars)
         f, ax, p = plotfun(
-            errorbar_args...; color = 1, colorrange = colorrange, colormap = :viridis,
+            errorbar_args...; color = 1, colorrange, colormap = :viridis,
             lowclip = :red, highclip = :blue, nan_color = :green, whiskerwidth = 1
         )
         @test p.whiskercolors[] isa Real
@@ -107,7 +107,7 @@ end
         @test p.plots[2].highclip[] == Makie.to_color(:blue)
         @test p.plots[2].nan_color[] == Makie.to_color(:green)
 
-        f, ax, p = plotfun(errorbar_args...; color = [1, 2], colorrange = colorrange, whiskerwidth = 1)
+        f, ax, p = plotfun(errorbar_args...; color = [1, 2], colorrange, whiskerwidth = 1)
         @test p.whiskercolors[] isa AbstractVector{<:Real}
         @test p.whiskercolors[] == [1, 1, 2, 2]
         @test p.plots[1].color[] == [1, 2]
@@ -124,7 +124,7 @@ end
 
 @testset "adaptive colorrange one end" begin
     colorrange = (30, Makie.automatic)
-    f, ax, sl = heatmap(reshape(1:100, 10, 10), colorrange = colorrange)
+    f, ax, sl = heatmap(reshape(1:100, 10, 10); colorrange)
     @test sl.scaled_colorrange[] == Vec2f(30, 100)
     f, ax, sl = heatmap(reshape(1:100, 10, 10), colorrange = (Makie.automatic, 30))
     @test sl.scaled_colorrange[] == Vec2f(1, 30)

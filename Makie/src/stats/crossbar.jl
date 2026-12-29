@@ -155,8 +155,8 @@ function Makie.plot!(plot::CrossBar)
         linecap = plot.midlinecap,
         linestyle = plot.midlinestyle,
         visible = plot.show_midline,
-        inspectable = plot.inspectable,
-        plot.midlines, depth_shift = -1.0e-5
+        plot.midlines; depth_shift = -1.0e-5,
+        plot.inspectable,
     )
     return plot
 end

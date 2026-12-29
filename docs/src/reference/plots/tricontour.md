@@ -68,7 +68,7 @@ inner = [n:-1:1; n]
 outer = [(n+1):(2n); n+1]
 boundary_nodes = [[outer], [inner]]
 points = [x'; y']
-tri = triangulate(points; boundary_nodes = boundary_nodes)
+tri = triangulate(points; boundary_nodes)
 
 f, ax, tr = tricontour(tri, z; levels = 8, axis = (; aspect = 1))
 Colorbar(f[1, 2], tr)

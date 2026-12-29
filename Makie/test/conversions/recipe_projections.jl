@@ -103,7 +103,7 @@ using Makie: is_identity_transform
         input_name = Symbol(space, :_positions)
         run_checks(
             Symbol(:inverse_, input_name), positions3D, 5 + (space == :pixel);
-            input_name = input_name, output_name = Symbol(:inverse_, input_name),
+            input_name, output_name = Symbol(:inverse_, input_name),
             input_space = space, output_space = :space
         )
     end

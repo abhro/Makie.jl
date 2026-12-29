@@ -202,26 +202,26 @@ function Makie.plot!(plot::BoxPlot)
 
     scatter!(
         plot,
-        plot.outlier_points,
+        plot.outlier_points;
         color = plot.outlier_color,
-        marker = plot.marker,
-        markersize = plot.markersize,
+        plot.marker,
+        plot.markersize,
         strokecolor = plot.outlierstrokecolor,
         strokewidth = plot.outlierstrokewidth,
-        inspectable = plot.inspectable,
+        plot.inspectable,
         # if only one group has outliers, the colorrange will be width 0 otherwise, if it's not an array, it shouldn't matter
         colorrange = plot.boxcolor isa AbstractArray{<:Real} ? extrema(plot.boxcolor) : automatic,
-        visible = plot.visible,
+        plot.visible,
     )
     linesegments!(
         plot,
-        plot.t_segments,
+        plot.t_segments;
         color = plot.whiskercolor,
         linewidth = plot.whiskerlinewidth,
         linestyle = plot.whiskerlinestyle,
         linecap = plot.whiskerlinecap,
-        inspectable = plot.inspectable,
-        visible = plot.visible
+        plot.inspectable,
+        plot.visible
     )
     crossbar!(
         plot, Attributes(plot),

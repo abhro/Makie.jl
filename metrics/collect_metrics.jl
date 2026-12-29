@@ -85,16 +85,16 @@ for metric_target in metric_targets
                 end
 
                 push!(
-                    df, (
-                        date = date,
-                        commit_date = commit_date,
-                        metric_target = metric_target,
+                    df, (;
+                        date,
+                        commit_date,
+                        metric_target,
                         juliaversion = string(Sys.VERSION),
                         makie = makieversion,
                         glmakie = glmakieversion,
                         cairomakie = cairomakieversion,
                         name = partname,
-                        time = timing.time,
+                        timing.time,
                         allocations = timing.bytes,
                         gc_time = timing.gctime,
                     )

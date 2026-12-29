@@ -16,13 +16,13 @@ help(func; kw_args...) = help(stdout, func; kw_args...) #defaults to STDOUT
 
 function help(io::IO, input::Type{T}; extended = false) where {T <: AbstractPlot}
     buffer = IOBuffer()
-    _help(buffer, input; extended = extended)
+    _help(buffer, input; extended)
     return Markdown.parse(String(take!(buffer)))
 end
 
 function help(io::IO, input::Function; extended = false)
     buffer = IOBuffer()
-    _help(buffer, to_type(input); extended = extended)
+    _help(buffer, to_type(input); extended)
     return Markdown.parse(String(take!(buffer)))
 end
 
@@ -41,7 +41,7 @@ function _help(io::IO, input::Type{T}; extended = false) where {T <: AbstractPlo
     end
 
     # Keyword arguments
-    help_attributes(io, input; extended = extended)
+    help_attributes(io, input; extended)
     return if extended
         println(io, "You can see usage examples of `$func` by running:\n")
         println(io, "`example_database($func)`\n")
@@ -49,7 +49,7 @@ function _help(io::IO, input::Type{T}; extended = false) where {T <: AbstractPlo
 end
 
 function _help(io::IO, input::Function; extended = false)
-    return _help(io, to_type(input); extended = extended)
+    return _help(io, to_type(input); extended)
 end
 """
     help_arguments([io], func)
@@ -152,7 +152,7 @@ function help_attributes(io::IO, Typ::Type{T}; extended = false) where {T <: Abs
 end
 
 function help_attributes(io::IO, func::Function; extended = false)
-    return help_attributes(io, to_type(func); extended = extended)
+    return help_attributes(io, to_type(func); extended)
 end
 
 function help_attributes(io::IO, Typ::Type{T}; extended = false) where {T <: Axis3D}
@@ -163,7 +163,7 @@ function help_attributes(io::IO, Typ::Type{T}; extended = false) where {T <: Axi
     end
     attributes = default_theme(nothing, Typ)
     println(io, "```")
-    print_rec(io, attributes, 1; extended = extended)
+    print_rec(io, attributes, 1; extended)
     return println(io, "```")
 end
 
@@ -217,7 +217,7 @@ function print_rec(io::IO, dict, indent::Int = 1; extended = false)
         if isa(to_value(v), Makie.Attributes)
             print(io, ": ")
             println(io)
-            print_rec(io, v.attributes, indent + 1; extended = extended)
+            print_rec(io, v.attributes, indent + 1; extended)
         elseif isa(v, Observable)
             if extended
                 print(io, ": ")

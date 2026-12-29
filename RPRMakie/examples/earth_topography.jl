@@ -35,7 +35,7 @@ lights = [
     PointLight(Vec3f(0, 100, 100), RGBf(radiance, radiance, radiance)),
 ]
 
-ax = LScene(fig[1, 1]; show_axis = false, scenekw = (lights = lights,))
+ax = LScene(fig[1, 1]; show_axis = false, scenekw = (; lights))
 
 mini, maxi = extrema(data)
 data_normed = ((data .- mini) ./ (maxi - mini))
@@ -44,7 +44,7 @@ material = glow_material(data_normed)
 
 pltobj = surface!(
     ax, lon, lat, data_normed .* 20;
-    material = material, colormap = [:black, :white, :brown],
+    material, colormap = [:black, :white, :brown],
     colorrange = (0.2, 0.8) .* 20
 )
 # Set the camera to a nice angle

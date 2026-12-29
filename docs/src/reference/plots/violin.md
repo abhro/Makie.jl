@@ -46,7 +46,7 @@ values = map(side) do s
     return s === :left ? randn() : rand()
 end
 
-violin(categories, values, dodge = dodge, side = side, color = color)
+violin(categories, values; dodge, side, color)
 ```
 
 ```@figure
@@ -61,7 +61,7 @@ values = map(side) do s
     return s === :left ? randn() : rand()
 end
 
-violin(categories, values, side = side, color = color)
+violin(categories, values; side, color)
 ```
 
 #### Using statistical weights

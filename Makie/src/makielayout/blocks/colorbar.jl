@@ -330,7 +330,7 @@ function initialize_block!(cb::Colorbar)
     heatmap!(
         blockscene,
         xrange, yrange, continuous_pixels;
-        colormap = colormap,
+        colormap,
         colorrange = limits,
         visible = show_cats,
         inspectable = false
@@ -338,7 +338,7 @@ function initialize_block!(cb::Colorbar)
     image!(
         blockscene,
         lift(extrema, xrange), lift(extrema, yrange), continuous_pixels;
-        colormap = colormap,
+        colormap,
         colorrange = limits,
         visible = show_continuous,
         inspectable = false
@@ -449,23 +449,23 @@ function initialize_block!(cb::Colorbar)
         return type === Makie.categorical ? (0.5, length(cs) + 0.5) : limits
     end
 
-    axis = LineAxis(
+    axis = LineAxis(;
         blockscene, endpoints = axispoints, flipped = cb.flipaxis,
-        limits = lims, ticklabelalign = cb.ticklabelalign, label = cb.label,
-        labelpadding = cb.labelpadding, labelvisible = cb.labelvisible, labelsize = cb.labelsize,
-        labelcolor = cb.labelcolor, labelrotation = cb.labelrotation,
-        labelfont = cb.labelfont, ticklabelfont = cb.ticklabelfont,
+        limits = lims, cb.ticklabelalign, cb.label,
+        cb.labelpadding, cb.labelvisible, cb.labelsize,
+        cb.labelcolor, cb.labelrotation,
+        cb.labelfont, cb.ticklabelfont,
         dim_convert = nothing, # TODO, we should also have a dim convert for Colorbar
-        ticks = ticks, tickformat = cb.tickformat,
-        ticklabelsize = cb.ticklabelsize, ticklabelsvisible = cb.ticklabelsvisible, ticksize = cb.ticksize,
-        ticksvisible = cb.ticksvisible, ticklabelpad = cb.ticklabelpad, tickalign = cb.tickalign,
-        ticklabelrotation = cb.ticklabelrotation,
-        tickwidth = cb.tickwidth, tickcolor = cb.tickcolor, spinewidth = cb.spinewidth,
-        ticklabelspace = cb.ticklabelspace, ticklabelcolor = cb.ticklabelcolor,
-        spinecolor = :transparent, spinevisible = :false, flip_vertical_label = cb.flip_vertical_label,
-        minorticksvisible = cb.minorticksvisible, minortickalign = cb.minortickalign,
-        minorticksize = cb.minorticksize, minortickwidth = cb.minortickwidth,
-        minortickcolor = cb.minortickcolor, minorticks = cb.minorticks, scale = cmap.scale
+        ticks, cb.tickformat,
+        cb.ticklabelsize, cb.ticklabelsvisible, cb.ticksize,
+        cb.ticksvisible, cb.ticklabelpad, cb.tickalign,
+        cb.ticklabelrotation,
+        cb.tickwidth, cb.tickcolor, cb.spinewidth,
+        cb.ticklabelspace, cb.ticklabelcolor,
+        spinecolor = :transparent, spinevisible = :false, cb.flip_vertical_label,
+        cb.minorticksvisible, cb.minortickalign,
+        cb.minorticksize, cb.minortickwidth,
+        cb.minortickcolor, cb.minorticks, cmap.scale
     )
 
     cb.axis = axis

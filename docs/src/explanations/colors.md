@@ -52,9 +52,9 @@ texture = FileIO.load(assetpath("diffusemap.png"))
 matcap = FileIO.load(Base.download("https://raw.githubusercontent.com/nidorx/matcaps/master/1024/E6BF3C_5A4719_977726_FCFC82.png"))
 
 Label(f[1, 2][1, 1], "texture 3D", tellwidth = false)
-a, p = mesh(f[1, 2][2, 1], catmesh, color = texture, axis = (show_axis = false, ))
+a, p = mesh(f[1, 2][2, 1], catmesh, color = texture, axis = (; show_axis = false))
 Label(f[2, 2][1, 1], "matcap", tellwidth = false)
-mesh(f[2, 2][2, 1], catmesh, matcap = matcap, shading = NoShading, axis = (show_axis = false, ))
+mesh(f[2, 2][2, 1], catmesh; matcap, shading = NoShading, axis = (; show_axis = false))
 
 f
 ```

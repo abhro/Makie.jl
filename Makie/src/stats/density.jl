@@ -117,13 +117,13 @@ function plot!(plot::Density{<:Tuple{<:AbstractVector}})
     end
 
     band!(
-        plot, plot.lower, plot.upper, color = plot.computed_color, colormap = plot.colormap, colorscale = plot.colorscale,
-        colorrange = plot.colorrange, inspectable = plot.inspectable, alpha = plot.alpha, visible = plot.visible
+        plot, plot.lower, plot.upper; color = plot.computed_color, plot.colormap, plot.colorscale,
+        plot.colorrange, plot.inspectable, plot.alpha, plot.visible
     )
     l = lines!(
-        plot, plot.linepoints, color = plot.strokecolor,
-        linestyle = plot.linestyle, linewidth = plot.strokewidth,
-        inspectable = plot.inspectable, alpha = plot.alpha, visible = plot.visible
+        plot, plot.linepoints; color = plot.strokecolor,
+        plot.linestyle, linewidth = plot.strokewidth,
+        plot.inspectable, plot.alpha, plot.visible
     )
     return plot
 end

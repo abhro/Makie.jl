@@ -26,7 +26,7 @@ function initialize_block!(ax::Axis3)
         end
     end
 
-    scene = Scene(blockscene, scenearea, clear = false, backgroundcolor = ax.backgroundcolor)
+    scene = Scene(blockscene, scenearea; clear = false, ax.backgroundcolor)
     ax.scene = scene
     # transfer conversions from axis to scene if there are any
     # or the other way around
@@ -147,8 +147,8 @@ function initialize_block!(ax::Axis3)
 
     # This exists as a bandaid for WGLMakie. See add_gridlines_and_frames!()
     overlay = Scene(
-        blockscene, scenearea, clear = false, backgroundcolor = :transparent,
-        camera = scene.camera, transformation = scene.transformation
+        blockscene, scenearea; clear = false, backgroundcolor = :transparent,
+        scene.camera, scene.transformation
     )
 
     xgridline1, xgridline2, xframelines = add_gridlines_and_frames!(
@@ -943,18 +943,9 @@ function hidedecorations!(
         label = true, ticklabels = true, ticks = true, grid = true
     )
 
-    hidexdecorations!(
-        ax; label = label, ticklabels = ticklabels,
-        ticks = ticks, grid = grid
-    )
-    hideydecorations!(
-        ax; label = label, ticklabels = ticklabels,
-        ticks = ticks, grid = grid
-    )
-    hidezdecorations!(
-        ax; label = label, ticklabels = ticklabels,
-        ticks = ticks, grid = grid
-    )
+    hidexdecorations!(ax; label, ticklabels, ticks, grid)
+    hideydecorations!(ax; label, ticklabels, ticks, grid)
+    hidezdecorations!(ax; label, ticklabels, ticks, grid)
 
     return ax
 end

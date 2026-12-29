@@ -57,6 +57,6 @@ function Makie.convert_arguments(
         npoints = 10_000,
         weights = StatsBase.Weights(Float64[]),
     )
-    ecdf = StatsBase.ecdf(x; weights = weights)
-    return convert_arguments(Stairs, ecdf; npoints = npoints)
+    ecdf = StatsBase.ecdf(x; weights)
+    return convert_arguments(Stairs, ecdf; npoints)
 end

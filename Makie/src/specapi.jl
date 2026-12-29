@@ -807,15 +807,15 @@ function to_layoutable(parent, position::GridLayoutPosition, spec::GridLayoutSpe
     # TODO pass colsizes  etc
     gl = GridLayout(
         length(spec.rowsizes), length(spec.colsizes);
-        colsizes = spec.colsizes,
-        rowsizes = spec.rowsizes,
-        colgaps = spec.colgaps,
-        rowgaps = spec.rowgaps,
-        alignmode = spec.alignmode,
-        tellwidth = spec.tellwidth,
-        tellheight = spec.tellheight,
-        halign = spec.halign,
-        valign = spec.valign
+        spec.colsizes,
+        spec.rowsizes,
+        spec.colgaps,
+        spec.rowgaps,
+        spec.alignmode,
+        spec.tellwidth,
+        spec.tellheight,
+        spec.halign,
+        spec.valign
     )
     parent[position...] = gl
     return gl

@@ -32,8 +32,8 @@ fig = Figure(size=(1000, 450))
 # Make a colormap, with the first value being transparent
 colormap = to_colormap(:plasma)
 colormap[1] = RGBAf(0,0,0,0)
-volume(fig[1, 1], normed, algorithm = :absorption, absorption=4f0, colormap=colormap, axis=(type=Axis3, title = "Absorption"))
-volume(fig[1, 2], normed, algorithm = :mip, colormap=colormap, axis=(type=Axis3, title="Maximum Intensity Projection"))
+volume(fig[1, 1], normed; algorithm = :absorption, absorption=4f0, colormap, axis=(type=Axis3, title = "Absorption"))
+volume(fig[1, 2], normed; algorithm = :mip, colormap, axis=(type=Axis3, title="Maximum Intensity Projection"))
 fig
 ```
 
@@ -80,7 +80,7 @@ data = map([(x,y,z) for x in r, y in r, z in r]) do (x,y,z)
     1 + min(abs(x), abs(y), abs(z))
 end
 colormap = [:red, :transparent, :transparent, RGBAf(0,1,0,0.5), :transparent, :blue]
-volume(data, algorithm = :indexedabsorption, colormap = colormap,
+volume(data; algorithm = :indexedabsorption, colormap,
     interpolate = false, absorption = 5)
 ```
 

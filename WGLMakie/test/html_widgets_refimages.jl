@@ -26,7 +26,7 @@ EScreenshot(display, app::Bonito.App; figures = Any[]) = EScreenshot(display, ap
 function wait_for_plots(figures; timeout = 60)
     for fig in figures
         scene = Makie.get_scene(fig)
-        ok = Bonito.wait_for(timeout = timeout) do
+        ok = Bonito.wait_for(; timeout) do
             screen = Makie.getscreen(scene)
             screen !== nothing && isready(screen.plot_initialized)
         end
@@ -150,7 +150,7 @@ end
 # YAY we can just overload save_results for our own EScreenshot type :)
 function ReferenceTests.save_result(path::String, es::EScreenshot)
     isfile(path * ".png") && rm(path * ".png"; force = true)
-    snapshot_figure(es.display, es.app, path * ".png"; capture_full_page = es.capture_full_page, figures = es.figures)
+    snapshot_figure(es.display, es.app, path * ".png"; es.capture_full_page, es.figures)
     return true
 end
 

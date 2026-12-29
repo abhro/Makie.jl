@@ -112,7 +112,7 @@ function Makie.plot!(p::Spy)
         p, p.positions;
         color = p.spy_color,
         markerspace = :data,
-        marker = p.marker, markersize = p.spy_markersize,
+        p.marker, markersize = p.spy_markersize,
         colormap_attributes(p)...,
         generic_plot_attributes(p)...
     )

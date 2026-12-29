@@ -345,13 +345,13 @@ function initialize_block!(ax::Axis; palette = nothing)
     ylims = lift(ylimits, blockscene, finallimits; ignore_equal_values = true)
 
     xaxis = LineAxis(
-        blockscene, endpoints = xaxis_endpoints, limits = xlims,
+        blockscene; endpoints = xaxis_endpoints, limits = xlims,
         flipped = xaxis_flipped, ticklabelrotation = ax.xticklabelrotation,
         ticklabelalign = ax.xticklabelalign, labelsize = ax.xlabelsize,
         labelpadding = ax.xlabelpadding, ticklabelpad = ax.xticklabelpad, labelvisible = ax.xlabelvisible,
         label = ax.xlabel, labelfont = ax.xlabelfont, labelrotation = ax.xlabelrotation, ticklabelfont = ax.xticklabelfont, ticklabelcolor = ax.xticklabelcolor, labelcolor = ax.xlabelcolor, tickalign = ax.xtickalign,
         ticklabelspace = ax.xticklabelspace, dim_convert = ax.dim1_conversion, ticks = ax.xticks, tickformat = ax.xtickformat, ticklabelsvisible = ax.xticklabelsvisible,
-        ticksvisible = ax.xticksvisible, spinevisible = xspinevisible, spinecolor = xspinecolor, spinewidth = ax.spinewidth,
+        ticksvisible = ax.xticksvisible, spinevisible = xspinevisible, spinecolor = xspinecolor, ax.spinewidth,
         ticklabelsize = ax.xticklabelsize, trimspine = ax.xtrimspine, ticksize = ax.xticksize,
         reversed = ax.xreversed, tickwidth = ax.xtickwidth, tickcolor = ax.xtickcolor,
         minorticksvisible = ax.xminorticksvisible, minortickalign = ax.xminortickalign, minorticksize = ax.xminorticksize, minortickwidth = ax.xminortickwidth, minortickcolor = ax.xminortickcolor, minorticks = ax.xminorticks, scale = ax.xscale,
@@ -361,13 +361,13 @@ function initialize_block!(ax::Axis; palette = nothing)
     ax.xaxis = xaxis
 
     yaxis = LineAxis(
-        blockscene, endpoints = yaxis_endpoints, limits = ylims,
+        blockscene; endpoints = yaxis_endpoints, limits = ylims,
         flipped = yaxis_flipped, ticklabelrotation = ax.yticklabelrotation,
         ticklabelalign = ax.yticklabelalign, labelsize = ax.ylabelsize,
         labelpadding = ax.ylabelpadding, ticklabelpad = ax.yticklabelpad, labelvisible = ax.ylabelvisible,
         label = ax.ylabel, labelfont = ax.ylabelfont, labelrotation = ax.ylabelrotation, ticklabelfont = ax.yticklabelfont, ticklabelcolor = ax.yticklabelcolor, labelcolor = ax.ylabelcolor, tickalign = ax.ytickalign,
         ticklabelspace = ax.yticklabelspace, dim_convert = ax.dim2_conversion, ticks = ax.yticks, tickformat = ax.ytickformat, ticklabelsvisible = ax.yticklabelsvisible,
-        ticksvisible = ax.yticksvisible, spinevisible = yspinevisible, spinecolor = yspinecolor, spinewidth = ax.spinewidth,
+        ticksvisible = ax.yticksvisible, spinevisible = yspinevisible, spinecolor = yspinecolor, ax.spinewidth,
         trimspine = ax.ytrimspine, ticklabelsize = ax.yticklabelsize, ticksize = ax.yticksize, flip_vertical_label = ax.flip_ylabel, reversed = ax.yreversed, tickwidth = ax.ytickwidth,
         tickcolor = ax.ytickcolor,
         minorticksvisible = ax.yminorticksvisible, minortickalign = ax.yminortickalign, minorticksize = ax.yminorticksize, minortickwidth = ax.yminortickwidth, minortickcolor = ax.yminortickcolor, minorticks = ax.yminorticks, scale = ax.yscale,
@@ -1153,14 +1153,9 @@ function hidedecorations!(
         la::Axis = current_axis(); label = true, ticklabels = true, ticks = true, grid = true,
         minorgrid = true, minorticks = true
     )
-    hidexdecorations!(
-        la; label = label, ticklabels = ticklabels, ticks = ticks, grid = grid,
-        minorgrid = minorgrid, minorticks = minorticks
-    )
-    return hideydecorations!(
-        la; label = label, ticklabels = ticklabels, ticks = ticks, grid = grid,
-        minorgrid = minorgrid, minorticks = minorticks
-    )
+    hidexdecorations!(la; label, ticklabels, ticks, grid, minorgrid, minorticks)
+    hideydecorations!(la; label, ticklabels, ticks, grid, minorgrid, minorticks)
+    return
 end
 
 """

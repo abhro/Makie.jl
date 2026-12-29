@@ -94,8 +94,8 @@ function initialize_block!(sl::Slider)
     # we could also use lines with [left, middle, middle, right] points and
     # [left, left, right, right] colors
     linesegs = linesegments!(
-        topscene, linepoints, color = linecolors,
-        linewidth = sl.linewidth, inspectable = false, linecap = :round
+        topscene, linepoints; color = linecolors,
+        sl.linewidth, inspectable = false, linecap = :round
     )
 
     button_magnification = Observable(1.0)

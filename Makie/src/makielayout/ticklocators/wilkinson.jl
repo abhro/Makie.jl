@@ -39,14 +39,14 @@ function get_tickvalues(ticks::WilkinsonTicks, vmin::Float64, vmax::Float64)
     ticklocations, _ = PlotUtils.optimize_ticks(
         Float64(vmin), Float64(vmax);
         extend_ticks = false, strict_span = true, span_buffer = nothing,
-        k_min = ticks.k_min,
-        k_max = ticks.k_max,
-        k_ideal = ticks.k_ideal,
-        Q = ticks.Q,
-        granularity_weight = ticks.granularity_weight,
-        simplicity_weight = ticks.simplicity_weight,
-        coverage_weight = ticks.coverage_weight,
-        niceness_weight = ticks.niceness_weight
+        ticks.k_min,
+        ticks.k_max,
+        ticks.k_ideal,
+        ticks.Q,
+        ticks.granularity_weight,
+        ticks.simplicity_weight,
+        ticks.coverage_weight,
+        ticks.niceness_weight
     )
 
     return ticklocations

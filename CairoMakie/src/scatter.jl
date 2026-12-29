@@ -62,10 +62,10 @@ function draw_atomic_scatter(ctx, attr::NamedTuple)
     font = attr.font
     markerspace = attr.markerspace
     billboard = attr.billboard
-    cam = (
-        resolution = attr.resolution,
-        projectionview = attr.projectionview,
-        eye_to_clip = attr.eye_to_clip,
+    cam = (;
+        attr.resolution,
+        attr.projectionview,
+        attr.eye_to_clip,
         view = attr.cam_view,
     )
     args = (
@@ -158,10 +158,10 @@ function draw_text(ctx, attr::NamedTuple)
     glowcolor = attr.glowcolor
     glow_r, glow_g, glow_b, glow_a = rgbatuple(glowcolor)
     size_model = attr.size_model
-    cam = (
-        resolution = attr.resolution,
-        projectionview = attr.projectionview,
-        eye_to_clip = attr.eye_to_clip,
+    cam = (;
+        attr.resolution,
+        attr.projectionview,
+        attr.eye_to_clip,
         view = attr.cam_view,
     )
 

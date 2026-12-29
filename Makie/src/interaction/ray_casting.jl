@@ -246,7 +246,7 @@ function ray_assisted_pick(obj, xy = events(obj).mouseposition[]; apply_transfor
     isnothing(plot) && return (plot, idx, Point3f(NaN))
     scene = parent_scene(plot)
     ray = Ray(scene, xy .- minimum(viewport(scene)[]))
-    pos = position_on_plot(plot, idx, ray, apply_transform = apply_transform)
+    pos = position_on_plot(plot, idx, ray; apply_transform)
     return (plot, idx, pos)
 end
 
@@ -282,7 +282,7 @@ differs:
 function position_on_plot(plot::AbstractPlot, idx::Integer; apply_transform = true)
     return position_on_plot(
         plot, idx, ray_at_cursor(parent_scene(plot));
-        apply_transform = apply_transform
+        apply_transform
     )
 end
 

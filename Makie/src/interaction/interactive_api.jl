@@ -23,7 +23,7 @@ Calls `f(plot, idx)` whenever the mouse is over any of `plots`.
 `idx` is an index, e.g. when over a scatter plot, it will be the index of the
 hovered element
 """
-onpick(f, x, plots::AbstractPlot...; range = 1) = onpick(f, get_scene(x), plots..., range = range)
+onpick(f, x, plots::AbstractPlot...; range = 1) = onpick(f, get_scene(x), plots...; range)
 function onpick(f, scene::Scene, plots::AbstractPlot...; range = 1)
     fplots = collect_atomic_plots(plots)
     args = range == 1 ? (scene,) : (scene, range)
@@ -44,7 +44,7 @@ See also: [`is_mouseinside`](@ref)
 function mouse_in_scene(scene::Scene; priority = 0)
     p = rootparent(scene)
     output = Observable(Vec2(0.0))
-    on(events(scene).mouseposition, priority = priority) do mp
+    on(events(scene).mouseposition; priority) do mp
         output[] = Vec(mp) .- minimum(viewport(scene)[])
         return Consume(false)
     end
@@ -263,10 +263,10 @@ function select_rectangle(scene; blocking = false, priority = 2, strokewidth = 3
 
     # Create an initially hidden rectangle
     plotted_rect = poly!(
-        scene, rect, visible = false, color = RGBAf(0, 0, 0, 0), strokecolor = RGBAf(0.1, 0.1, 0.8, 0.5), strokewidth = strokewidth, kwargs...,
+        scene, rect; visible = false, color = RGBAf(0, 0, 0, 0), strokecolor = RGBAf(0.1, 0.1, 0.8, 0.5), strokewidth, kwargs...,
     )
 
-    on(events(scene).mousebutton, priority = priority) do event
+    on(events(scene).mousebutton; priority) do event
         if event.button == key
             if event.action == Mouse.press && is_mouseinside(scene)
                 mp = mouseposition(scene)
@@ -292,7 +292,7 @@ function select_rectangle(scene; blocking = false, priority = 2, strokewidth = 3
 
         return Consume(false)
     end
-    on(events(scene).mouseposition, priority = priority) do event
+    on(events(scene).mouseposition; priority) do event
         if waspressed[]
             mp = mouseposition(scene)
             mini = minimum(rect[])
@@ -330,7 +330,7 @@ function select_line(scene; blocking = false, priority = 2, kwargs...)
         linewidth = 4, kwargs...,
     )
 
-    on(events(scene).mousebutton, priority = priority) do event
+    on(events(scene).mousebutton; priority) do event
         if event.button == key && is_mouseinside(scene)
             mp = mouseposition(scene)
             if event.action == Mouse.press
@@ -354,7 +354,7 @@ function select_line(scene; blocking = false, priority = 2, kwargs...)
         end
         return Consume(false)
     end
-    on(events(scene).mouseposition, priority = priority) do event
+    on(events(scene).mouseposition; priority) do event
         if waspressed[]
             mp = mouseposition(scene)
             line[][2] = mp
@@ -391,7 +391,7 @@ function select_point(scene; blocking = false, priority = 2, kwargs...)
         color = RGBAf(0.1, 0.1, 0.8, 0.5), kwargs...,
     )
 
-    on(events(scene).mousebutton, priority = priority) do event
+    on(events(scene).mousebutton; priority) do event
         if event.button == key && is_mouseinside(scene)
             mp = mouseposition(scene)
             if event.action == Mouse.press
@@ -412,7 +412,7 @@ function select_point(scene; blocking = false, priority = 2, kwargs...)
         end
         return Consume(false)
     end
-    on(events(scene).mouseposition, priority = priority) do event
+    on(events(scene).mouseposition; priority) do event
         if waspressed[]
             mp = mouseposition(scene)
             point[][1] = mp

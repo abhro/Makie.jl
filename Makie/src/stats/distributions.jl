@@ -101,7 +101,7 @@ end
 
 function convert_arguments(::Type{<:QQPlot}, x′, y; qqline = :none)
     x = maybefit(x′, y)
-    points, line = fit_qqplot(x, y; qqline = qqline)
+    points, line = fit_qqplot(x, y; qqline)
     return (points, line)
 end
 
@@ -110,12 +110,12 @@ function convert_arguments(::Type{<:QQPlot}, y; qqline = :none, distribution = n
         throw(ArgumentError("When calling QQPlot with a single array argument, the `distribution` keyword argument must be provided"))
     end
     x = maybefit(distribution, y)
-    points, line = fit_qqplot(x, y; qqline = qqline)
+    points, line = fit_qqplot(x, y; qqline)
     return (points, line)
 end
 
 convert_arguments(::Type{<:QQNorm}, y; qqline = :none) =
-    convert_arguments(QQPlot, Distributions.Normal(0, 1), y; qqline = qqline)
+    convert_arguments(QQPlot, Distributions.Normal(0, 1), y; qqline)
 
 used_attributes(::Type{<:QQNorm}, y) = (:qqline,)
 used_attributes(::Type{<:QQPlot}, x, y) = (:qqline,)

@@ -195,7 +195,7 @@ Base.@nospecializeinfer function handle_transformation!(plot::Plot, parent::Scen
     # connect updates
     # TODO: These should not be added as inputs. But how do we update them otherwise?
     if haskey(plot, :model) && haskey(plot.attributes.inputs, :model)
-        on(model -> update!(plot, model = model), plot, transformationmatrix(plot), update = true)
+        on(model -> update!(plot; model), plot, transformationmatrix(plot), update = true)
     else
         add_input!(plot.attributes, :model, transformationmatrix(plot))
     end

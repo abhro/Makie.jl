@@ -94,7 +94,7 @@ y = rand(300)
 
 for (i, cellsize) in enumerate([0.1, 0.15, 0.2, 0.25])
     ax = Axis(f[fldmod1(i, 2)...], title = "cellsize = $cellsize", aspect = DataAspect())
-    hexbin!(ax, x, y, cellsize = cellsize)
+    hexbin!(ax, x, y; cellsize)
     wireframe!(ax, Rect2f(Point2f.(x, y)), color = :red)
     scatter!(ax, x, y, color = :red, markersize = 5)
 end
@@ -117,7 +117,7 @@ y = randn(100000)
 
 for (i, threshold) in enumerate([1, 10, 100, 500])
     ax = Axis(f[fldmod1(i, 2)...], title = "threshold = $threshold", aspect = DataAspect())
-    hexbin!(ax, x, y, cellsize = 0.4, threshold = threshold)
+    hexbin!(ax, x, y; cellsize = 0.4, threshold)
 end
 f
 ```
@@ -190,7 +190,7 @@ weights = [nothing, rand(length(points)), Makie.StatsBase.eweights(length(points
 weight_labels = ["No weights", "Vector{<: Real}", "Exponential weights (StatsBase.eweights)", "StatesBase.weights(randn(...))"]
 
 for (i, (weight, title)) in enumerate(zip(weights, weight_labels))
-    ax = Axis(f[fldmod1(i, 2)...], title = title, aspect = DataAspect())
+    ax = Axis(f[fldmod1(i, 2)...]; title, aspect = DataAspect())
     hexbin!(ax, points; weights = weight)
     autolimits!(ax)
 end

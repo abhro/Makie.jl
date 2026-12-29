@@ -76,10 +76,10 @@ end
     xend = xstart + 100
     half_w = linewidth / 2
 
-    lines!(s, Point2f[(xstart, half), (xend, half)], linewidth = linewidth)
+    lines!(s, Point2f[(xstart, half), (xend, half)]; linewidth)
     scatter!(s, Point2f[(xstart, half + half_w), (xstart, half - half_w), (xend, half + half_w), (xend, half - half_w)], color = :red, markersize = 2)
 
-    l2 = linesegments!(s, Point2f[(xstart, half), (xend, half)], linewidth = linewidth, color = :gray)
+    l2 = linesegments!(s, Point2f[(xstart, half), (xend, half)]; linewidth, color = :gray)
     s2 = scatter!(s, Point2f[(xstart, half + half_w), (xstart, half - half_w), (xend, half + half_w), (xend, half - half_w)], color = :red, markersize = 2)
 
     for p in (l2, s2)

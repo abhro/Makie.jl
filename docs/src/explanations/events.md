@@ -141,7 +141,7 @@ color = map(i -> colors[mod1(i, length(colors))], idx)
 points = Observable(Point2f[])
 
 scene = Scene(camera = campixel!)
-linesegments!(scene, points, color = color)
+linesegments!(scene, points; color)
 scatter!(scene, points, color = :gray, strokecolor = color, strokewidth = 1)
 
 on(events(scene).mousebutton) do event
@@ -183,7 +183,7 @@ color = map(i -> colors[mod1(i, length(colors))], idx)
 points = Observable(Point2f[])
 
 scene = Scene(camera = campixel!)
-linesegments!(scene, points, color = color)
+linesegments!(scene, points; color)
 scatter!(scene, points, color = :gray, strokecolor = color, strokewidth = 1)
 
 on(events(scene).mousebutton) do event

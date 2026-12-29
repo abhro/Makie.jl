@@ -44,9 +44,9 @@ end
     options = zip(["Square Root", "Square", "Sine", "Cosine"], funcs)
 
     menu1 = Menu(fig, options = ["viridis", "heat", "blues"], default = 1)
-    menu2 = Menu(fig, options = options, default = "Square")
-    menu3 = Menu(fig, options = options, default = nothing)
-    menu4 = Menu(fig, options = options, default = nothing)
+    menu2 = Menu(fig; options, default = "Square")
+    menu3 = Menu(fig; options, default = nothing)
+    menu4 = Menu(fig; options, default = nothing)
 
     fig[1, 1] = grid!(
         [
@@ -507,7 +507,7 @@ end
     f = Figure(size = (800, 600))
     for (i, theta_0) in enumerate((0, -pi / 6, pi / 2))
         for (j, thetalims) in enumerate(((0, 2pi), (-pi / 2, pi / 2), (0, pi / 12)))
-            po = PolarAxis(f[i, j], theta_0 = theta_0, thetalimits = thetalims, rlimits = (1 + 2(j - 1), 7))
+            po = PolarAxis(f[i, j]; theta_0, thetalimits = thetalims, rlimits = (1 + 2(j - 1), 7))
             po.scene.backgroundcolor[] = RGBAf(1, 0.5, 0.5, 1)
             lines!(po, range(0, 20pi, length = 201), range(0, 10, length = 201), color = :white, linewidth = 5)
 
@@ -586,8 +586,8 @@ end
         for (x, rev) in enumerate((true, false))
             for (y, aspect) in enumerate((:data, :equal, (1.2, 0.8, 1.0)))
                 ax = Axis3(
-                    gl[y, x], viewmode = viewmode, xreversed = rev, aspect = aspect,
-                    protrusions = protrusions, perspectiveness = perspectiveness
+                    gl[y, x]; viewmode, xreversed = rev, aspect,
+                    protrusions, perspectiveness
                 )
                 mesh!(ax, cat, color = cs)
 

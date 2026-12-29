@@ -1,4 +1,4 @@
-Label(x, text; kwargs...) = Label(x; text = text, kwargs...)
+Label(x, text; kwargs...) = Label(x; text, kwargs...)
 
 function initialize_block!(l::Label)
 
@@ -8,9 +8,9 @@ function initialize_block!(l::Label)
     textpos = Observable(Point3f(0, 0, 0))
     word_wrap_width = Observable(-1.0f0)
     t = text!(
-        topscene, textpos, text = l.text, fontsize = l.fontsize, font = l.font, color = l.color,
-        visible = l.visible, align = (:center, :center), rotation = l.rotation, markerspace = :data,
-        justification = l.justification, lineheight = l.lineheight, word_wrap_width = word_wrap_width,
+        topscene, textpos; l.text, l.fontsize, l.font, l.color,
+        l.visible, align = (:center, :center), l.rotation, markerspace = :data,
+        l.justification, l.lineheight, word_wrap_width,
         inspectable = false
     )
 

@@ -541,12 +541,12 @@ end
 
 function Makie.plot!(plot::EditableText)
     text_plot = text!(
-        plot, plot.position; text = plot.text,
-        color = plot.color, font = plot.font, fonts = plot.fonts,
-        fontsize = plot.fontsize, align = plot.align,
-        lineheight = plot.lineheight,
-        space = plot.space, markerspace = :pixel,
-        visible = plot.visible, inspectable = false,
+        plot, plot.position; plot.text,
+        plot.color, plot.font, plot.fonts,
+        plot.fontsize, plot.align,
+        plot.lineheight,
+        plot.space, markerspace = :pixel,
+        plot.visible, inspectable = false,
     )
     Makie.register_markerspace_positions!(text_plot, Point2f)
 
@@ -876,7 +876,7 @@ function attach_editabletext_events!(
                 li = line_idx_obs[]
                 n_lines = n_lines_obs[]
                 dir = key == Keyboard.up ? -1 : +1
-                commit_move!(c -> move_cursor_vertical(c, dir; anchors = anchors, line_idx = li, n_lines = n_lines, extend = shift))
+                commit_move!(c -> move_cursor_vertical(c, dir; anchors, line_idx = li, n_lines, extend = shift))
                 return Consume(true)
 
             elseif key == Keyboard.backspace

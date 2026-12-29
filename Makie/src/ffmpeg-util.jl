@@ -333,7 +333,7 @@ function VideoStream(
     # Decide on the element type we'll write to ffmpeg (prefer 8-bit integer color types)
     write_eltype = _write_eltype_for_ffmpeg(eltype(first_frame))
     buffer = Matrix{write_eltype}(undef, xdim, ydim)
-    @debug "FFmpeg input" frame_eltype = eltype(first_frame) write_eltype = write_eltype
+    @debug "FFmpeg input" frame_eltype = eltype(first_frame) write_eltype
     input_pixel_format = _color_type_to_ffmpeg_string(write_eltype)
     vso = VideoStreamOptions(format, framerate, compression, profile, input_pixel_format, pixel_format, loop, loglevel, "pipe:0", true)
     cmd = to_ffmpeg_cmd(vso, xdim, ydim)
@@ -399,7 +399,7 @@ end
 function convert_video(input_path, output_path; video_options...)
     p, typ = splitext(output_path)
     format = lstrip(typ, '.')
-    vso = VideoStreamOptions(; format = format, input = input_path, rawvideo = false, video_options...)
+    vso = VideoStreamOptions(; format, input = input_path, rawvideo = false, video_options...)
     cmd = to_ffmpeg_cmd(vso)
     return run(`$(FFMPEG_jll.ffmpeg()) $cmd $output_path`)
 end

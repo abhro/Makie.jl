@@ -243,27 +243,27 @@ function Makie.plot!(p::Triplot{<:Tuple{<:DelTri.Triangulation}})
     end
 
     poly!(
-        p, p.triangle_points, p.triangle_faces; strokewidth = p.strokewidth, strokecolor = p.strokecolor,
-        color = p.triangle_color, linestyle = p.linestyle
+        p, p.triangle_points, p.triangle_faces; p.strokewidth, p.strokecolor,
+        color = p.triangle_color, p.linestyle
     )
     linesegments!(
         p, p.ghost_edges; color = p.ghost_edge_color, linewidth = p.ghost_edge_linewidth,
-        linecap = p.linecap, linestyle = p.ghost_edge_linestyle, visible = p.show_ghost_edges,
+        p.linecap, linestyle = p.ghost_edge_linestyle, visible = p.show_ghost_edges,
         xautolimits = false, yautolimits = false
     )
     lines!(
         p, p.convex_hull; color = p.convex_hull_color, linewidth = p.convex_hull_linewidth,
-        linecap = p.linecap, joinstyle = p.joinstyle, miter_limit = p.miter_limit,
+        p.linecap, p.joinstyle, p.miter_limit,
         linestyle = p.convex_hull_linestyle, depth_shift = -1.0f-5, visible = p.show_convex_hull,
     )
     linesegments!(
         p, p.constrained_edges; color = p.constrained_edge_color, depth_shift = -2.0f-5,
-        linecap = p.linecap, linewidth = p.constrained_edge_linewidth,
+        p.linecap, linewidth = p.constrained_edge_linewidth,
         linestyle = p.constrained_edge_linestyle, visible = p.show_constrained_edges
     )
     scatter!(
-        p, p.scatter_points; markersize = p.markersize, color = p.markercolor,
-        strokecolor = p.strokecolor, marker = p.marker, visible = p.show_points, depth_shift = -3.0f-5
+        p, p.scatter_points; p.markersize, color = p.markercolor,
+        p.strokecolor, p.marker, visible = p.show_points, depth_shift = -3.0f-5
     )
     return p
 end

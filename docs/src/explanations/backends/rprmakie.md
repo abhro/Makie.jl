@@ -37,7 +37,7 @@ lights = [
 
 # Only LScene is supported right now,
 # since the other projections don't map to the physical accurate Camera in RPR.
-ax = LScene(fig[1, 1]; show_axis = false, scenekw = (lights = lights,))
+ax = LScene(fig[1, 1]; show_axis = false, scenekw = (; lights))
 # Note that since RPRMakie doesn't yet support text (this is being worked on!),
 # you can't show a 3d axis yet.
 
@@ -67,7 +67,7 @@ refresh = Observable(nothing) # Optional observable that triggers rerendering
 display(ax.scene; backend = GLMakie) # Make sure to display scene first in GLMakie
 # Replace the scene with an interactively rendered RPR output.
 # See more about this in the RPRMakie interop example
-context, task = RPRMakie.replace_scene_rpr!(ax.scene, screen; refresh = refresh)
+context, task = RPRMakie.replace_scene_rpr!(ax.scene, screen; refresh)
 # If one doesn't create the Screen manually to create custom materials,
 # display(ax.scene), show(io, MIME"image/png", ax.scene), save("rpr.png", ax.scene)
 # Should work just like with other backends.
@@ -92,7 +92,7 @@ radiance = 500
 lights = [EnvironmentLight(1.0, load(RPR.assetpath("studio026.exr"))),
             PointLight(Vec3f(10), RGBf(radiance, radiance, radiance * 1.1))]
 fig = Figure(; size = (1500, 700));
-ax = LScene(fig[1, 1]; show_axis = false, scenekw = (; lights = lights))
+ax = LScene(fig[1, 1]; show_axis = false, scenekw = (; lights))
 screen = RPRMakie.Screen(ax.scene; plugin = RPR.Northstar, iterations = 400)
 
 matsys = screen.matsys
@@ -172,7 +172,7 @@ radiance = 30000
 lights = [EnvironmentLight(1.0, load(RPR.assetpath("studio026.exr"))),
             PointLight(Vec3f(0, 100, 100), RGBf(radiance, radiance, radiance))]
 
-ax = LScene(fig[1, 1]; show_axis = false, scenekw = (lights = lights,))
+ax = LScene(fig[1, 1]; show_axis = false, scenekw = (; lights))
 
 mini, maxi = extrema(data)
 data_normed = ((data .- mini) ./ (maxi - mini))
@@ -180,7 +180,7 @@ data_normed = ((data .- mini) ./ (maxi - mini))
 material = glow_material(data_normed)
 
 pltobj = surface!(ax, lon, lat, data_normed .* 20;
-                    material = material, colormap = [:black, :white, :brown],
+                    material, colormap = [:black, :white, :brown],
                     colorrange = (0.2, 0.8) .* 20)
 # Set the camera to a nice angle
 cam = cameracontrols(ax.scene)
@@ -300,7 +300,7 @@ cam.fov[] = 30
 
 display(fig)
 
-context, task = RPRMakie.replace_scene_rpr!(ax.scene, screen; refresh = refresh)
+context, task = RPRMakie.replace_scene_rpr!(ax.scene, screen; refresh)
 
 # Change light parameters interactively
 begin
@@ -361,7 +361,7 @@ function plot_part!(scene, parent, name::String)
     else
         translate!(trans, -ptrans.translation[])
     end
-    return mesh!(scene, m; color = color, transformation = trans)
+    return mesh!(scene, m; color, transformation = trans)
 end
 
 function plot_lego_figure(s, floor = true)
@@ -391,7 +391,7 @@ lights = [
     EnvironmentLight(1.5, rotl90(load(assetpath("sunflowers_1k.hdr"))')),
     PointLight(Vec3f(50, 0, 200), RGBf(radiance, radiance, radiance * 1.1)),
 ]
-s = Scene(size = (500, 500), lights = lights)
+s = Scene(; size = (500, 500), lights)
 
 cam3d!(s)
 c = cameracontrols(s)
@@ -482,7 +482,7 @@ scene = with_theme(theme_dark()) do
     radiance = 30
     lights = [EnvironmentLight(0.5, load(RPR.assetpath("starmap_4k.tif"))),
               PointLight(Vec3f(1, 1, 3), RGBf(radiance, radiance, radiance))]
-    ax = LScene(fig[1, 1]; show_axis = false, scenekw = (; lights = lights))
+    ax = LScene(fig[1, 1]; show_axis = false, scenekw = (; lights))
     n = 1024 ÷ 4 # 2048
     θ = LinRange(0, pi, n)
     φ = LinRange(-pi, pi, 2 * n)

@@ -56,7 +56,7 @@ scene = with_theme(theme_dark()) do
         EnvironmentLight(0.5, load(RPR.assetpath("starmap_4k.tif"))),
         PointLight(Vec3f(1, 1, 3), RGBf(radiance, radiance, radiance)),
     ]
-    ax = LScene(fig[1, 1]; show_axis = false, scenekw = (lights = lights,))
+    ax = LScene(fig[1, 1]; show_axis = false, scenekw = (; lights))
     n = 1024 ÷ 4 # 2048
     θ = LinRange(0, pi, n)
     φ = LinRange(-pi, pi, 2 * n)

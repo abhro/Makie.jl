@@ -167,14 +167,14 @@ function plot!(pl::Bracket)
     # Avoid scale!() / translate!() / rotate!() affecting these a second time
     series!(
         pl, pl.bezierpath_points; space = :pixel, solid_color = pl.color,
-        linewidth = pl.linewidth, linestyle = pl.linestyle, linecap = pl.linecap,
-        joinstyle = pl.joinstyle, miter_limit = pl.miter_limit,
+        pl.linewidth, pl.linestyle, pl.linecap,
+        pl.joinstyle, pl.miter_limit,
         transformation = :nothing
     )
     text!(
-        pl, pl.text_tuples, space = :pixel, align = pl.align, offset = pl.finaltextoffset,
-        fontsize = pl.fontsize, font = pl.font, rotation = pl.autorotations, color = pl.textcolor,
-        justification = pl.justification, transformation = :nothing
+        pl, pl.text_tuples; space = :pixel, pl.align, offset = pl.finaltextoffset,
+        pl.fontsize, pl.font, rotation = pl.autorotations, color = pl.textcolor,
+        pl.justification, transformation = :nothing
     )
     return pl
 end

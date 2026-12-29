@@ -19,7 +19,7 @@ categories = rand(1:3, 1000)
 values = randn(1000)
 dodge = rand(1:2, 1000)
 
-boxplot(categories, values, dodge = dodge, show_notch = true, color = dodge)
+boxplot(categories, values; dodge, show_notch = true, color = dodge)
 ```
 
 Colors are customizable. The `color` attribute refers to the color of the boxes, whereas
@@ -36,7 +36,7 @@ categories = rand(1:3, 1000)
 values = randn(1000)
 dodge = rand(1:2, 1000)
 
-boxplot(categories, values, dodge = dodge, show_notch = true, color = map(d->d==1 ? :blue : :red, dodge) , outliercolor = rand([:red, :green, :blue, :black, :yellow], 1000))
+boxplot(categories, values; dodge, show_notch = true, color = map(d->d==1 ? :blue : :red, dodge) , outliercolor = rand([:red, :green, :blue, :black, :yellow], 1000))
 ```
 
 #### Using statistical weights

@@ -144,7 +144,7 @@ function plot!(p::Voronoiplot{<:Tuple{<:Vector{<:Point{N}}}}) where {N}
     map!(p, [:transform_func, positions, :smooth], :vorn) do tf, ps, smooth
         transformed = Makie.apply_transform(tf, ps)
         tri = DelTri.triangulate(transformed, randomise = false)
-        vorn = DelTri.voronoi(tri, clip = smooth, smooth = smooth, randomise = false)
+        vorn = DelTri.voronoi(tri; clip = smooth, smooth, randomise = false)
         return vorn
     end
 
@@ -220,21 +220,21 @@ function plot!(p::Voronoiplot{<:Tuple{<:DelTri.VoronoiTessellation}})
 
     poly!(
         p, p.polygons;
-        strokecolor = p.strokecolor,
-        strokewidth = p.strokewidth,
+        p.strokecolor,
+        p.strokewidth,
         color = p.calculated_colors,
-        colormap = p.colormap,
-        colorscale = p.colorscale,
-        colorrange = p.colorrange,
-        lowclip = p.lowclip,
-        highclip = p.highclip,
-        nan_color = p.nan_color
+        p.colormap,
+        p.colorscale,
+        p.colorrange,
+        p.lowclip,
+        p.highclip,
+        p.nan_color
     )
 
     scatter!(
         p, p.generators;
-        markersize = p.markersize,
-        marker = p.marker,
+        p.markersize,
+        p.marker,
         color = p.markercolor,
         visible = p.show_generators,
         depth_shift = -2.0f-5

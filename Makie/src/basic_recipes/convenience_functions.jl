@@ -27,7 +27,7 @@ function showgradients(
         size = (800, length(cgrads) * 84),
     )
 
-    f = Figure(; size = size)
+    f = Figure(; size)
     ax = Axis(f[1, 1])
 
     labels = map(enumerate(cgrads)) do (i, cmap)

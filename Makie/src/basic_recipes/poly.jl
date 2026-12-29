@@ -34,32 +34,32 @@ convert_arguments(::Type{<:Poly}, m::GeometryBasics.GeometryPrimitive) = (m,)
 
 function plot!(plot::Poly{<:Tuple{Union{GeometryBasics.Mesh, GeometryPrimitive}}})
     mesh!(
-        plot, plot[1],
-        color = plot.color,
-        colormap = plot.colormap,
-        colorscale = plot.colorscale,
-        colorrange = plot.colorrange,
-        alpha = plot.alpha,
-        lowclip = plot.lowclip,
-        highclip = plot.highclip,
-        nan_color = plot.nan_color,
-        shading = plot.shading,
-        visible = plot.visible,
-        overdraw = plot.overdraw,
-        inspectable = plot.inspectable,
-        transparency = plot.transparency,
-        space = plot.space,
-        depth_shift = plot.depth_shift,
-        clip_planes = plot.clip_planes
+        plot, plot[1];
+        plot.color,
+        plot.colormap,
+        plot.colorscale,
+        plot.colorrange,
+        plot.alpha,
+        plot.lowclip,
+        plot.highclip,
+        plot.nan_color,
+        plot.shading,
+        plot.visible,
+        plot.overdraw,
+        plot.inspectable,
+        plot.transparency,
+        plot.space,
+        plot.depth_shift,
+        plot.clip_planes
     )
     wireframe!(
-        plot, plot[1],
-        color = plot.strokecolor, linestyle = plot.linestyle, space = plot.space,
-        linewidth = plot.strokewidth, linecap = plot.linecap,
-        visible = plot.visible, overdraw = plot.overdraw,
-        inspectable = plot.inspectable, transparency = plot.transparency,
+        plot, plot[1];
+        color = plot.strokecolor, plot.linestyle, plot.space,
+        linewidth = plot.strokewidth, plot.linecap,
+        plot.visible, plot.overdraw,
+        plot.inspectable, plot.transparency,
         colormap = plot.strokecolormap, depth_shift = plot.stroke_depth_shift,
-        clip_planes = plot.clip_planes
+        plot.clip_planes
     )
     return plot
 end
@@ -192,23 +192,23 @@ function plot!(plot::Poly{<:Tuple{<:Union{Polygon, MultiPolygon, Rect2, Circle, 
 
     mesh!(
         plot, plot.meshes;
-        visible = plot.visible,
-        shading = plot.shading,
-        color = plot.color,
-        colormap = plot.colormap,
-        colorscale = plot.colorscale,
-        colorrange = plot.colorrange,
-        lowclip = plot.lowclip,
-        highclip = plot.highclip,
-        nan_color = plot.nan_color,
-        alpha = plot.alpha,
-        overdraw = plot.overdraw,
-        fxaa = plot.fxaa,
-        transparency = plot.transparency,
-        inspectable = plot.inspectable,
-        space = plot.space,
-        depth_shift = plot.depth_shift,
-        clip_planes = plot.clip_planes
+        plot.visible,
+        plot.shading,
+        plot.color,
+        plot.colormap,
+        plot.colorscale,
+        plot.colorrange,
+        plot.lowclip,
+        plot.highclip,
+        plot.nan_color,
+        plot.alpha,
+        plot.overdraw,
+        plot.fxaa,
+        plot.transparency,
+        plot.inspectable,
+        plot.space,
+        plot.depth_shift,
+        plot.clip_planes
     )
 
     map!(to_lines, plot, [:polygon, :strokewidth], [:outline, :increment_at])
@@ -230,14 +230,14 @@ function plot!(plot::Poly{<:Tuple{<:Union{Polygon, MultiPolygon, Rect2, Circle, 
         end
     end
     return lines!(
-        plot, plot.outline, visible = plot.visible,
-        color = plot.computed_strokecolor, linestyle = plot.linestyle, alpha = plot.alpha,
+        plot, plot.outline; plot.visible,
+        color = plot.computed_strokecolor, plot.linestyle, plot.alpha,
         colormap = plot.strokecolormap,
-        linewidth = plot.strokewidth, linecap = plot.linecap,
-        joinstyle = plot.joinstyle, miter_limit = plot.miter_limit,
-        space = plot.space,
-        overdraw = plot.overdraw, transparency = plot.transparency,
-        inspectable = plot.inspectable, depth_shift = plot.stroke_depth_shift,
-        clip_planes = plot.clip_planes
+        linewidth = plot.strokewidth, plot.linecap,
+        plot.joinstyle, plot.miter_limit,
+        plot.space,
+        plot.overdraw, plot.transparency,
+        plot.inspectable, depth_shift = plot.stroke_depth_shift,
+        plot.clip_planes
     )
 end

@@ -29,7 +29,7 @@ end
     list = Observable{Any}([1, 2, 3, 4])
     xmax = Observable{Any}([0.25, 0.5, 0.75, 1])
 
-    p = hlines!(ax, list, xmax = xmax, color = :blue)
+    p = hlines!(ax, list; xmax, color = :blue)
     @test p.args[] === (list[],)
     @test p.xmax[] === xmax[]
     fig

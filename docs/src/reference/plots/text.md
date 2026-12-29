@@ -89,11 +89,11 @@ symbols = (:left, :center, :right)
 for ((justification, halign), point) in zip(Iterators.product(symbols, symbols), points)
 
     t = text!(scene,
-        point,
+        point;
         text = "a\nshort\nparagraph",
         color = (:black, 0.5),
         align = (halign, :center),
-        justification = justification)
+        justification)
 
     bb = boundingbox(t, :pixel)
     wireframe!(scene, bb, color = (:red, 0.2))

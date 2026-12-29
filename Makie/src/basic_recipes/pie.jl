@@ -80,10 +80,10 @@ function plot!(plot::Pie)
 
     # plot pieces as polys
     poly!(
-        plot, plot.polys,
-        color = plot.color, strokewidth = plot.strokewidth,
-        strokecolor = plot.strokecolor, inspectable = plot.inspectable,
-        visible = plot.visible, transparency = plot.transparency
+        plot, plot.polys;
+        plot.color, plot.strokewidth,
+        plot.strokecolor, plot.inspectable,
+        plot.visible, plot.transparency
     )
 
     return plot

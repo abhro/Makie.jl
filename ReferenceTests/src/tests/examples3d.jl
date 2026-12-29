@@ -627,13 +627,13 @@ end
         ax = LScene(fig[1, i], show_axis = false)
 
         for (color, shift) in zip((:red, :blue), (0.0f0, _shift))
-            mesh!(ax, prim, color = color, depth_shift = shift)
-            lines!(ax, ps, color = color, depth_shift = shift)
-            linesegments!(ax, ps .+ Point3f(-1, 1, 0), color = color, depth_shift = shift)
-            scatter!(ax, ps, color = color, markersize = 10, depth_shift = shift)
-            text!(ax, 0, 1, 1.1, text = "Test", color = color, depth_shift = shift)
+            mesh!(ax, prim; color, depth_shift = shift)
+            lines!(ax, ps; color, depth_shift = shift)
+            linesegments!(ax, ps .+ Point3f(-1, 1, 0); color, depth_shift = shift)
+            scatter!(ax, ps; color, markersize = 10, depth_shift = shift)
+            text!(ax, 0, 1, 1.1, text = "Test"; color, depth_shift = shift)
             surface!(ax, -1 .. 0, 1 .. 2, mat, colormap = [color, color], depth_shift = shift)
-            meshscatter!(ax, ps .+ Point3f(-1, 1, 0), color = color, depth_shift = shift)
+            meshscatter!(ax, ps .+ Point3f(-1, 1, 0); color, depth_shift = shift)
             # # left side in axis
             heatmap!(ax, 0 .. 1, 0 .. 1, mat, colormap = [color, color], depth_shift = shift)
             # # right side in axis
@@ -769,7 +769,7 @@ end
     rgba_data = [RGBAf(cos(x^2)^2, cos(y^2)^2, cos(z^2)^2, 0.5 + 0.5 * sin(x^2 + y^2 + z^2)) for x in r, y in r, z in r]
 
     clip_planes = [Plane3f(Vec3f(-1), 0.0)]
-    attr = (clip_planes = clip_planes, axis = (show_axis = false,), absorption = 5.0)
+    attr = (; clip_planes, axis = (; show_axis = false), absorption = 5.0)
 
     volume(
         f[1, 1], -10 .. 10, -10 .. 10, -10 .. 10, data; attr...,
@@ -907,11 +907,7 @@ end
         ]
 
         for box in boxes
-            mesh!(
-                lscene,
-                Rect3f(box.pos, box.size),
-                color = box.color,
-            )
+            mesh!(lscene, Rect3f(box.pos, box.size); box.color)
         end
 
         text!(

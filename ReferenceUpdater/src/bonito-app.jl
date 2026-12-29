@@ -1236,7 +1236,7 @@ function serve_update_page_from_dir(root_path)
 end
 
 function serve_update_page(; commit = nothing, pr = nothing)
-    tmpdir = download_artifacts(commit = commit, pr = pr)
+    tmpdir = download_artifacts(; commit, pr)
     @info "Creating Bonito app from folder $tmpdir."
     return serve_update_page_from_dir(tmpdir)
 end

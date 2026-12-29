@@ -112,12 +112,12 @@ end
 @testset "Cached glyphs and raw atlas entries on fresh pages" begin
     figure = Figure(size = (300, 160))
     font = Makie.to_font("TeX Gyre Heros Makie")
-    Label(figure[1, 1], "Redisplay Ωλ", fontsize = 30, font = font)
+    Label(figure[1, 1], "Redisplay Ωλ"; fontsize = 30, font)
     reference = nothing
     for _ in 1:2
         server = Bonito.Server("127.0.0.1", 0)
         page = Bonito.HTTPServer.ElectronDisplay(;
-            app = edisplay.window.app,
+            edisplay.window.app,
             options = Dict{String, Any}("show" => false, "webPreferences" => Dict("offscreen" => true, "backgroundThrottling" => false))
         )
         page.browserdisplay.server = server
@@ -180,7 +180,7 @@ end
     function open_page()
         server = Bonito.Server("127.0.0.1", 0)
         page = Bonito.HTTPServer.ElectronDisplay(;
-            app = edisplay.window.app,
+            edisplay.window.app,
             options = Dict{String, Any}("show" => false, "webPreferences" => Dict("offscreen" => true, "backgroundThrottling" => false))
         )
         page.browserdisplay.server = server

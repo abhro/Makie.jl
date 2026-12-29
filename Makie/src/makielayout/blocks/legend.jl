@@ -305,7 +305,7 @@ function initialize_block!(leg::Legend; entrygroups)
                     etexts,
                     Label(
                         scene; text = entry.label, fontsize = entry.labelsize,
-                        font = entry.labelfont, justification = justification,
+                        font = entry.labelfont, justification,
                         color = entry.labelcolor,
                         halign = entry.labelhalign, valign = entry.labelvalign
                     )
@@ -428,13 +428,13 @@ function legendelement_plots!(scene, element::MarkerElement, bbox::Observable{Re
     fracpoints = attrs.markerpoints
     points = lift((bb, fp) -> fractionpoint.(Ref(bb), fp), scene, bbox, fracpoints)
     scat = scatter!(
-        scene, points, color = attrs.markercolor, marker = attrs.marker,
-        markersize = attrs.markersize,
+        scene, points; color = attrs.markercolor, attrs.marker,
+        attrs.markersize,
         strokewidth = attrs.markerstrokewidth,
         strokecolor = attrs.markerstrokecolor, inspectable = false,
         colormap = attrs.markercolormap,
         colorrange = attrs.markercolorrange,
-        alpha = attrs.alpha,
+        attrs.alpha,
     )
 
     return [scat]
@@ -447,10 +447,10 @@ function legendelement_plots!(scene, element::LineElement, bbox::Observable{Rect
     fracpoints = attrs.linepoints
     points = lift((bb, fp) -> fractionpoint.(Ref(bb), fp), scene, bbox, fracpoints)
     lin = lines!(
-        scene, points, linewidth = attrs.linewidth, color = attrs.linecolor,
+        scene, points; attrs.linewidth, color = attrs.linecolor,
         colormap = attrs.linecolormap, colorrange = attrs.linecolorrange,
-        linestyle = attrs.linestyle, linecap = attrs.linecap, joinstyle = attrs.joinstyle,
-        inspectable = false, alpha = attrs.alpha
+        attrs.linestyle, attrs.linecap, attrs.joinstyle,
+        inspectable = false, attrs.alpha
     )
 
     return [lin]
@@ -461,10 +461,10 @@ function legendelement_plots!(scene, element::PolyElement, bbox::Observable{Rect
     attrs = element.attributes
     if haskey(attrs, :poly)
         pol = poly!(
-            scene, attrs.poly, strokewidth = attrs.polystrokewidth, color = attrs.polycolor,
+            scene, attrs.poly; strokewidth = attrs.polystrokewidth, color = attrs.polycolor,
             strokecolor = attrs.polystrokecolor, inspectable = false,
             colormap = attrs.polycolormap, colorrange = attrs.polycolorrange,
-            linestyle = attrs.linestyle, alpha = attrs.alpha
+            attrs.linestyle, attrs.alpha
         )
         on(bb -> translate!(pol, origin(bb)..., 0), scene, bbox)
     else
@@ -474,7 +474,7 @@ function legendelement_plots!(scene, element::PolyElement, bbox::Observable{Rect
             scene, points, strokewidth = attrs.polystrokewidth, color = attrs.polycolor,
             strokecolor = attrs.polystrokecolor, inspectable = false,
             colormap = attrs.polycolormap, colorrange = attrs.polycolorrange,
-            linestyle = attrs.linestyle, alpha = attrs.alpha
+            attrs.linestyle, attrs.alpha
         )
     end
 
@@ -493,8 +493,8 @@ function legendelement_plots!(scene, element::ImageElement, bbox::Observable{Rec
     end
     plt = image!(
         scene, map(first, scene, lims), map(last, scene, lims),
-        attr.data, colormap = attr.colormap, colorrange = attr.colorrange,
-        inspectable = false, alpha = attr.alpha, interpolate = attr.interpolate
+        attr.data; attr.colormap, attr.colorrange,
+        inspectable = false, attr.alpha, attr.interpolate
     )
 
     return [plt]
@@ -504,10 +504,10 @@ function legendelement_plots!(scene, element::MeshScatterElement, bbox::Observab
     merge!(element.attributes, defaultattrs)
     attr = element.attributes
     plt = meshscatter!(
-        scene, attr.position,
-        marker = attr.marker, markersize = attr.markersize, rotation = attr.rotation,
-        colormap = attr.colormap, colorrange = attr.colorrange,
-        color = attr.color, alpha = attr.alpha,
+        scene, attr.position;
+        attr.marker, attr.markersize, attr.rotation,
+        attr.colormap, attr.colorrange,
+        attr.color, attr.alpha,
         inspectable = false
     )
 
@@ -530,10 +530,10 @@ function legendelement_plots!(scene, element::MeshElement, bbox::Observable{Rect
     merge!(element.attributes, defaultattrs)
     attr = element.attributes
     plt = mesh!(
-        scene, attr.mesh,
-        colormap = attr.colormap, colorrange = attr.colorrange,
-        color = attr.color, alpha = attr.alpha,
-        inspectable = false, uv_transform = attr.uv_transform
+        scene, attr.mesh;
+        attr.colormap, attr.colorrange,
+        attr.color, attr.alpha,
+        inspectable = false, attr.uv_transform
     )
 
     # from Makie.decompose_translation_scale_rotation_matrix(Makie.lookat_basis(Vec3f(1), Vec3f(0), Vec3f(0,0,1)))
@@ -647,7 +647,7 @@ end
 
 
 function LegendEntry(label, content, legend; kwargs...)
-    attrs = Attributes(label = label)
+    attrs = Attributes(; label)
 
     kwargattrs = Attributes(kwargs)
     merge!(attrs, kwargattrs)
@@ -742,32 +742,32 @@ end
 function legendelements(plot::Union{Lines, LineSegments}, legend)
     ls = plot.linestyle[]
     return LegendElement[
-        LineElement(
+        LineElement(;
             plots = plot,
             color = extract_color(plot, legend[:linecolor]),
             linestyle = choose_scalar(ls isa Vector ? Linestyle(ls) : ls, legend[:linestyle]),
             linewidth = choose_scalar(plot.linewidth, legend[:linewidth]),
             linecap = choose_scalar(plot.linecap, legend[:linecap]),
             joinstyle = choose_scalar(get(plot, :joinstyle, legend[:joinstyle]), legend[:joinstyle]),
-            colormap = plot.colormap,
-            colorrange = plot.colorrange,
-            alpha = plot.alpha
+            plot.colormap,
+            plot.colorrange,
+            plot.alpha
         ),
     ]
 end
 
 function legendelements(plot::Scatter, legend)
     return LegendElement[
-        MarkerElement(
+        MarkerElement(;
             plots = plot,
             color = extract_color(plot, legend[:markercolor]),
             marker = choose_scalar(plot.marker, legend[:marker]),
             markersize = choose_scalar(plot.markersize, legend[:markersize]),
             strokewidth = choose_scalar(plot.strokewidth, legend[:markerstrokewidth]),
             strokecolor = choose_scalar(plot.strokecolor, legend[:markerstrokecolor]),
-            colormap = plot.colormap,
-            colorrange = plot.colorrange,
-            alpha = plot.alpha,
+            plot.colormap,
+            plot.colorrange,
+            plot.alpha,
         ),
     ]
 end
@@ -775,9 +775,9 @@ end
 function legendelements(plot::Union{Violin, BoxPlot, CrossBar}, legend)
     color = extract_color(plot, legend[:polycolor])
     return LegendElement[
-        PolyElement(
+        PolyElement(;
             plots = plot,
-            color = color,
+            color,
             strokecolor = choose_scalar(plot.strokecolor, legend[:polystrokecolor]),
             strokewidth = choose_scalar(plot.strokewidth, legend[:polystrokewidth]),
             colormap = get(plot, :colormap, :viridis),
@@ -800,7 +800,7 @@ function legendelements(plot::Band, legend)
             polystrokewidth = 0,
             polycolormap = plot.colormap,
             polycolorrange = plot.colorrange,
-            alpha = plot.alpha,
+            plot.alpha,
         ),
     ]
 end
@@ -808,14 +808,14 @@ end
 function legendelements(plot::Union{Poly, Density}, legend)
     color = Makie.extract_color(plot, legend[:polycolor])
     return LegendElement[
-        Makie.PolyElement(
+        Makie.PolyElement(;
             plots = plot,
-            color = color,
+            color,
             strokecolor = Makie.choose_scalar(plot.strokecolor, legend[:polystrokecolor]),
             strokewidth = Makie.choose_scalar(plot.strokewidth, legend[:polystrokewidth]),
-            colormap = plot.colormap,
-            colorrange = plot.colorrange,
-            linestyle = plot.linestyle,
+            plot.colormap,
+            plot.colorrange,
+            plot.linestyle,
             alpha = get(plot, :alpha, 1.0f0)
         ),
     ]
@@ -823,13 +823,13 @@ end
 
 function legendelements(plot::Mesh, legend)
     return LegendElement[
-        MeshElement(
+        MeshElement(;
             plots = plot,
             mesh = legend[:mesh],
             color = legend[:meshcolor],
-            alpha = plot.alpha,
-            colormap = plot.colormap,
-            colorrange = plot.colorrange,
+            plot.alpha,
+            plot.colormap,
+            plot.colorrange,
             uv_transform = automatic,
         ),
     ]
@@ -845,13 +845,13 @@ function legendelements(plot::Surface, legend)
     vals = legend.surfacevalues
     color = vals === automatic ? xyzs[end] : vals
     return LegendElement[
-        MeshElement(
+        MeshElement(;
             plots = plot,
-            mesh = mesh,
-            color = color,
-            colormap = plot.colormap,
+            mesh,
+            color,
+            plot.colormap,
             colorrange = legend[:surfacecolorrange],
-            alpha = plot.alpha,
+            plot.alpha,
             uv_transform = identity, # otherwise color values don't line up with mesh
         ),
     ]
@@ -860,11 +860,11 @@ end
 
 function legendelements(plot::Image, legend)
     return LegendElement[
-        ImageElement(
+        ImageElement(;
             plots = plot,
             limits = legend[:imagelimits],
             data = legend[:imagevalues],
-            colormap = plot.colormap,
+            plot.colormap,
             colorrange = legend.imagecolorrange,
             interpolate = true
         ),
@@ -873,11 +873,11 @@ end
 
 function legendelements(plot::Heatmap, legend)
     return LegendElement[
-        ImageElement(
+        ImageElement(;
             plots = plot,
             limits = legend[:heatmaplimits],
             data = legend[:heatmapvalues],
-            colormap = plot.colormap,
+            plot.colormap,
             colorrange = legend.heatmapcolorrange,
             interpolate = false
         ),
@@ -886,16 +886,16 @@ end
 
 function legendelements(plot::MeshScatter, legend)
     return LegendElement[
-        MeshScatterElement(
+        MeshScatterElement(;
             plots = plot,
             position = legend.meshscatterpoints,
             color = extract_color(plot, legend[:meshscattercolor]),
             marker = legend[:meshscattermarker],
             markersize = legend[:meshscattersize],
             rotation = legend[:meshscatterrotation],
-            colormap = plot.colormap,
-            colorrange = plot.colorrange,
-            alpha = plot.alpha,
+            plot.colormap,
+            plot.colorrange,
+            plot.alpha,
         ),
     ]
 end
@@ -1037,7 +1037,7 @@ function Legend(
         axis::Union{AbstractAxis, AbstractScene, AbstractArray{<:Union{AbstractAxis, AbstractScene}}},
         title = nothing; merge = false, unique = false, kwargs...
     )
-    plots, labels = get_labeled_plots(axis, merge = merge, unique = unique)
+    plots, labels = get_labeled_plots(axis; merge, unique)
     isempty(plots) && error("There are no plots with labels in the given axis that can be put in the legend. Supply labels to plotting functions like `plot(args...; label = \"My label\")`")
     return Legend(fig_or_scene, plots, labels, title; kwargs...)
 end

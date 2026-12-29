@@ -10,9 +10,9 @@
         for (i, linestyle) in enumerate(linestyles)
             lines!(
                 s,
-                scalar .* (points .+ Point2f(linewidth * 2, i * 3.25)),
-                linewidth = linewidth,
-                linestyle = linestyle,
+                scalar .* (points .+ Point2f(linewidth * 2, i * 3.25));
+                linewidth,
+                linestyle,
                 color = :black
             )
         end
@@ -54,7 +54,7 @@ end
             y = r * [-sin(angle / 2), 0, sin(angle / 2)]
 
             linewidth = 40 * 2.0^j
-            lines!(scene, x .+ sep * i, y .+ sep * j, color = RGBAf(0, 0, 0, 0.5), linewidth = linewidth)
+            lines!(scene, x .+ sep * i, y .+ sep * j; color = RGBAf(0, 0, 0, 0.5), linewidth)
             lines!(scene, x .+ sep * i, y .+ sep * j, color = :red)
         end
     end
@@ -246,10 +246,10 @@ function make_billboard_rotations_test_fig(marker)
             for (j, rot, lbl) in zip(1:3, [Billboard(phis), phis, quats], ["Billboard", "angles", "Quaternion"])
                 Label(fig[i + 2k, j][1, 1], "$space | $lbl | $transform_marker", tellwidth = false)
                 a, p = scatter(
-                    fig[i + 2k, j][2, 1], ps, marker = marker,
+                    fig[i + 2k, j][2, 1], ps; marker,
                     strokewidth = 2, strokecolor = :black, color = :yellow,
                     markersize = ms, markerspace = space, rotation = rot,
-                    transform_marker = transform_marker
+                    transform_marker
                 )
 
                 Makie.rotate!(p, Vec3f(1, 0.5, 0.1), 1.0)
@@ -304,9 +304,9 @@ end
             p = Point2f(i, j) .* 45
             scatter!(
                 s,
-                p,
+                p;
                 marker = m, markersize = 30, color = c,
-                strokewidth = strokewidth, strokecolor = oc,
+                strokewidth, strokecolor = oc,
             )
         end
     end
@@ -339,9 +339,9 @@ end
             p = Point2f(i, j) .* 45
             scatter!(
                 s,
-                p,
+                p;
                 marker = m, markersize = 30, color = c,
-                glowwidth = glowwidth, glowcolor = oc,
+                glowwidth, glowcolor = oc,
             )
         end
     end
@@ -360,8 +360,8 @@ end
         p = Point2f((i - 1) * 100 + 100, 200)
         scatter!(
             s,
-            p,
-            marker = marker,
+            p;
+            marker,
             markersize = 75,
             rotation = rot,
         )
@@ -451,7 +451,7 @@ end
     ]
 
     for (i, marker) in enumerate(markers)
-        scatter!(Point2f.(1:5, i), marker = marker, markersize = range(10, 30, length = 5), color = :black)
+        scatter!(Point2f.(1:5, i); marker, markersize = range(10, 30, length = 5), color = :black)
         scatter!(Point2f.(1:5, i), markersize = 4, color = :white)
 
         # # Debug - show bbox outline
@@ -481,7 +481,7 @@ end
 
     for (i, marker) in enumerate(markers)
         scatter!(
-            Point2f.(1:5, i), marker = marker,
+            Point2f.(1:5, i); marker,
             markersize = range(10, 30, length = 5), color = :orange,
             strokewidth = 2, strokecolor = :black
         )
@@ -558,7 +558,7 @@ end
     ]
 
     for (i, marker) in enumerate(markers)
-        scatter!(Point2f.(1:5, i), marker = marker, markersize = range(10, 50, length = 5), color = :black)
+        scatter!(Point2f.(1:5, i); marker, markersize = range(10, 50, length = 5), color = :black)
     end
 
     limits!(ax, 0, 6, 0, length(markers) + 1)
@@ -570,7 +570,7 @@ end
     p_big = decompose(Point2f, Circle(Point2f(0), 1))
     p_small = decompose(Point2f, Circle(Point2f(0), 0.5))
     marker = [Polygon(p_big, [p_small]), Polygon(reverse(p_big), [p_small]), Polygon(p_big, [reverse(p_small)]), Polygon(reverse(p_big), [reverse(p_small)])]
-    scatter(1:4, fill(0, 4), marker = marker, markersize = 100, color = 1:4, axis = (limits = (0, 5, -1, 1),))
+    scatter(1:4, fill(0, 4); marker, markersize = 100, color = 1:4, axis = (limits = (0, 5, -1, 1),))
 end
 
 function centered_rect(w, h)
@@ -614,7 +614,7 @@ end
 
 function draw_marker_test!(scene, marker, center; markersize = 300)
     # scatter!(scene, center, distancefield=matr, uv_offset_width=Vec4f(0, 0, 1, 1), markersize=600)
-    scatter!(scene, center, color = :black, marker = marker, markersize = markersize, markerspace = :pixel)
+    scatter!(scene, center; color = :black, marker, markersize, markerspace = :pixel)
 
     font = Makie.defaultfont()
     charextent = Makie.FreeTypeAbstraction.get_extent(font, marker)
@@ -1029,11 +1029,11 @@ end
 
     # no special transformations, must match
     limits = (0.8, 3.2, 0.8, 3.2)
-    ax = Axis(fig[1, 1], limits = limits)
+    ax = Axis(fig[1, 1]; limits)
     meshscatter!(ax, [Point2f(2)], marker = Circle(Point2f(0), 1.0f0); kwargs...)
-    ax = Axis(fig[1, 2], limits = limits)
+    ax = Axis(fig[1, 2]; limits)
     mesh!(ax, Circle(Point2f(2), 1.0f0); kwargs2...)
-    ax = Axis(fig[1, 3], limits = limits)
+    ax = Axis(fig[1, 3]; limits)
     scatter!(ax, [Point2f(1.5)], marker = Circle; markersize = 0.5, kwargs3...)
     scatter!(ax, [Point2f(2.5)], marker = FastPixel(), markersize = 0.5; kwargs3...)
     text!(ax, [Point2f(2)], text = "Test", fontsize = 0.4, align = (:center, :center); kwargs3...)
@@ -1092,17 +1092,17 @@ end
 
     # scale shrinks so left should be 2x bigger than rest
     limits = (-0.2, 2.2, -0.2, 2.2)
-    ax = Axis(fig[1, 1], limits = limits)
+    ax = Axis(fig[1, 1]; limits)
     p1 = meshscatter!(ax, [Point2f(2)], marker = Circle(Point2f(0), 1.0f0); transform_marker = false, kwargs...)
-    ax = Axis(fig[1, 2], limits = limits)
+    ax = Axis(fig[1, 2]; limits)
     p2 = mesh!(ax, Circle(Point2f(2), 1.0f0); kwargs2...)
-    ax = Axis(fig[1, 3], limits = limits)
+    ax = Axis(fig[1, 3]; limits)
     p3 = meshscatter!(ax, [Point2f(2)], marker = Circle(Point2f(0), 1.0f0); transform_marker = true, kwargs...)
-    ax = Axis(fig[1, 4], limits = limits)
+    ax = Axis(fig[1, 4]; limits)
     p4 = scatter!(ax, [Point2f(1)], marker = Circle; transform_marker = false, markersize = 0.5, kwargs3...)
     p5 = scatter!(ax, [Point2f(3)], marker = FastPixel(), transform_marker = false, markersize = 0.5; kwargs3...)
     p6 = text!(ax, [Point2f(2)], text = "Test", transform_marker = false, fontsize = 0.4, align = (:center, :center); kwargs3...)
-    ax = Axis(fig[1, 5], limits = limits)
+    ax = Axis(fig[1, 5]; limits)
     p7 = scatter!(ax, [Point2f(1)], marker = Circle; transform_marker = true, markersize = 0.5, kwargs3...)
     p8 = scatter!(ax, [Point2f(3)], marker = FastPixel(), transform_marker = true, markersize = 0.5; kwargs3...)
     p9 = text!(ax, [Point2f(2)], text = "Test", transform_marker = true, fontsize = 0.4, align = (:center, :center); kwargs3...)
@@ -1171,7 +1171,7 @@ end
         ]
 
         # Generate scatter plots with different marker types
-        kwargs = (markerspace = space, markersize = markersize, marker_offset = offset)
+        kwargs = (; markerspace = space, markersize, marker_offset = offset)
         scatter!(ax, Point2f(-5, y), marker = :ltriangle; kwargs...)
         scatter!(ax, Point2f(-3, y), marker = Circle; kwargs...)
         scatter!(ax, Point2f(-1, y), marker = Rect; kwargs...)
@@ -1188,7 +1188,7 @@ end
             rect_ps = [pos_ms .+ markersize .* xy .+ offset for xy in rect_corners]
             return rect_ps
         end
-        p = lines!(ax, vcat(transformed...), color = :black, linewidth = 2, space = space)
+        p = lines!(ax, vcat(transformed...); color = :black, linewidth = 2, space)
     end
 
     fig
@@ -1216,7 +1216,7 @@ end
         ]
 
         # Generate scatter plots with different marker types
-        kwargs = (markerspace = space, markersize = markersize, marker_offset = offset, rotation = rotation)
+        kwargs = (; markerspace = space, markersize, marker_offset = offset, rotation)
         scatter!(ax, Point2f(-5, y), marker = :ltriangle; kwargs...)
         scatter!(ax, Point2f(-2.5, y), marker = Circle; kwargs...)
         scatter!(ax, Point2f(0, y), marker = Rect; kwargs...)
@@ -1229,7 +1229,7 @@ end
             rect_ps = [pos_ms .+ markersize .* xy .+ offset for xy in rect_corners]
             return rect_ps
         end
-        p = lines!(ax, vcat(transformed...), color = :black, linewidth = 2, space = space)
+        p = lines!(ax, vcat(transformed...); color = :black, linewidth = 2, space)
     end
 
     fig
@@ -1253,7 +1253,7 @@ end
         ]
 
         # Generate scatter plots with different marker types
-        kwargs = (markerspace = space, markersize = markersize, marker_offset = offset, rotation = rotation)
+        kwargs = (; markerspace = space, markersize, marker_offset = offset, rotation)
         scatter!(ax, Point2f(-5, y), marker = :ltriangle; kwargs...)
         scatter!(ax, Point2f(-2.5, y), marker = Circle; kwargs...)
         scatter!(ax, Point2f(0, y), marker = Rect; kwargs...)
@@ -1270,7 +1270,7 @@ end
             end
             vcat(transformed...)
         end
-        p = lines!(ax, transformed, color = :black, linewidth = 2, space = space, depth_shift = -5.0f-2)
+        p = lines!(ax, transformed; color = :black, linewidth = 2, space, depth_shift = -5.0f-2)
     end
 
     fig

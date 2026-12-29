@@ -121,7 +121,7 @@ function plot!(plot::Violin)
             v = view(y, idxs)
             k = KernelDensity.kde(
                 v;
-                npoints = npoints,
+                npoints,
                 (bound === automatic ? NamedTuple() : (boundary = bound,))...,
                 (bw === automatic ? NamedTuple() : (bandwidth = bw,))...,
                 (w === automatic ? NamedTuple() : (weights = StatsBase.weights(view(w, idxs)),))...
@@ -130,7 +130,7 @@ function plot!(plot::Violin)
             i1, i2 = searchsortedfirst(k.x, l1), searchsortedlast(k.x, l2)
             kde = (x = view(k.x, i1:i2), density = view(k.density, i1:i2))
             c = getuniquevalue(color, idxs)
-            return (x = key.x, side = key.side, color = to_color(c), kde = kde, median = median(v), amount = length(idxs))
+            return (; key.x, key.side, color = to_color(c), kde, median = median(v), amount = length(idxs))
         end
     end
 
@@ -216,8 +216,8 @@ function plot!(plot::Violin)
         plot,
         plot.vertices;
         color = plot.colors,
-        strokecolor = plot.strokecolor,
-        strokewidth = plot.strokewidth,
+        plot.strokecolor,
+        plot.strokewidth,
     )
     linesegments!(
         plot,
@@ -225,7 +225,7 @@ function plot!(plot::Violin)
         color = plot.mediancolor,
         linewidth = plot.medianlinewidth,
         visible = plot.show_median,
-        inspectable = plot.inspectable
+        plot.inspectable
     )
     return plot
 end

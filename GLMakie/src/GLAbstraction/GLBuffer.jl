@@ -65,7 +65,7 @@ function GLBuffer(
         context, buffer::ShaderAbstractions.Buffer{T};
         buffertype::GLenum = GL_ARRAY_BUFFER, usage::GLenum = GL_STATIC_DRAW
     ) where {T <: GLArrayEltypes}
-    b = GLBuffer(context, ShaderAbstractions.data(buffer); buffertype = buffertype, usage = usage)
+    b = GLBuffer(context, ShaderAbstractions.data(buffer); buffertype, usage)
     au = ShaderAbstractions.updater(buffer)
     obsfunc = on(au.update) do (f, args)
         f(b, args...) # forward setindex! etc
@@ -98,7 +98,7 @@ end
 function indexbuffer(
         context, buffer::VectorTypes{T}; usage::GLenum = GL_STATIC_DRAW
     ) where {T <: GLArrayEltypes}
-    return GLBuffer(context, buffer, buffertype = GL_ELEMENT_ARRAY_BUFFER, usage = usage)
+    return GLBuffer(context, buffer; buffertype = GL_ELEMENT_ARRAY_BUFFER, usage)
 end
 # GPUArray interface
 function gpu_data(b::GLBuffer{T}) where {T}

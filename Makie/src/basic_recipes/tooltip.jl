@@ -164,10 +164,10 @@ function plot!(p::Tooltip{<:Tuple{<:VecTypes}})
     end
 
     p = textlabel!(
-        p, p[1], p.text, shape = p.shape,
+        p, p[1], p.text; p.shape,
 
-        padding = p.text_padding, justification = p.justification, text_align = p.text_align,
-        offset = p.text_offset, fontsize = p.fontsize, font = p.font,
+        padding = p.text_padding, p.justification, p.text_align,
+        offset = p.text_offset, p.fontsize, p.font,
 
         draw_on_top = false,
 
@@ -181,9 +181,9 @@ function plot!(p::Tooltip{<:Tuple{<:VecTypes}})
         linestyle = p.outline_linestyle,
         miter_limit = pi / 18,
 
-        transparency = p.transparency, visible = p.visible,
-        overdraw = p.overdraw, depth_shift = p.depth_shift,
-        inspectable = p.inspectable,
+        p.transparency, p.visible,
+        p.overdraw, p.depth_shift,
+        p.inspectable,
     )
 
     return p

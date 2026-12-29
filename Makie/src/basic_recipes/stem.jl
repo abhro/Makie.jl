@@ -86,39 +86,39 @@ function plot!(s::Stem{<:Tuple{<:AbstractVector{<:Point}}})
     end
 
     lines!(
-        s, s.trunkpoints,
+        s, s.trunkpoints;
         linewidth = s.trunkwidth,
         color = s.trunkcolor,
         colormap = s.trunkcolormap,
-        colorscale = s.colorscale,
+        s.colorscale,
         colorrange = s.trunkcolorrange,
-        visible = s.visible,
+        s.visible,
         linestyle = s.trunklinestyle,
-        inspectable = s.inspectable
+        s.inspectable
     )
     linesegments!(
-        s, s.stemtuples,
+        s, s.stemtuples;
         linewidth = s.stemwidth,
         color = s.stemcolor,
         colormap = s.stemcolormap,
-        colorscale = s.colorscale,
+        s.colorscale,
         colorrange = s.stemcolorrange,
-        visible = s.visible,
+        s.visible,
         linestyle = s.stemlinestyle,
-        inspectable = s.inspectable
+        s.inspectable
     )
     scatter!(
-        s, s[1],
-        color = s.color,
-        colormap = s.colormap,
-        colorscale = s.colorscale,
-        colorrange = s.colorrange,
-        markersize = s.markersize,
-        marker = s.marker,
-        strokecolor = s.strokecolor,
-        strokewidth = s.strokewidth,
-        visible = s.visible,
-        inspectable = s.inspectable
+        s, s[1];
+        s.color,
+        s.colormap,
+        s.colorscale,
+        s.colorrange,
+        s.markersize,
+        s.marker,
+        s.strokecolor,
+        s.strokewidth,
+        s.visible,
+        s.inspectable
     )
     return s
 end

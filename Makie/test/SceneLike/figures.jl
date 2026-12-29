@@ -50,7 +50,7 @@ end
         ylabel::String
     end
     function Makie.preferred_axis_attributes(::Type{<:Axis}, d::_AxisHintData, args...)
-        return (xlabel = d.xlabel, ylabel = d.ylabel)
+        return (; d.xlabel, d.ylabel)
     end
     function Makie.convert_arguments(::Type{<:Scatter}, d::_AxisHintData)
         return ([Point2f(i, sin(i)) for i in 1:5],)

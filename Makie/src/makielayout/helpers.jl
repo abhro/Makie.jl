@@ -368,7 +368,7 @@ function labelslider!(
         scene, label, range; format = string,
         sliderkw = Dict(), labelkw = Dict(), valuekw = Dict(), value_column_width = automatic, layoutkw...
     )
-    slider = Slider(scene; range = range, sliderkw...)
+    slider = Slider(scene; range, sliderkw...)
     label = Label(scene, label; labelkw...)
     valuelabel = Label(scene, lift(x -> apply_format(x, format), scene, slider.value); valuekw...)
     layout = hbox!(label, slider, valuelabel; layoutkw...)
@@ -392,7 +392,7 @@ function labelslider!(
         colsize!(layout, 3, value_column_width)
     end
 
-    return (slider = slider, label = label, valuelabel = valuelabel, layout = layout)
+    return (; slider, label, valuelabel, layout)
 end
 
 
@@ -433,13 +433,13 @@ function labelslidergrid!(
     Base.depwarn("labelslidergrid! is deprecated and will be removed in the future. Use SliderGrid instead.", :labelslidergrid!, force = true)
 
     elements = broadcast(labels, ranges, formats) do label, range, format
-        slider = Slider(scene; range = range, sliderkw...)
+        slider = Slider(scene; range, sliderkw...)
         label = Label(scene, label; halign = :left, labelkw...)
         valuelabel = Label(
             scene, lift(x -> apply_format(x, format), scene, slider.value); halign = :right,
             valuekw...
         )
-        (; slider = slider, label = label, valuelabel = valuelabel)
+        (; slider, label, valuelabel)
     end
 
     sliders = map(x -> x.slider, elements)
@@ -472,7 +472,7 @@ function labelslidergrid!(
         colsize!(layout, 3, value_column_width)
     end
 
-    return (sliders = sliders, labels = labels, valuelabels = valuelabels, layout = layout)
+    return (; sliders, labels, valuelabels, layout)
 end
 
 function apply_format(value, format)

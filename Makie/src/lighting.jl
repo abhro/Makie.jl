@@ -197,7 +197,7 @@ end
 
 function scale(::Type{T}, l::RectLight, s) where {T}
     scale = to_ndim(Vec2f, Float32.(s), 0)
-    u1 = l.u1; u2 = l.u2
+    (; u1, u2) = l
     if T === Accum
         u1 = scale[1] * u1
         u2 = scale[2] * u2
@@ -439,7 +439,7 @@ function set_light!(graph::ComputeGraph, idx; kwargs...)
     T = typeof(light)
     data = map(name -> get(kwargs, name, getfield(light, name)), fieldnames(T))
     lights[idx] = T(data...)
-    update!(graph, lights = lights)
+    update!(graph; lights)
     return
 end
 
@@ -453,7 +453,7 @@ set_light!(scene, idx, light::AbstractLight) = set_light!(get_scene(scene).compu
 function set_light!(graph::ComputeGraph, idx, light::AbstractLight)
     lights = graph[:lights][]::Vector{AbstractLight}
     lights[idx] = light
-    update!(graph, lights = lights)
+    update!(graph; lights)
     return
 end
 
@@ -477,7 +477,7 @@ function set_lights!(graph::ComputeGraph, lights)
     if any(l -> l isa AmbientLight, lights)
         error("The ambient light should be unique and controlled by `set_ambient_light!()`")
     end
-    update!(graph, lights = lights)
+    update!(graph; lights)
     return
 end
 
@@ -490,7 +490,7 @@ push_light!(scene, light) = push_light!(get_scene(scene).compute, light)
 function push_light!(graph::ComputeGraph, light::AbstractLight)
     lights = graph[:lights][]::Vector{AbstractLight}
     push!(lights, light)
-    update!(graph, lights = lights)
+    update!(graph; lights)
     return
 end
 function push_light!(graph::ComputeGraph, light::AmbientLight)

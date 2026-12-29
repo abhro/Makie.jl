@@ -280,13 +280,13 @@ Makie.@noconstprop function empty_screen(debugging::Bool, reuse::Bool, window)
             (GLFW.SCALE_TO_MONITOR, true),  # Windows & X11
             (GLFW.SCALE_FRAMEBUFFER, true), # OSX & Wayland
         ]
-        window = GLFW.Window(
+        window = GLFW.Window(;
             resolution = initial_resolution,
-            windowhints = windowhints,
+            windowhints,
             visible = false,
             focus = false,
             fullscreen = false,
-            debugging = debugging,
+            debugging,
         )
 
         # GLFW doesn't support setting the icon on OSX
@@ -455,7 +455,7 @@ function Screen(;
     config = Makie.merge_screen_config(ScreenConfig, Dict{Symbol, Any}(screen_config))
     isnothing(window) && check_window_visibility(config.visible)
     screen = screen_from_pool(config.debugging; window)
-    _apply_config!(screen, config; start_renderloop = start_renderloop)
+    _apply_config!(screen, config; start_renderloop)
     if !isnothing(resolution)
         resize!(screen, resolution...)
     end
@@ -528,7 +528,7 @@ end
 
 Makie.@noconstprop function Screen(scene::Scene; start_renderloop = true, screen_config...)
     config = Makie.merge_screen_config(ScreenConfig, Dict{Symbol, Any}(screen_config))
-    return Screen(scene, config; start_renderloop = start_renderloop)
+    return Screen(scene, config; start_renderloop)
 end
 
 # Open an interactive window
@@ -539,7 +539,7 @@ Makie.@noconstprop function Screen(
     !isnothing(visible) && (config.visible = visible)
     check_window_visibility(config.visible)
     screen = singleton_screen(config.debugging)
-    _apply_config!(screen, config; start_renderloop = start_renderloop)
+    _apply_config!(screen, config; start_renderloop)
     display_scene!(screen, scene)
     return screen
 end
@@ -552,7 +552,7 @@ Makie.@noconstprop function Screen(
     !isnothing(visible) && (config.visible = visible)
     check_window_visibility(config.visible)
     screen = singleton_screen(config.debugging)
-    _apply_config!(screen, config; start_renderloop = start_renderloop)
+    _apply_config!(screen, config; start_renderloop)
     display_scene!(screen, scene)
     return screen
 end
@@ -564,7 +564,7 @@ Makie.@noconstprop function Screen(
     )
     config.visible = false
     screen = singleton_screen(config.debugging)
-    _apply_config!(screen, config; start_renderloop = start_renderloop)
+    _apply_config!(screen, config; start_renderloop)
     display_scene!(screen, scene)
     return screen
 end

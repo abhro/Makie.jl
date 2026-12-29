@@ -29,7 +29,7 @@ recmesh = GeometryBasics.normal_mesh(Rect3f(Vec3f(-0.5), Vec3f(1)))
 RPRMakie.activate!(plugin = RPR.Northstar, iterations = 1, resource = RPR.RPR_CREATION_FLAGS_ENABLE_GPU1)
 f, ax, pl = meshscatter(
     xmin .. xmax, ymin .. ymax, mscaled;
-    axis = (; type = LScene, show_axis = false, scenekw = (; lights = lights)),
+    axis = (; type = LScene, show_axis = false, scenekw = (; lights)),
     marker = recmesh,
     color = mscaled,
     colorrange = Vec2f(0.000001, maxi),

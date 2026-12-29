@@ -190,7 +190,7 @@ function initialize_block!(m::Menu; default = 1)
         align = (:left, :center),
         focused = selection_focused,
         color = m.textcolor,
-        fontsize = m.fontsize,
+        m.fontsize,
         cursor_color = m.textcolor,
         space = :pixel,
         multiline = false,
@@ -212,8 +212,8 @@ function initialize_block!(m::Menu; default = 1)
     end
 
     placeholder_text = text!(
-        blockscene, selectiontextpos, text = m.search_placeholder, align = (:left, :center),
-        fontsize = m.fontsize,
+        blockscene, selectiontextpos; text = m.search_placeholder, align = (:left, :center),
+        m.fontsize,
         color = lift(c -> to_color((c, 0.4f0)), blockscene, m.textcolor),
         visible = placeholder_visible, inspectable = false
     )
@@ -242,8 +242,8 @@ function initialize_block!(m::Menu; default = 1)
     optionpolys = poly!(menuscene, optionrects, color = optionpolycolors, inspectable = false)
 
     optiontexts = text!(
-        menuscene, textpositions, text = optionstrings[], align = (:left, :center),
-        fontsize = m.fontsize, color = _option_text_colors(0, optionstrings[], m, filtered_indices),
+        menuscene, textpositions; text = optionstrings[], align = (:left, :center),
+        m.fontsize, color = _option_text_colors(0, optionstrings[], m, filtered_indices),
         inspectable = false
     )
 

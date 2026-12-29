@@ -167,13 +167,13 @@ function Observables.on(
         @nospecialize(observable::Union{Observable, Computed});
         update = false, priority = 0
     )
-    to_deregister = on(f, observable; update = update, priority = priority)::Observables.ObserverFunction
+    to_deregister = on(f, observable; update, priority)::Observables.ObserverFunction
     push!(scene.deregister_callbacks::Vector{Observables.ObserverFunction}, to_deregister)
     return to_deregister
 end
 
 function Observables.onany(@nospecialize(f), @nospecialize(scene::Union{Plot, Scene}), @nospecialize(observables...); update = false, priority = 0)
-    to_deregister = onany(f, observables...; priority = priority, update = update)
+    to_deregister = onany(f, observables...; priority, update)
     append!(scene.deregister_callbacks::Vector{Observables.ObserverFunction}, to_deregister)
     return to_deregister
 end
@@ -186,7 +186,7 @@ end
     observables = map(x -> x isa Computed ? ComputePipeline.get_observable!(x) : x, os)
     callback = Observables.MapCallback(f, result, observables)
     for o in observables
-        o isa AbstractObservable && on(callback, scene, o, priority = priority)
+        o isa AbstractObservable && on(callback, scene, o; priority)
     end
     update && callback(nothing)
     return result
@@ -197,8 +197,8 @@ end
         ignore_equal_values = false, priority = 0
     ) where {F}
     # note: the @inline prevents de-specialization due to the splatting
-    obs = Observable(f(arg1[], map(Observables.to_value, args)...); ignore_equal_values = ignore_equal_values)
-    map!(f, scene, obs, arg1, args...; update = false, priority = priority)
+    obs = Observable(f(arg1[], map(Observables.to_value, args)...); ignore_equal_values)
+    map!(f, scene, obs, arg1, args...; update = false, priority)
     return obs
 end
 
@@ -312,7 +312,7 @@ function Scene(;
         parent, events, scene_viewport, clear, cam, camera_controls,
         transformation, plots, m_theme,
         children, current_screens, bg, visible, ssao, _lights;
-        deregister_callbacks = deregister_callbacks
+        deregister_callbacks
     )
     camera isa Function && camera(scene)
 
@@ -357,17 +357,17 @@ function Scene(
         error("Unsupported typer visible: $(typeof(visible))")
     end
     child = Scene(;
-        events = events,
+        events,
         viewport = child_px_area,
         clear = convert(Observable{Bool}, clear),
-        camera = camera,
+        camera,
         visible = _visible,
-        camera_controls = camera_controls,
-        parent = parent,
-        transformation = transformation,
+        camera_controls,
+        parent,
+        transformation,
         current_screens = copy(parent.current_screens),
         theme = theme(parent),
-        deregister_callbacks = deregister_callbacks,
+        deregister_callbacks,
         kw...
     )
     # if !isnothing(listener)
@@ -434,7 +434,7 @@ struct OldAxis end
 zero_origin(area) = Recti(0, 0, widths(area))
 
 function child(scene::Scene; camera, attributes...)
-    return Scene(scene; camera = camera, attributes...)
+    return Scene(scene; camera, attributes...)
 end
 
 """
@@ -751,7 +751,7 @@ function collect_atomic_plots(xplot::Plot, plots = AbstractPlot[]; is_atomic_plo
         push!(plots, xplot)
     else
         for elem in xplot.plots
-            collect_atomic_plots(elem, plots; is_atomic_plot = is_atomic_plot)
+            collect_atomic_plots(elem, plots; is_atomic_plot)
         end
     end
     return plots
@@ -761,20 +761,20 @@ end
 function collect_atomic_plots(xplot::Text, plots = AbstractPlot[]; is_atomic_plot = is_atomic_plot)
     push!(plots, xplot)
     for elem in xplot.plots
-        collect_atomic_plots(elem, plots; is_atomic_plot = is_atomic_plot)
+        collect_atomic_plots(elem, plots; is_atomic_plot)
     end
     return plots
 end
 
 function collect_atomic_plots(array, plots = AbstractPlot[]; is_atomic_plot = is_atomic_plot)
     for elem in array
-        collect_atomic_plots(elem, plots; is_atomic_plot = is_atomic_plot)
+        collect_atomic_plots(elem, plots; is_atomic_plot)
     end
     return plots
 end
 
 function collect_atomic_plots(scene::Scene, plots = AbstractPlot[]; is_atomic_plot = is_atomic_plot)
-    collect_atomic_plots(scene.plots, plots; is_atomic_plot = is_atomic_plot)
-    collect_atomic_plots(scene.children, plots; is_atomic_plot = is_atomic_plot)
+    collect_atomic_plots(scene.plots, plots; is_atomic_plot)
+    collect_atomic_plots(scene.children, plots; is_atomic_plot)
     return plots
 end

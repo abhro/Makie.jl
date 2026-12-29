@@ -261,7 +261,7 @@ Creates a `Camera3D` with `zoom_shift_lookat = true` and `fixed_axis = true`.
 For more information, see [`Camera3D`](@ref)
 """
 cam3d!(scene; zoom_shift_lookat = true, fixed_axis = true, kwargs...) =
-    Camera3D(scene, zoom_shift_lookat = zoom_shift_lookat, fixed_axis = fixed_axis; kwargs...)
+    Camera3D(scene; zoom_shift_lookat, fixed_axis, kwargs...)
 
 """
     cam3d_cad!(scene[; kwargs...])
@@ -270,7 +270,7 @@ Creates a `Camera3D` with `cad = true`, `zoom_shift_lookat = false` and
 `fixed_axis = false`. For more information, see [`Camera3D`](@ref)
 """
 cam3d_cad!(scene; cad = true, zoom_shift_lookat = false, fixed_axis = false, kwargs...) =
-    Camera3D(scene, cad = cad, zoom_shift_lookat = zoom_shift_lookat, fixed_axis = fixed_axis; kwargs...)
+    Camera3D(scene; cad, zoom_shift_lookat, fixed_axis, kwargs...)
 
 function deselect_all_cameras!(scene)
     cam = cameracontrols(scene)

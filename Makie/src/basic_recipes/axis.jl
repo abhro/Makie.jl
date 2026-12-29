@@ -321,12 +321,11 @@ function plot!(axis::Axis3D)
     # Disable any non linear transform for the axis plot!
     axis.transformation.transform_func[] = identity
     textbuffer = TextBuffer(
-        axis, Point3, transparency = true, markerspace = :data,
-        inspectable = axis.inspectable, visible = axis.visible
+        axis, Point3; transparency = true, markerspace = :data,
+        axis.inspectable, axis.visible
     )
     linebuffer = LinesegmentBuffer(
-        axis, Point3, transparency = true, inspectable = axis.inspectable,
-        visible = axis.visible
+        axis, Point3; transparency = true, axis.inspectable, axis.visible
     )
 
     tstyle, ticks, frame = to_value.(getindex.(axis, (:names, :ticks, :frame)))

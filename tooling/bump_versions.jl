@@ -264,7 +264,7 @@ function bump_versions_interactive()
             custom_bumps[package] = ["patch", "minor", "major"][bump_choice]
         end
 
-        return bump_versions(packages = selected_packages, custom_bumps = custom_bumps)
+        return bump_versions(; packages = selected_packages, custom_bumps)
     else
         # Uniform bumping
         bump_type = ["patch", "minor", "major"][version_selection]

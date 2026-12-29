@@ -28,7 +28,7 @@ Label(f[1, 2], "Plot based clipping", tellwidth = false)
 a = LScene(f[2, 2])
 
 # backlight = 1 enables two-sided shading
-mesh!(a, Rect3f(Point3f(-1), Vec3f(2)), color = :gray, backlight = 1, clip_planes = clip_planes)
+mesh!(a, Rect3f(Point3f(-1), Vec3f(2)); color = :gray, backlight = 1, clip_planes)
 meshscatter!(a, points)
 mesh!(a, sphere, color = :orange)
 

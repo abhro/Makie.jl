@@ -17,7 +17,7 @@ begin
     fig = Figure(; size = (1000, 1000))
     radiance = 100
     lights = Makie.AbstractLight[PointLight(Vec3f(10), RGBf(radiance, radiance, radiance * 1.1))]
-    ax = LScene(fig[1, 1]; scenekw = (; lights = lights), show_axis = false)
+    ax = LScene(fig[1, 1]; scenekw = (; lights), show_axis = false)
     points = Point3f[]
     for i in 4:10
         n = i + 1

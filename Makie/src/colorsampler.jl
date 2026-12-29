@@ -116,7 +116,7 @@ function sampler(
         cmap::Union{Symbol, String}, n::Int = 20;
         scaling = Scaling(), alpha = 1.0, interpolation = Linear
     )
-    return sampler(cmap, LinRange(0, 1, n); scaling = scaling, alpha = alpha, interpolation = interpolation)
+    return sampler(cmap, LinRange(0, 1, n); scaling, alpha, interpolation)
 end
 
 function sampler(

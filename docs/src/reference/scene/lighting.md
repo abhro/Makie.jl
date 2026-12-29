@@ -83,7 +83,7 @@ lights = [
     DirectionalLight(RGBf(0.7, 0.2, 0), Vec3f(-1, 1, -1)),
     DirectionalLight(RGBf(0.7, 0.7, 0.7), Vec3f(1, -1, -1))
 ]
-ax21 = LScene(fig[2, 1], scenekw = (lights = lights,))
+ax21 = LScene(fig[2, 1], scenekw = (; lights))
 ax22 = LScene(fig[2, 2])
 set_ambient_light!(ax22, RGBf(0,0,0))
 set_lights!(ax22, [DirectionalLight(RGBf(4, 2, 1), Vec3f(0, 0, -1))])
@@ -144,7 +144,7 @@ marker_mesh = GeometryBasics.mesh(ps, faces, normal = ps)
 lights = [PointLight(RGBf(10, 4, 2), Point3f(0, 0, 0), 5)]
 
 fig = Figure(size = (600, 600), backgroundcolor = :black)
-ax = LScene(fig[1, 1], scenekw = (lights = lights,), show_axis = false)
+ax = LScene(fig[1, 1], scenekw = (; lights), show_axis = false)
 update_cam!(ax.scene, ax.scene.camera_controls, Rect3f(Point3f(-2), Vec3f(4)))
 meshscatter!(
     ax, [Point3f(0) for _ in 1:14], marker = marker_mesh, markersize = 0.1:0.2:3.0,
@@ -167,7 +167,7 @@ lights = [
 ]
 
 fig = Figure(size = (600, 600))
-ax = LScene(fig[1, 1], scenekw = (lights = lights,))
+ax = LScene(fig[1, 1], scenekw = (; lights))
 ps = [Point3f(x, y, 0) for x in -5:5 for y in -5:5]
 meshscatter!(ax, ps, color = :white, markersize = 0.75)
 scatter!(ax, map(l -> l.position, lights), color = map(l -> l.color, lights), strokewidth = 1, strokecolor = :black)
@@ -220,7 +220,7 @@ end
 # Set scene
 scene = LScene(
     fig[1, 1], show_axis = false,
-    scenekw=(lights = lights, backgroundcolor = :black, center = false),
+    scenekw=(; lights, backgroundcolor = :black, center = false),
 )
 
 # floor

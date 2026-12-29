@@ -332,9 +332,9 @@ function plot!(plot::RainClouds)
         if clouds == violin
             spec = PlotSpec(
                 :Violin, x .- recenter .* scale, data;
-                show_median = show_median, side = side,
+                show_median, side,
                 width = cloud_width * scale, cycle, datalimits = violin_limits,
-                color, gap = 0, orientation = orientation
+                color, gap = 0, orientation
             )
             return [spec]
 
@@ -382,7 +382,7 @@ function plot!(plot::RainClouds)
         end
     end
 
-    scatter!(plot, plot.final_scatter_positions; markersize = plot.markersize, plot.color, plot.cycle)
+    scatter!(plot, plot.final_scatter_positions; plot.markersize, plot.color, plot.cycle)
 
     map!(
         plot,
@@ -409,10 +409,10 @@ function plot!(plot::RainClouds)
                 PlotSpec(
                     :BoxPlot,
                     x, data;
-                    orientation = orientation, strokewidth = strokewidth,
-                    whiskerwidth = whiskerwidth,
-                    width = width, markersize = markersize,
-                    show_outliers = show_outliers, color = color, cycle = cycle
+                    orientation, strokewidth,
+                    whiskerwidth,
+                    width, markersize,
+                    show_outliers, color, cycle
                 ),
             ]
         else

@@ -23,7 +23,7 @@ WGLMakie.activate!()
 
 # Customize spinner appearance
 spinner = WGLMakie.CircleSpinner(size = 60, stroke = 6, color = "blue")
-WGLMakie.activate!(; spinner = spinner)
+WGLMakie.activate!(; spinner)
 ```
 
 # Custom Spinners

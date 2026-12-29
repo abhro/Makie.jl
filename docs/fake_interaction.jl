@@ -54,7 +54,7 @@ function Makie.plot!(p::Cursor)
     end
 
     scatter!(
-        p, p[1], marker = poly, markersize = p.multiplier, color = p.color, strokecolor = p.strokecolor, strokewidth = p.strokewidth,
+        p, p[1]; marker = poly, markersize = p.multiplier, p.color, p.strokecolor, p.strokewidth,
         glowcolor = (:black, 0.1), glowwidth = 2, transform_marker = true
     )
 

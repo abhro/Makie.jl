@@ -37,9 +37,9 @@ end
     end
 
     fig, ax, p = meshscatter(
-        pos,
+        pos;
         rotation = rot,
-        color = color,
+        color,
         markersize = size,
         axis = (; scenekw = (; limits = Rect3f(Point3(0), Point3(1))))
     )
@@ -95,7 +95,7 @@ end
         PointLight(RGBf(0, 1, 1), Point3f(4, -4, -2.5), 10.0),
     ]
 
-    scene = Scene(size = (400, 400), camera = cam3d!, lights = lights)
+    scene = Scene(; size = (400, 400), camera = cam3d!, lights)
     @test scene.compute.lighting_mode[] == MultiLightShading
     p = mesh!(
         scene,
@@ -116,7 +116,7 @@ end
         DirectionalLight(RGBf(0, 0, 1), angle2dir(240)),
     ]
 
-    scene = Scene(size = (400, 400), camera = cam3d!, center = false, lights = lights, backgroundcolor = :black)
+    scene = Scene(; size = (400, 400), camera = cam3d!, center = false, lights, backgroundcolor = :black)
     @test scene.compute.lighting_mode[] == MultiLightShading
     mesh!(
         scene, Sphere(Point3f(0), 1.0f0), color = :white,
@@ -138,7 +138,7 @@ end
     lights[2] = Makie.translate(lights[2], Vec3f(-1, 1, 2)) # translate to by default
     lights[2] = Makie.scale(lights[2], 3, 1)
 
-    scene = Scene(lights = lights, camera = cam3d!, size = (400, 400))
+    scene = Scene(; lights, camera = cam3d!, size = (400, 400))
     @test scene.compute.lighting_mode[] == MultiLightShading
     p = mesh!(scene, Rect3f(Point3f(-10, -10, 0.01), Vec3f(20, 20, 0.02)), color = :white)
     update_cam!(scene, Vec3f(0, 0, 7), Vec3f(0, 0, 0), Vec3f(0, 1, 0))

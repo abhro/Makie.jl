@@ -19,7 +19,7 @@ function safe_off(o::Observables.AbstractObservable, f)
 end
 
 function on_latest(f, observable::Observable; update = false, spawn = false, throttle = 0.0)
-    return on_latest(f, nothing, observable; update = update, spawn = spawn, throttle = throttle)
+    return on_latest(f, nothing, observable; update, spawn, throttle)
 end
 
 
@@ -83,17 +83,17 @@ end
 function onany_latest(f, observables...; update = false, spawn = false, throttle = 0.0)
     result = Observable{Any}(map(to_value, observables))
     onany((args...) -> (result[] = args), observables...)
-    return on_latest((args) -> f(args...), result; update = update, spawn = spawn, throttle = throttle)
+    return on_latest((args) -> f(args...), result; update, spawn, throttle)
 end
 
 function ComputePipeline.map_latest!(f, result::Observable, observables...; update = false, spawn = false, throttle = 0.0)
     callback = Observables.MapCallback(f, result, observables)
-    return onany_latest(callback, observables...; update = update, spawn = spawn, throttle = throttle)
+    return onany_latest(callback, observables...; update, spawn, throttle)
 end
 
 function map_latest(f, observables...; spawn = false, ignore_equal_values = false, throttle = 0.0)
     first_value = f(map(to_value, observables)...)
-    result = Observable(first_value; ignore_equal_values = ignore_equal_values)
-    ComputePipeline.map_latest!(f, result, observables...; spawn = spawn, throttle = throttle)
+    result = Observable(first_value; ignore_equal_values)
+    ComputePipeline.map_latest!(f, result, observables...; spawn, throttle)
     return result
 end

@@ -1,7 +1,7 @@
 @testset "lift macro" begin
     x = Observable(1.0)
     y = Observable(2.0)
-    z = (x = x, y = y)
+    z = (; x, y)
 
     t1 = @lift($x + $y)
     @test t1[] == 3.0

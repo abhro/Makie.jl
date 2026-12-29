@@ -285,7 +285,7 @@ function fit_to_bbox(b::BezierPath, bb_target::Rect2; keep_aspect = true)
 end
 
 function fit_to_unit_square(b::BezierPath, keep_aspect = true)
-    return fit_to_bbox(b, Rect2((0.0, 0.0), (1.0, 1.0)), keep_aspect = keep_aspect)
+    return fit_to_bbox(b, Rect2((0.0, 0.0), (1.0, 1.0)); keep_aspect)
 end
 
 Base.:+(pc::EllipticalArc, p::Point2) = EllipticalArc(pc.c + p, pc.r1, pc.r2, pc.angle, pc.a1, pc.a2)
@@ -393,9 +393,9 @@ end
     end
     if fit
         if bbox === nothing
-            p = fit_to_bbox(p, Rect2d((-0.5, -0.5), (1.0, 1.0)), keep_aspect = keep_aspect)
+            p = fit_to_bbox(p, Rect2d((-0.5, -0.5), (1.0, 1.0)); keep_aspect)
         else
-            p = fit_to_bbox(p, bbox, keep_aspect = keep_aspect)
+            p = fit_to_bbox(p, bbox; keep_aspect)
         end
     end
     p

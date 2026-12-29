@@ -63,14 +63,14 @@ function Makie.plot!(p::Waterfall)
     if p.show_final[]
         barplot!(
             p, p.final;
-            dodge = p.dodge,
+            p.dodge,
             color = p.final_color,
             dodge_gap = p.final_dodge_gap,
             gap = p.computed_final_gap,
         )
     end
 
-    barplot!(p, p.attributes, p.xy; fillto = p.fillto, stack = automatic)
+    barplot!(p, p.attributes, p.xy; p.fillto, stack = automatic)
 
     function direction_markers(
             xy, fillto, marker_pos, marker_neg, width,

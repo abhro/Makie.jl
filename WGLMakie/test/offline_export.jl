@@ -10,4 +10,4 @@ Bonito.export_standalone(handler, dir)
 # Then serve it with e.g. LiveServer
 using LiveServer
 
-LiveServer.serve(dir = dir)
+LiveServer.serve(; dir)

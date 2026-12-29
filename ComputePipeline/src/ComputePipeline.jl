@@ -302,7 +302,7 @@ end
 function get_observable!(c::Computed; use_deepcopy = true)
     if hasparent(c)
         p = getparent(c)
-        return get_observable!(p.graph, c.name; use_deepcopy = use_deepcopy)
+        return get_observable!(p.graph, c.name; use_deepcopy)
     else
         error("Cannot get observable for Computed without parent")
     end
@@ -1245,7 +1245,7 @@ function map_latest!(f, attr::ComputeGraph, inputs::Vector{Symbol}, outputs::Vec
     # Channel for input requests
     input_channel = Channel{Any}(2)
     # Background worker task that processes computation requests
-    result_channel = Channel(2; spawn = spawn) do result_channel
+    result_channel = Channel(2; spawn) do result_channel
         while isopen(input_channel)
             try
                 # Take the first item (blocking if empty)

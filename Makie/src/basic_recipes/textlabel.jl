@@ -226,36 +226,36 @@ function plot!(plot::TextLabel{<:Tuple{<:AbstractVector{<:Point}}})
     # stroke to hide the pixelated border.
 
     tp = text!(
-        plot, plot.pixel_positions, text = plot.text,
+        plot, plot.pixel_positions; plot.text,
         color = plot.text_color,
         strokecolor = plot.text_strokecolor,
         strokewidth = plot.text_strokewidth,
         alpha = plot.text_alpha,
         rotation = plot.text_rotation,
-        font = plot.font,
-        fonts = plot.fonts,
+        plot.font,
+        plot.fonts,
         align = plot.text_align,
-        fontsize = plot.fontsize,
-        justification = plot.justification,
-        lineheight = plot.lineheight,
+        plot.fontsize,
+        plot.justification,
+        plot.lineheight,
         glowcolor = plot.text_glowcolor,
         glowwidth = plot.text_glowwidth,
-        offset = plot.offset,
-        word_wrap_width = plot.word_wrap_width,
-        depth_shift = plot.depth_shift,
+        plot.offset,
+        plot.word_wrap_width,
+        plot.depth_shift,
         fxaa = plot.text_fxaa,
-        visible = plot.visible,
-        transparency = plot.transparency,
-        overdraw = plot.overdraw,
-        inspectable = plot.inspectable,
+        plot.visible,
+        plot.transparency,
+        plot.overdraw,
+        plot.inspectable,
         # TODO:: generalize markerspace
         # - if we pre-transform we should go to markerspace and set space = plot.markerspace
         # - if we don't we should set space = plot.space[] and markerspace = plot.markerspace
         space = :pixel,
-        inspector_label = plot.inspector_label,
-        inspector_clear = plot.inspector_clear,
-        inspector_hover = plot.inspector_hover,
-        clip_planes = plot.clip_planes,
+        plot.inspector_label,
+        plot.inspector_clear,
+        plot.inspector_hover,
+        plot.clip_planes,
         transformation = :nothing, # already processed in pos calculation
     )
 
@@ -305,30 +305,30 @@ function plot!(plot::TextLabel{<:Tuple{<:AbstractVector{<:Point}}})
     end
 
     pp = poly!(
-        plot, plot.transformed_shape,
+        plot, plot.transformed_shape;
         color = plot.background_color,
         # hide pixelated mesh behind outline of the same color by default
-        strokecolor = plot.strokecolor,
-        strokewidth = plot.strokewidth,
-        linestyle = plot.linestyle,
-        joinstyle = plot.joinstyle,
-        miter_limit = plot.miter_limit,
-        shading = plot.shading,
-        # stroke_alpha = plot.stroke_alpha, # TODO: doesn't exist in poly
-        alpha = plot.alpha,
+        plot.strokecolor,
+        plot.strokewidth,
+        plot.linestyle,
+        plot.joinstyle,
+        plot.miter_limit,
+        plot.shading,
+        # plot.stroke_alpha, # TODO: doesn't exist in poly
+        plot.alpha,
         stroke_depth_shift = plot.depth_shift,
         # move poly slightly behind - this is unnecessary atm because we also
         # translate!(). Maybe useful when generalizing to 3D though
         depth_shift = map(x -> x + 2.0f-7, plot, plot.depth_shift),
-        fxaa = plot.fxaa,
-        visible = plot.visible,
-        transparency = plot.transparency,
-        overdraw = plot.overdraw,
-        inspectable = plot.inspectable,
+        plot.fxaa,
+        plot.visible,
+        plot.transparency,
+        plot.overdraw,
+        plot.inspectable,
         space = :pixel, # TODO: variable markerspace
-        inspector_label = plot.inspector_label,
-        inspector_clear = plot.inspector_clear,
-        inspector_hover = plot.inspector_hover,
+        plot.inspector_label,
+        plot.inspector_clear,
+        plot.inspector_hover,
         transformation = :nothing, # already processed in bbox calculation
     )
 

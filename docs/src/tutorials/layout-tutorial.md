@@ -31,7 +31,7 @@ labels = ["treatment", "placebo", "control"]
 data = randn(3, 100, 2) .+ [1, 3, 5]
 
 for (label, col) in zip(labels, eachslice(data, dims = 1))
-    scatter!(axmain, col, label = label)
+    scatter!(axmain, col; label)
     density!(axtop, col[:, 1])
     density!(axright, col[:, 2], direction = :y)
 end
@@ -198,7 +198,7 @@ labels = ["treatment", "placebo", "control"]
 data = randn(3, 100, 2) .+ [1, 3, 5]
 
 for (label, col) in zip(labels, eachslice(data, dims = 1))
-    scatter!(axmain, col, label = label)
+    scatter!(axmain, col; label)
     density!(axtop, col[:, 1])
     density!(axright, col[:, 2], direction = :y)
 end

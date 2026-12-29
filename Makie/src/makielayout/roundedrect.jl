@@ -37,5 +37,5 @@ function plot!(roundrect::RoundedRect)
         return [cstr; cstl; csbl; csbr]
     end
 
-    return poly!(roundrect, roundedrectpoints, color = color, strokecolor = strokecolor)
+    return poly!(roundrect, roundedrectpoints; color, strokecolor)
 end

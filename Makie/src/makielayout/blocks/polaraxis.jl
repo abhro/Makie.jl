@@ -9,10 +9,7 @@ function initialize_block!(po::PolarAxis; palette = nothing)
         return Rect(round.(Int, minimum(cb)), round.(Int, widths(cb)))
     end
 
-    po.scene = Scene(
-        po.blockscene, scenearea, backgroundcolor = po.backgroundcolor,
-        clear = true
-    )
+    po.scene = Scene(po.blockscene, scenearea; po.backgroundcolor, clear = true)
     cameracontrols!(po.scene, AxisCamera())
     map!(to_color, po.scene, po.scene.backgroundcolor, po.backgroundcolor)
 
@@ -1069,8 +1066,8 @@ Keyword arguments can be used to disable hiding of certain types of decorations.
 See also [`hiderdecorations!`], [`hidethetadecorations!`], [`hidezdecorations!`]
 """
 function hidedecorations!(ax::PolarAxis; ticklabels = true, grid = true, minorgrid = true)
-    hiderdecorations!(ax; ticklabels = ticklabels, grid = grid, minorgrid = minorgrid)
-    return hidethetadecorations!(ax; ticklabels = ticklabels, grid = grid, minorgrid = minorgrid)
+    hiderdecorations!(ax; ticklabels, grid, minorgrid)
+    return hidethetadecorations!(ax; ticklabels, grid, minorgrid)
 end
 
 function hidespines!(ax::PolarAxis)

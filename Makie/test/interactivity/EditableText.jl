@@ -20,7 +20,7 @@ end
 function _make_editor(text = ""; cursors = [EditCursor(0)], focused = true, fontsize = 22, position = Point2f(20, 50))
     f = Figure(size = (400, 100))
     sc = Scene(f.scene; camera = campixel!)
-    et = editabletext!(sc, text; position = position, fontsize = fontsize, focused = focused, cursors = cursors)
+    et = editabletext!(sc, text; position, fontsize, focused, cursors)
     Makie.update_state_before_display!(f)
     return f, et
 end

@@ -257,8 +257,8 @@ function main()
         # Step 2: Run version bump
         println("📦 Running version bump...")
         bump_versions(
-            bump_type,
-            packages = packages,
+            bump_type;
+            packages,
             up_changelog = update_changelog
         )
 

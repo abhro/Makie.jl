@@ -64,7 +64,7 @@ function Observables.on(f, camera::Camera, observables::AbstractObservable...; p
     # the method in Observables. CameraLift acts as a workaround for now.
     cl = CameraLift(f, observables)
     for n in observables
-        obs = on(cl, n, priority = priority)
+        obs = on(cl, n; priority)
         push!(camera.steering_nodes, obs)
     end
     return f

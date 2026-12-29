@@ -15,13 +15,13 @@ lights = [
 ]
 
 fig = Figure(; size = (1500, 1000))
-ax = LScene(fig[1, 1]; show_axis = false, scenekw = (lights = lights,))
+ax = LScene(fig[1, 1]; show_axis = false, scenekw = (; lights))
 screen = RPRMakie.Screen(size(ax.scene); plugin = RPR.Northstar, resource = RPR.RPR_CREATION_FLAGS_ENABLE_GPU0)
 material = RPR.UberMaterial(screen.matsys)
 
 surface!(
     ax, f.(u, v'), g.(u, v'), h.(u, v'); diffuse = Vec3f(1), specular = 0.5,
-    colormap = :balance, material = material
+    colormap = :balance, material
 )
 
 function Input(fig, val::RGB)
@@ -87,7 +87,7 @@ cam.fov[] = 30
 GLMakie.activate!(inline = false)
 display(fig; inline = false, backend = GLMakie)
 RPRMakie.activate!(iterations = 1, plugin = RPR.Northstar, resource = RPR.GPU0)
-context, task = RPRMakie.replace_scene_rpr!(ax.scene, screen; refresh = refresh);
+context, task = RPRMakie.replace_scene_rpr!(ax.scene, screen; refresh);
 nothing
 
 # Change light parameters interactively

@@ -81,10 +81,10 @@ function plot!(plot::Bezier)
     return lines!(
         plot,
         curves;
-        linestyle = plot.linestyle,
-        linewidth = plot.linewidth,
-        color = plot.color,
-        colormap = plot.colormap,
-        colorrange = plot.colorrange
+        plot.linestyle,
+        plot.linewidth,
+        plot.color,
+        plot.colormap,
+        plot.colorrange
     )
 end

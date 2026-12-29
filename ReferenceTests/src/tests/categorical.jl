@@ -59,7 +59,7 @@ end
     f = Figure()
     conversion = Makie.CategoricalConversion(sortby = x -> x.value)
     xtickformat = x -> string.(getfield.(x, :value)) .* " val"
-    ax = Axis(f[1, 1]; dim1_conversion = conversion, xtickformat = xtickformat)
+    ax = Axis(f[1, 1]; dim1_conversion = conversion, xtickformat)
     barplot!(ax, SomeStruct.([:a, :b, :c]), 1:3)
     f
 end

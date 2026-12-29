@@ -107,9 +107,9 @@ levels = Makie.get_tickvalues(Makie.LinearTicks(7), extrema(zs)...)
 # and now, we plot!
 f = Figure()
 ax1 = Axis(f[1, 1])
-ctrf1 = contourf!(ax1, x, y, zs; levels = levels)
+ctrf1 = contourf!(ax1, x, y, zs; levels)
 ax2 = Axis(f[1, 2])
-ctrf2 = contourf!(ax2, xs, ys, zs; levels = levels)
+ctrf2 = contourf!(ax2, xs, ys, zs; levels)
 f
 ```
 

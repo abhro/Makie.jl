@@ -18,7 +18,7 @@ end
 function lonlat3D(lon, lat, data; cxyz = (0, 0, 0))
     xyzw = zeros(size(data)..., 3)
     for (i, lon) in enumerate(lon), (j, lat) in enumerate(lat)
-        x, y, z = toCartesian(lon, lat; r = data[i, j], cxyz = cxyz)
+        x, y, z = toCartesian(lon, lat; r = data[i, j], cxyz)
         xyzw[i, j, 1] = x
         xyzw[i, j, 2] = y
         xyzw[i, j, 3] = z
@@ -40,7 +40,7 @@ begin
     r = 30
     lights = [PointLight(Vec3f(2, 1, 3), RGBf(r, r, r))]
     fig = Figure(; size = (1200, 1200), backgroundcolor = :black)
-    ax = LScene(fig[1, 1]; show_axis = false) #, scenekw=(lights=lights,))
+    ax = LScene(fig[1, 1]; show_axis = false) #, scenekw=(; lights))
     pltobj = surface!(ax, xetopo, yetopo, zetopo; color = dataext, colormap = :hot, colorrange = (-6000, 5000))
     cam = cameracontrols(ax.scene)
     cam.fov[] = 10

@@ -81,7 +81,7 @@ function to_rpr_object(context, matsys, scene, plot::Makie.MeshScatter)
         object_id = RPR.InputLookupMaterial(matsys)
         object_id.value = RPR.RPR_MATERIAL_NODE_LOOKUP_OBJECT_ID
         uv = object_id * Vec3f(0, 1 / (n_instances - 1), 0)
-        tex = RPR.Texture(matsys, reverse(color)'; uv = uv)
+        tex = RPR.Texture(matsys, reverse(color)'; uv)
         material.color = tex
     elseif color isa Union{Colorant, AbstractMatrix{<:Colorant}}
         material.color = color
@@ -134,7 +134,7 @@ function to_rpr_object(context, matsys, scene, plot::Makie.Voxels)
     object_id = RPR.InputLookupMaterial(matsys)
     object_id.value = RPR.RPR_MATERIAL_NODE_LOOKUP_OBJECT_ID
     uv = object_id * Vec3f(0, 1 / n_instances, 0)
-    tex = RPR.Texture(matsys, collect(color_from_num'); uv = uv)
+    tex = RPR.Texture(matsys, collect(color_from_num'); uv)
     material.color = tex
 
     scales = Iterators.repeated(Makie.voxel_size(plot), n_instances)
@@ -170,7 +170,7 @@ function to_rpr_object(context, matsys, scene, plot::Makie.Surface)
     faces = decompose(GLTriangleFace, r)
     uv = decompose_uv(r)
     # with this we can beuild a mesh
-    mesh = GeometryBasics.Mesh(vec(positions[]), faces, uv = uv)
+    mesh = GeometryBasics.Mesh(vec(positions[]), faces; uv)
 
     rpr_mesh = RPR.Shape(context, mesh)
     color = plot.color[]
@@ -194,7 +194,7 @@ function Makie.plot!(plot::Matball)
         mat = getproperty(plot, name)[]
         mat = mat isa Makie.Automatic ? base : mat
         mesh = load(assetpath("matball_$(name).obj"))
-        mesh!(plot, mesh, material = mat, color = plot.color)
+        mesh!(plot, mesh; material = mat, plot.color)
     end
     return plot
 end

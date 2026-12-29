@@ -97,8 +97,8 @@ function initialize_block!(isl::IntervalSlider)
     )
 
     linesegs = linesegments!(
-        blockscene, linepoints, color = linecolors,
-        linewidth = isl.linewidth, inspectable = false
+        blockscene, linepoints; color = linecolors,
+        isl.linewidth, inspectable = false
     )
 
     state = Observable(:none)

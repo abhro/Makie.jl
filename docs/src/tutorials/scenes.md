@@ -289,7 +289,7 @@ function plot_part!(scene, parent, name::String)
         translate!(child, -ptrans.translation[])
     end
     # plot the part with transformation & color
-    return mesh!(scene, m; color = color, transformation = child)
+    return mesh!(scene, m; color, transformation = child)
 end
 
 function plot_lego_figure(s, floor = true)
@@ -327,7 +327,7 @@ lights = [
     EnvironmentLight(1.5, rotl90(load(assetpath("sunflowers_1k.hdr"))')),
     PointLight(Vec3f(50, 0, 200), RGBf(radiance, radiance, radiance * 1.1)),
 ]
-s = Scene(size = (500, 500), lights = lights)
+s = Scene(; size = (500, 500), lights)
 cam3d!(s)
 c = cameracontrols(s)
 c.near[] = 5

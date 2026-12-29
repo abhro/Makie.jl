@@ -251,7 +251,7 @@ function Base.show(io::IO, ::MIME"image/png", screen::Screen)
 end
 
 function Makie.apply_screen_config!(screen::Screen, config::ScreenConfig)
-    context = RPR.Context(; resource = config.resource, plugin = config.plugin)
+    context = RPR.Context(; config.resource, config.plugin)
     screen.context = context
     screen.matsys = RPR.MaterialSystem(context, 0)
     set_standard_tonemapping!(context)
@@ -280,7 +280,7 @@ Screen(scene::Scene, config::ScreenConfig, ::IO, ::MIME) = Screen(scene, config)
 Screen(scene::Scene, config::ScreenConfig, ::Makie.ImageStorageFormat) = Screen(scene, config)
 
 function Screen(fb_size::NTuple{2, <:Integer}, config::ScreenConfig)
-    context = RPR.Context(; resource = config.resource, plugin = config.plugin)
+    context = RPR.Context(; config.resource, config.plugin)
     matsys = RPR.MaterialSystem(context, 0)
     set_standard_tonemapping!(context)
     set!(context, RPR.RPR_CONTEXT_MAX_RECURSION, UInt(config.max_recursion))
@@ -320,7 +320,7 @@ end
 
 function Makie.colorbuffer(screen::Screen; figure = nothing)
     if !screen.setup_scene
-        display(screen, screen.scene; figure = figure)
+        display(screen, screen.scene; figure)
     end
     data_1d = RPR.get_data(render(screen))
     r = reverse(reshape(data_1d, screen.fb_size), dims = 2)

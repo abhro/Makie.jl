@@ -74,11 +74,11 @@ end
         for rotation in (-pi / 6, 0.0, pi / 6)
             text!(
                 scene, string(halign) * "/" * string(valign) *
-                    " " * string(round(rad2deg(rotation), digits = 0)) * "°",
+                    " " * string(round(rad2deg(rotation), digits = 0)) * "°";
                 color = (:black, 0.5),
                 position = points[i],
                 align = (halign, valign),
-                rotation = rotation
+                rotation
             )
         end
         i += 1
@@ -130,11 +130,11 @@ end
     for ((justification, halign), point) in zip(Iterators.product(symbols, symbols), points)
 
         t = text!(
-            scene, "a\nshort\nparagraph",
+            scene, "a\nshort\nparagraph";
             color = (:black, 0.5),
             position = point,
             align = (halign, :center),
-            justification = justification
+            justification
         )
 
         bb = boundingbox(t, :pixel)

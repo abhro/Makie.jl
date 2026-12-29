@@ -1326,7 +1326,7 @@ function convert_gaps(gaps::GapType)
     else
         throw(ArgumentError(error_msg))
     end
-    return (dot_gap = dot_gap, dash_gap = dash_gap)
+    return (; dot_gap, dash_gap)
 end
 
 function convert_attribute(value::Symbol, ::key"linecap")
@@ -2420,10 +2420,10 @@ convert_attribute(value, ::key"depth_shift") = Float32(value)
 convert_attribute(s::ShaderAbstractions.Sampler{RGBAf}, k::key"color") = s
 function convert_attribute(s::ShaderAbstractions.Sampler{T, N}, k::key"color") where {T, N}
     return ShaderAbstractions.Sampler(
-        el32convert(s.data); minfilter = s.minfilter, magfilter = s.magfilter,
+        el32convert(s.data); s.minfilter, s.magfilter,
         x_repeat = s.repeat[1], y_repeat = s.repeat[min(2, N)],
-        z_repeat = s.repeat[min(3, N)], mipmap = s.mipmap,
-        anisotropic = s.anisotropic, color_swizzel = s.color_swizzel
+        z_repeat = s.repeat[min(3, N)], s.mipmap,
+        s.anisotropic, s.color_swizzel
     )
 end
 
@@ -2434,7 +2434,7 @@ function el32convert(x::ShaderAbstractions.Sampler{T, N}) where {T, N}
     return ShaderAbstractions.Sampler{T32, N, typeof(data)}(
         data, x.minfilter, x.magfilter,
         x.repeat,
-        x.anisotropic, mipmap = s.mipmap,
+        x.anisotropic; s.mipmap,
         x.color_swizzel,
         ShaderAbstractions.ArrayUpdater(data, x.updates.update)
     )

@@ -71,7 +71,7 @@ end
         # Make sure all sdfs inside texture atlas are send to JS!
         s = Scene()
         cam2d!(s)
-        scatter!(s, positions, marker = marker, markersize = msize, markerspace = :data)
+        scatter!(s, positions; marker, markersize = msize, markerspace = :data)
         center!(s)
         img = colorbuffer(s)
 

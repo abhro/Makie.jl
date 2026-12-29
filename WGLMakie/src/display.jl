@@ -362,13 +362,13 @@ function get_screen_session(
         maybe_throw("Screen Session uninitialized. Not yet displayed? Session status: $(screen.session.status), id: $(session.id)")
         return nothing
     end
-    success = Bonito.wait_for_ready(session; timeout = timeout)
+    success = Bonito.wait_for_ready(session; timeout)
     success === :closed && return nothing
     if success !== :success
         maybe_throw("Timed out waiting for session to get ready")
         return nothing
     end
-    success = Bonito.wait_for(timeout = timeout) do
+    success = Bonito.wait_for(; timeout) do
         Bonito.isclosed(session) && return :closed
         isready(screen.plot_initialized)
     end
@@ -453,7 +453,7 @@ end
 
 function Makie.colorbuffer(screen::Screen; figure = nothing)
     if isnothing(screen.session)
-        Base.display(screen, screen.scene; figure = figure)
+        Base.display(screen, screen.scene; figure)
     end
     session = get_screen_session(screen; error = "Not able to show scene in a browser")
     poll_all_plots(screen.scene)
@@ -558,7 +558,7 @@ function all_plots_scenes(scene::Scene; scene_uuids = String[], plots = Plot[])
     push!(scene_uuids, js_uuid(scene))
     append!(plots, scene.plots)
     for child in scene.children
-        all_plots_scenes(child; plots = plots, scene_uuids = scene_uuids)
+        all_plots_scenes(child; plots, scene_uuids)
     end
     return scene_uuids, plots
 end

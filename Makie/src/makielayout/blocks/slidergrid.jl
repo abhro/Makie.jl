@@ -54,7 +54,7 @@ function initialize_block!(sg::SliderGrid, nts::NamedTuple...)
         slider_type = haskey(nt, :type) ? nt.type : Slider
         remaining_pairs = filter(pair -> pair[1] ∉ (:label, :range, :format, :type, :horizontal), pairs(nt))
         # Force child slider orientation to match the grid.
-        slider_kwargs = (; remaining_pairs..., horizontal = horizontal)
+        slider_kwargs = (; remaining_pairs..., horizontal)
 
         if horizontal
             label_align = (halign = :left,)
@@ -71,7 +71,7 @@ function initialize_block!(sg::SliderGrid, nts::NamedTuple...)
         end
 
         l = Label(label_slot, label; label_align...)
-        slider = slider_type(slider_slot; range = range, slider_kwargs...)
+        slider = slider_type(slider_slot; range, slider_kwargs...)
         value_observable = slider isa IntervalSlider ? slider.interval : slider.value
         vl = Label(
             value_slot,

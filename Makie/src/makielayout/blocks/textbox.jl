@@ -76,7 +76,7 @@ function initialize_block!(tbox::Textbox)
     placeholder_plot = text!(
         scene, text_origin; text = tbox.placeholder,
         align = (:left, :top), color = tbox.textcolor_placeholder,
-        font = tbox.font, fontsize = tbox.fontsize,
+        tbox.font, tbox.fontsize,
         visible = placeholder_visible, inspectable = false,
     )
 
@@ -85,10 +85,10 @@ function initialize_block!(tbox::Textbox)
         scene, tbox.displayed_string;
         position = text_origin,
         align = (:left, :top),
-        focused = tbox.focused,
+        tbox.focused,
         color = realtextcolor,
-        font = tbox.font,
-        fontsize = tbox.fontsize,
+        tbox.font,
+        tbox.fontsize,
         cursor_color = tbox.cursorcolor,
         space = :pixel,
         multiline = false,

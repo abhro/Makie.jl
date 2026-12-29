@@ -84,7 +84,7 @@ hidedecorations!(ax)
 for (i, (marker, label)) in enumerate(markers_labels)
     p = Point2f(fldmod1(i, 6)...)
 
-    scatter!(p, marker = marker, markersize = 20, color = :black)
+    scatter!(p; marker, markersize = 20, color = :black)
     text!(p, text = label, color = :gray70, offset = (0, 20),
         align = (:center, :bottom))
 end
@@ -115,7 +115,7 @@ You can see that only the special markers `Circle` and `Rect` match the line wid
 ```@figure
 f, ax, l = lines([0, 1], [1, 1], linewidth = 50, color = :gray80)
 for (marker, x) in zip(['X', 'x', :circle, :rect, :utriangle, Circle, Rect], range(0.1, 0.9, length = 7))
-    scatter!(ax, x, 1, marker = marker, markersize = 50, color = :black)
+    scatter!(ax, x, 1; marker, markersize = 50, color = :black)
 end
 f
 ```

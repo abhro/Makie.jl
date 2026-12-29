@@ -9,8 +9,8 @@ function LinesegmentBuffer(
         kw_args...
     ) where {N}
     return linesegments!(
-        scene, Point{N, Float32}[]; color = color,
-        linewidth = linewidth, kw_args...
+        scene, Point{N, Float32}[]; color,
+        linewidth, kw_args...
     )
 end
 
@@ -57,11 +57,11 @@ function TextBuffer(
     ) where {N}
     return text!(
         scene, tuple.(String[" "], [Point{N, Float32}(0)]);
-        rotation = rotation,
-        color = color,
-        fontsize = fontsize,
-        font = font,
-        align = align,
+        rotation,
+        color,
+        fontsize,
+        font,
+        align,
         kw_args...
     )
 end

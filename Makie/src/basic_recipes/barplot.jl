@@ -224,7 +224,7 @@ function stack_from_to_sorted(y)
     to = cumsum(y)
     from = [0.0; to[firstindex(to):(end - 1)]]
 
-    return (from = from, to = to)
+    return (; from, to)
 end
 
 function stack_from_to(i_stack, y)
@@ -261,7 +261,7 @@ function stack_grouped_from_to(i_stack, y, grp)
         to[inds] .= fromto.to
     end
 
-    return (from = from, to = to)
+    return (; from, to)
 end
 
 function calculate_bar_label_align(label_align, label_rotation::Real, in_y_direction::Bool, flip::Bool)
@@ -412,7 +412,7 @@ function Makie.plot!(p::BarPlot)
             end
             i_stack = stack
 
-            from, to = stack_grouped_from_to(i_stack, y, (x = x̂,))
+            from, to = stack_grouped_from_to(i_stack, y, (; x = x̂))
             if fillto === automatic
                 fillto = bar_default_stack_fillto(transformation, to, in_y_direction)
             elseif !(fillto isa Real)
@@ -448,10 +448,10 @@ function Makie.plot!(p::BarPlot)
         p.label_color, p.color_over_background, p.color_over_bar, p.label_formatter, p.label_offset, p.label_rotation, p.label_align, p.label_position; priority = 1
     )
     poly!(
-        p, bars, color = p.color, colormap = p.colormap, colorscale = p.colorscale, colorrange = p.colorrange,
-        strokewidth = p.strokewidth, strokecolor = p.strokecolor, visible = p.visible,
-        inspectable = p.inspectable, transparency = p.transparency, space = p.space,
-        highclip = p.highclip, lowclip = p.lowclip, nan_color = p.nan_color, alpha = p.alpha,
+        p, bars; p.color, p.colormap, p.colorscale, p.colorrange,
+        p.strokewidth, p.strokecolor, p.visible,
+        p.inspectable, p.transparency, p.space,
+        p.highclip, p.lowclip, p.nan_color, p.alpha,
     )
 
     return if !isnothing(p.bar_labels[])

@@ -80,7 +80,7 @@ for (i, (merge, unique)) in enumerate(
     lines!(mu, label = "mean")
     scatter!(mu, label = "mean")
 
-    axislegend(axis, merge = merge, unique = unique)
+    axislegend(axis; merge, unique)
 
 end
 
@@ -153,7 +153,7 @@ f = Figure()
 Axis(f[1, 1])
 
 xs = 0:0.1:10
-lins = [lines!(xs, sin.(xs .* i), color = color)
+lins = [lines!(xs, sin.(xs .* i); color)
     for (i, color) in zip(1:3, [:red, :blue, :green])]
 
 for (j, ha, va) in zip(1:3, haligns, valigns)
@@ -320,7 +320,7 @@ group_size = [MarkerElement(marker = :circle, color = :black,
     strokecolor = :transparent,
     markersize = ms) for ms in markersizes]
 
-group_color = [PolyElement(color = color, strokecolor = :transparent)
+group_color = [PolyElement(; color, strokecolor = :transparent)
     for color in colors]
 
 legends = [Legend(f,
