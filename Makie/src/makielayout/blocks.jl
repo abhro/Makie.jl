@@ -493,7 +493,8 @@ end
 Base.Broadcast.broadcastable(l::Block) = Ref(l)
 
 function Base.show(io::IO, ::T) where {T <: Block}
-    return print(io, "$T()")
+    print(io, "$T()")
+    return
 end
 
 function Base.show(io::IO, ::MIME"text/plain", ax::AbstractAxis)
@@ -510,7 +511,8 @@ end
 function Base.show(io::IO, ax::AbstractAxis)
     nplots = length(ax.scene.plots)
     kind = typeof(ax)
-    return print(io, "$kind ($nplots plots)")
+    print(io, "$kind ($nplots plots)")
+    return
 end
 
 # fallback if block doesn't need specific clean up
@@ -582,7 +584,8 @@ function remove_element(x::AbstractPlot)
 end
 
 function remove_element(xs::AbstractArray)
-    return foreach(remove_element, xs)
+    foreach(remove_element, xs)
+    return
 end
 
 function remove_element(::Nothing)

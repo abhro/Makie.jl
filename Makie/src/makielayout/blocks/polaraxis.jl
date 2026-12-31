@@ -1037,9 +1037,10 @@ function hiderdecorations!(ax::PolarAxis; ticklabels = true, grid = true, minorg
     if grid
         ax.rgridvisible = false
     end
-    return if minorgrid
+    if minorgrid
         ax.rminorgridvisible = false
     end
+    return
 end
 
 """
@@ -1055,9 +1056,10 @@ function hidethetadecorations!(ax::PolarAxis; ticklabels = true, grid = true, mi
     if grid
         ax.thetagridvisible = false
     end
-    return if minorgrid
+    if minorgrid
         ax.thetaminorgridvisible = false
     end
+    return
 end
 
 """
@@ -1070,9 +1072,11 @@ See also [`hiderdecorations!`], [`hidethetadecorations!`], [`hidezdecorations!`]
 """
 function hidedecorations!(ax::PolarAxis; ticklabels = true, grid = true, minorgrid = true)
     hiderdecorations!(ax; ticklabels = ticklabels, grid = grid, minorgrid = minorgrid)
-    return hidethetadecorations!(ax; ticklabels = ticklabels, grid = grid, minorgrid = minorgrid)
+    hidethetadecorations!(ax; ticklabels = ticklabels, grid = grid, minorgrid = minorgrid)
+    return
 end
 
 function hidespines!(ax::PolarAxis)
-    return ax.spinevisible = false
+    ax.spinevisible = false
+    return
 end

@@ -3,9 +3,10 @@ import Makie.SpecApi as S
 function synchronize()
     # This is very unfortunate, but deletion and updates
     # are async in WGLMakie and there is no way for  use to synchronize on them YET
-    return if nameof(Makie.CURRENT_BACKEND[]) == :WGLMakie
+    if nameof(Makie.CURRENT_BACKEND[]) == :WGLMakie
         sleep(2)
     end
+    return
 end
 
 function sync_step!(stepper)

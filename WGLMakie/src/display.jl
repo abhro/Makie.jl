@@ -101,7 +101,7 @@ function scene_already_displayed(screen::Screen, scene = screen.scene)
 end
 
 function poll_all_plots(scene)
-    return Makie.for_each_atomic_plot(scene) do p
+    Makie.for_each_atomic_plot(scene) do p
         pp = Makie.parent_scene(p)
         pp.visible[] || return nothing # Skip invisible scenes
         if haskey(p, :wgl_renderobject)
@@ -122,6 +122,7 @@ function poll_all_plots(scene)
             end
         end
     end
+    return
 end
 
 # Named so the polling task can be precompiled.
@@ -251,7 +252,7 @@ function Base.show(io::IO, screen::Screen)
     ppu = c.px_per_unit
     sf = c.scalefactor
     three_str = sprint(io -> show(io, MIME"text/plain"(), screen.plot_initialized))
-    return print(
+    print(
         io, """WGLMakie.Screen(
             framerate = $(c.framerate),
             render_on_demand = $(c.render_on_demand),
@@ -263,6 +264,7 @@ function Base.show(io::IO, screen::Screen)
             scene = $(isnothing(screen.scene) ? :nothing : screen.scene),
         )"""
     )
+    return
 end
 
 # Resizing the scene is enough for WGLMakie
@@ -346,12 +348,13 @@ function get_screen_session(
         error::Union{Nothing, String} = nothing
     )::Union{Nothing, Session}
     function maybe_throw(status)
-        return if !isnothing(error)
+        if !isnothing(error)
             message = "Can't get three: $(status)\n$(error)"
             Base.error(message)
         else
             # @warn "Can't get three: $(status)\n$(error)"
         end
+        return
     end
     if isnothing(screen.session)
         maybe_throw("Screen has no session. Not yet displayed?")

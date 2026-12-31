@@ -302,7 +302,7 @@ function clip_lines!(
     # If last_is_nan == true, the last segment is either hidden or the moved
     # end point has been added. If it is false we're missing the last regular
     # clip_points
-    return if !last_is_nan
+    if !last_is_nan
         push!(screen_points, clip2screen(clip_points[end], res))
         if per_point_linewidths
             push!(linewidth_output, linewidths[end])
@@ -311,6 +311,7 @@ function clip_lines!(
             push!(color_output, colors[end])
         end
     end
+    return
 end
 
 

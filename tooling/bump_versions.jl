@@ -56,7 +56,8 @@ function update_changelog(new_version::VersionNumber, root::String)
         end
     end
 
-    return println("Updated CHANGELOG.md with version $new_version")
+    println("Updated CHANGELOG.md with version $new_version")
+    return
 end
 
 function bump_versions(
@@ -71,7 +72,7 @@ function bump_versions(
 
     package_paths = Dict(names .=> paths)
     root = normpath(joinpath(@__DIR__, ".."))
-    return cd(root) do
+    cd(root) do
         tomlpaths = dictmap(package_paths) do _, dir
             normpath(joinpath(root, dir, "Project.toml"))
         end
@@ -186,6 +187,7 @@ function bump_versions(
         println("Done")
         return
     end
+    return
 end
 
 function bump_versions_interactive()

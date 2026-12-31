@@ -237,11 +237,12 @@ end
 Set the rotation of tick labels along the y-axis. See also `tickrotations!`.
 """
 function ytickrotation!(scene::Scene, yangle)
-    return if is2d(scene)
+    if is2d(scene)
         tickrotations!(scene, (xtickrotation(scene), yangle))
     else  # length(r) == 3
         tickrotations!(scene, (xtickrotation(scene), yangle, ztickrotation(scene)))
     end
+    return nothing
 end
 
 """

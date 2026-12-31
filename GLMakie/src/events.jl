@@ -333,5 +333,6 @@ function Makie.frame_tick(scene::Scene, screen::Screen)
 end
 function Makie.disconnect!(screen::Screen, ::typeof(Makie.frame_tick))
     connections = filter(x -> x[2] isa Makie.TickCallback, screen.render_tick.listeners)
-    return foreach(x -> off(screen.render_tick, x[2]), connections)
+    foreach(x -> off(screen.render_tick, x[2]), connections)
+    return
 end

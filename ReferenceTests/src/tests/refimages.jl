@@ -19,17 +19,20 @@ using Makie: Record, volume
 function click(events::Events, pos::VecTypes{2}, button::Mouse.Button = Mouse.left)
     events.mouseposition[] = pos
     events.mousebutton[] = Makie.MouseButtonEvent(button, Mouse.press)
-    return events.mousebutton[] = Makie.MouseButtonEvent(button, Mouse.release)
+    events.mousebutton[] = Makie.MouseButtonEvent(button, Mouse.release)
+    return
 end
 click(events::Events, x, y, button::Mouse.Button = Mouse.left) = click(events, (x, y), button)
 
 function send(events::Events, key::Keyboard.Button)
     events.keyboardbutton[] = Makie.KeyEvent(key, Keyboard.press)
-    return events.keyboardbutton[] = Makie.KeyEvent(key, Keyboard.release)
+    events.keyboardbutton[] = Makie.KeyEvent(key, Keyboard.release)
+    return
 end
 function send(events::Events, pos::VecTypes{2}, key::Keyboard.Button)
     events.mouseposition[] = pos
-    return send(events, key)
+    send(events, key)
+    return
 end
 send(events::Events, x, y, key::Keyboard.Button) = click(events, (x, y), key)
 

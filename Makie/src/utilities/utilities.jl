@@ -349,8 +349,8 @@ end
 
 to_vector(x::AbstractVector, len, T) = convert(Vector{T}, x)
 function to_vector(x::AbstractArray, len, T)
-    return if length(x) in size(x) # assert that just one dim != 1
-        to_vector(vec(x), len, T)
+    if length(x) in size(x) # assert that just one dim != 1
+        return to_vector(vec(x), len, T)
     else
         error("Can't convert to a Vector. Please supply a range/vector/interval")
     end

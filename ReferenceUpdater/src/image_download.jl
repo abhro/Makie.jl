@@ -27,7 +27,8 @@ function download_progress_callback(total::Int, now::Int)
     else
         msg = "Downloading: $(mb(now)) MB"
     end
-    return print("\r$msg\e[K")
+    print("\r$msg\e[K")
+    return
 end
 
 function download_refimages(tag = last_major_version())

@@ -286,11 +286,12 @@ end
 Sets the stored_string of the given `Textbox` to `string`, triggering listeners of `tb.stored_string`.
 """
 function set!(tb::Textbox, string::String)
-    return if validate_textbox(string, tb.validator[])
+    if validate_textbox(string, tb.validator[])
         unsafe_set!(tb, string)
     else
         error("Invalid string \"$(string)\" for textbox.")
     end
+    return nothing
 end
 
 """

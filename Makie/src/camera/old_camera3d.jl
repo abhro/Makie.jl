@@ -334,7 +334,8 @@ function update_cam!(scene::Scene, cam::OldCamera3D)
     set_proj_view!(camera(scene), proj, view)
     scene.camera.eyeposition[] = Vec3f(cam.eyeposition[])
     scene.camera.upvector[] = Vec3f(cam.upvector[])
-    return scene.camera.view_direction[] = Vec3f(normalize(cam.lookat[] - cam.eyeposition[]))
+    scene.camera.view_direction[] = Vec3f(normalize(cam.lookat[] - cam.eyeposition[]))
+    return
 end
 
 function update_cam!(scene::Scene, camera::OldCamera3D, area3d::Rect)

@@ -109,7 +109,7 @@ function draw_image(ctx, not_svg, attr)
         (interpolate || is_xy_aligned) && isempty(clip_planes)
 
 
-    return if can_use_fast_path
+    if can_use_fast_path
         s = to_cairo_image(color_image)
 
         weird_cairo_limit = (2^15) - 23
@@ -165,6 +165,7 @@ function draw_image(ctx, not_svg, attr)
         end
         _draw_rect_heatmap(ctx, xys, ni, nj, color_image)
     end
+    return
 end
 
 
@@ -191,7 +192,7 @@ end
 regularly_spaced_array_to_range(arr::AbstractRange) = arr
 
 function _draw_rect_heatmap(ctx, xys, ni, nj, colors)
-    return @inbounds for i in 1:ni, j in 1:nj
+    @inbounds for i in 1:ni, j in 1:nj
         p1 = xys[i, j]
         p2 = xys[i + 1, j]
         p3 = xys[i + 1, j + 1]
@@ -228,4 +229,5 @@ function _draw_rect_heatmap(ctx, xys, ni, nj, colors)
         Cairo.set_source_rgba(ctx, rgbatuple(colors[i, j])...)
         Cairo.fill(ctx)
     end
+    return
 end

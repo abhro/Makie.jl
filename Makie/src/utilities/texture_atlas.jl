@@ -53,7 +53,8 @@ function Base.show(io::IO, atlas::TextureAtlas)
     println(io, "  pix_per_glyph: ", atlas.pix_per_glyph)
     println(io, "  glyph_padding: ", atlas.glyph_padding)
     println(io, "  downsample: ", atlas.downsample)
-    return println(io, "  font_render_callback: ", length(atlas.font_render_callback))
+    println(io, "  font_render_callback: ", length(atlas.font_render_callback))
+    return
 end
 
 # basically a singleton for the textureatlas
@@ -78,9 +79,10 @@ function write_node(io::IO, packer::RectanglePacker)
     end
     r = packer.right
     write(io, isnothing(r) ? UInt8(0) : UInt8(1))
-    return if !isnothing(r)
+    if !isnothing(r)
         write_node(io, r)
     end
+    return
 end
 
 function read_node(io, T)
@@ -97,7 +99,8 @@ end
 function write_array(io::IO, array::AbstractArray)
     write(io, Int32(ndims(array)))
     write(io, Int32.(size(array))...)
-    return write(io, array)
+    write(io, array)
+    return
 end
 
 function read_array(io::IO, T)
@@ -110,7 +113,7 @@ function read_array(io::IO, T)
 end
 
 function store_texture_atlas(path::AbstractString, atlas::TextureAtlas)
-    return open(path, "w") do io
+    open(path, "w") do io
         write_node(io, atlas.rectangle_packer)
         write_array(io, collect(atlas.mapping))
         write_array(io, atlas.data)
@@ -119,6 +122,7 @@ function store_texture_atlas(path::AbstractString, atlas::TextureAtlas)
         write(io, atlas.glyph_padding)
         write(io, atlas.downsample)
     end
+    return
 end
 
 function load_texture_atlas(path::AbstractString)

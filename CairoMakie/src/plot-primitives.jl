@@ -130,7 +130,8 @@ function draw_background(screen::Screen, scene::Scene, root_h)
         fill(cr)
     end
     Cairo.restore(cr)
-    return foreach(child_scene -> draw_background(screen, child_scene, root_h), scene.children)
+    foreach(child_scene -> draw_background(screen, child_scene, root_h), scene.children)
+    return
 end
 
 function draw_plot(scene::Scene, screen::Screen, primitive::Plot)

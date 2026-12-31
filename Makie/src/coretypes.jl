@@ -83,7 +83,8 @@ mutable struct Plot{PlotFunc, T} <: ScenePlot{PlotFunc}
 end
 
 function Base.show(io::IO, plot::Plot)
-    return print(io, typeof(plot))
+    print(io, typeof(plot))
+    return
 end
 
 Base.parent(x::AbstractPlot) = x.parent

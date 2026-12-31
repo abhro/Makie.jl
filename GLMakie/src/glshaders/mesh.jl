@@ -5,7 +5,7 @@ function to_opengl_mesh!(context, result, mesh_obs::TOrSignal{<:GeometryBasics.M
     result[:vertices] = GLBuffer(context, map(coordinates, m))
 
     function to_buffer(name, target)
-        return if hasproperty(m[], name)
+        if hasproperty(m[], name)
             val = getproperty(m[], name)
             if mesh_obs isa Observable
                 val = map(m -> getproperty(m, name), m)
@@ -18,6 +18,7 @@ function to_opengl_mesh!(context, result, mesh_obs::TOrSignal{<:GeometryBasics.M
                 error("unsupported attribute: $(name)")
             end
         end
+        return
     end
 
     to_buffer(:color, :vertex_color)

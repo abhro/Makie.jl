@@ -238,7 +238,8 @@ function Base.delete!(screen::Screen, scene::Scene, plot::AbstractPlot)
 end
 
 function Base.show(io::IO, ::MIME"text/plain", screen::Screen{S}) where {S}
-    return println(io, "CairoMakie.Screen{$S}")
+    println(io, "CairoMakie.Screen{$S}")
+    return
 end
 
 function path_to_type(path)

@@ -42,10 +42,11 @@ function _help(io::IO, input::Type{T}; extended = false) where {T <: AbstractPlo
 
     # Keyword arguments
     help_attributes(io, input; extended = extended)
-    return if extended
+    if extended
         println(io, "You can see usage examples of `$func` by running:\n")
         println(io, "`example_database($func)`\n")
     end
+    return
 end
 
 function _help(io::IO, input::Function; extended = false)
@@ -67,7 +68,8 @@ function help_arguments(io::IO, x::Function)
     println(io, "  ", "(Vector, Vector)")
     println(io, "  ", "(Vector, Vector, Vector)")
     println(io, "  ", "(Matrix)")
-    return println(io, "```")
+    println(io, "```")
+    return
 end
 
 """
@@ -148,11 +150,13 @@ function help_attributes(io::IO, Typ::Type{T}; extended = false) where {T <: Abs
             end
         end
     end
-    return println(io, "```")
+    println(io, "```")
+    return
 end
 
 function help_attributes(io::IO, func::Function; extended = false)
-    return help_attributes(io, to_type(func); extended = extended)
+    help_attributes(io, to_type(func); extended = extended)
+    return
 end
 
 function help_attributes(io::IO, Typ::Type{T}; extended = false) where {T <: Axis3D}
@@ -164,7 +168,8 @@ function help_attributes(io::IO, Typ::Type{T}; extended = false) where {T <: Axi
     attributes = default_theme(nothing, Typ)
     println(io, "```")
     print_rec(io, attributes, 1; extended = extended)
-    return println(io, "```")
+    println(io, "```")
+    return
 end
 
 # ==========================================================

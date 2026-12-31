@@ -20,7 +20,8 @@ const SMat{N, L} = Mat{N, N, T, L} where {T}
 
 function Base.show(io::IO, q::Quaternion)
     pm(x) = x < 0 ? " - $(-x)" : " + $x"
-    return print(io, q[4], pm(q[1]), "im", pm(q[2]), "jm", pm(q[3]), "km")
+    print(io, q[4], pm(q[1]), "im", pm(q[2]), "jm", pm(q[3]), "km")
+    return
 end
 
 Random.rand(mt::AbstractRNG, ::Random.SamplerType{Quaternion}) = rand(mt, Quaternion{Float64})

@@ -170,23 +170,27 @@ function Base.show(io::IO, op::And)
     show(io, op.left)
     print(io, " & ")
     show(io, op.right)
-    return print(io, ")")
+    print(io, ")")
+    return
 end
 function Base.show(io::IO, op::Or)
     print(io, "(")
     show(io, op.left)
     print(io, " | ")
     show(io, op.right)
-    return print(io, ")")
+    print(io, ")")
+    return
 end
 function Base.show(io::IO, op::Not)
     print(io, "!")
-    return show(io, op.x)
+    show(io, op.x)
+    return
 end
 function Base.show(io::IO, op::Exclusively)
     print(io, "exclusively(")
     join(io, op.x, " & ")
-    return print(io, ")")
+    print(io, ")")
+    return
 end
 
 # Constructors

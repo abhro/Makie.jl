@@ -410,8 +410,8 @@ function parse_bezier_commands(svg)
     commands = PathCommand[]
     lastcomm = nothing
     function lastp()
-        return if isempty(commands)
-            Point2d(0, 0)
+        if isempty(commands)
+            return Point2d(0, 0)
         else
             c = commands[end]
             if c isa ClosePath
@@ -420,7 +420,7 @@ function parse_bezier_commands(svg)
                 if isnothing(backto)
                     error("No point to go back to")
                 end
-                r[backto].p
+                return r[backto].p
             elseif c isa EllipticalArc
                 let
                     ϕ = c.angle

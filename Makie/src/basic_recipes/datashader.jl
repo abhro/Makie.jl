@@ -894,10 +894,12 @@ function Base.size(p::Pyramid)
     return size(p.data[1])
 end
 function Base.show(io::IO, ::MIME"text/plain", p::Pyramid)
-    return show(io, p)
+    show(io, p)
+    return
 end
 function Base.show(io::IO, p::Pyramid)
-    return println(io, "Pyramid with levels: $(size.(p.data))")
+    println(io, "Pyramid with levels: $(size.(p.data))")
+    return
 end
 
 export Resampler

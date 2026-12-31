@@ -26,7 +26,8 @@ function Base.show(io::IO, ssao::SSAO)
     println(io, "SSAO:")
     println(io, "    radius: ", ssao.radius[])
     println(io, "    bias:   ", ssao.bias[])
-    return println(io, "    blur:   ", ssao.blur[])
+    println(io, "    blur:   ", ssao.blur[])
+    return
 end
 
 function SSAO(; radius = nothing, bias = nothing, blur = nothing)
@@ -208,7 +209,8 @@ get_scene(plot::AbstractPlot) = parent_scene(plot)
 _plural_s(x) = length(x) != 1 ? "s" : ""
 
 function Base.show(io::IO, scene::Scene)
-    return print(io, "Scene(", length(scene.children), " children, ", length(scene.plots), " plots)")
+    print(io, "Scene(", length(scene.children), " children, ", length(scene.plots), " plots)")
+    return
 end
 function Base.show(io::IO, ::MIME"text/plain", scene::Scene)
     println(io, "Scene ($(size(scene, 1))px, $(size(scene, 2))px):")
@@ -224,13 +226,14 @@ function Base.show(io::IO, ::MIME"text/plain", scene::Scene)
 
     print(io, "\n  $(length(scene.children)) Child Scene$(_plural_s(scene.children))")
 
-    return if length(scene.children) > 0
+    if length(scene.children) > 0
         print(io, ":")
         for (i, subscene) in enumerate(scene.children)
             print(io, "\n")
             print(io, "    $(i == length(scene.children) ? '└' : '├') Scene ($(size(subscene, 1))px, $(size(subscene, 2))px)")
         end
     end
+    return
 end
 
 function Scene(;
@@ -417,11 +420,12 @@ end
 Base.resize!(scene::Scene, x::Number, y::Number) = resize!(scene, (x, y))
 function Base.resize!(scene::Scene, rect::Rect2)
     viewport(scene)[] = rect
-    return if isroot(scene)
+    if isroot(scene)
         for screen in scene.current_screens
             resize!(screen, widths(rect)...)
         end
     end
+    return
 end
 
 # Just indexing into a scene gets you plot 1, plot 2 etc
@@ -663,7 +667,8 @@ function insertplots!(@nospecialize(screen::AbstractDisplay), scene::Scene)
     for elem in scene.plots
         insert!(screen, scene, elem)
     end
-    return foreach(child -> insertplots!(screen, child), scene.children)
+    foreach(child -> insertplots!(screen, child), scene.children)
+    return
 end
 
 update_cam!(x, bb::AbstractCamera, rect) = update_cam!(get_scene(x), bb, rect)

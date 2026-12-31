@@ -1,5 +1,6 @@
 function Base.show(io::IO, obj::RenderObject)
-    return print(io, "RenderObject(id = ", obj.id, ", visible = ", obj.visible, ")")
+    print(io, "RenderObject(id = ", obj.id, ", visible = ", obj.visible, ")")
+    return
 end
 
 Base.getindex(obj::RenderObject, symbol::Symbol) = obj.uniforms[symbol]
@@ -35,7 +36,7 @@ function (sp::StandardPrerender)()
     glDisable(GL_CULL_FACE)
     # glCullFace(GL_BACK)
 
-    return if sp.transparency[]
+    if sp.transparency[]
         # disable depth buffer writing
         glDepthMask(GL_FALSE)
 
@@ -58,6 +59,7 @@ function (sp::StandardPrerender)()
         glDepthMask(GL_TRUE)
         enabletransparency()
     end
+    return
 end
 
 struct StandardPostrender

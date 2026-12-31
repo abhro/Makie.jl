@@ -10,11 +10,13 @@ abstract type AbstractPattern{T} <: AbstractArray{T, 2} end
 
 # for print_array because we defined it as <: Base.AbstractArray
 function Base.show(io::IO, p::AbstractPattern)
-    return print(io, typeof(p), "()")
+    print(io, typeof(p), "()")
+    return
 end
 
 function Base.show(io::IO, ::MIME"text/plain", p::AbstractPattern)
-    return print(io, typeof(p), "()")
+    print(io, typeof(p), "()")
+    return
 end
 
 struct ImagePattern <: AbstractPattern{RGBAf}

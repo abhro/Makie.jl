@@ -141,7 +141,7 @@ function translate_to_makie!(st, pa)
     end
 
     # series color
-    return if st ∈ (:path, :path3d, :curves)
+    if st ∈ (:path, :path3d, :curves)
 
         if !isnothing(get(pa, :line_z, nothing))
             pa[:color] = pa[:line_z]
@@ -226,6 +226,7 @@ function translate_to_makie!(st, pa)
         # some default transformations
     end
 
+    return
 end
 
 ########################################

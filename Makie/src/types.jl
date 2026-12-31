@@ -397,7 +397,8 @@ function Base.show(io::IO, ::MIME"text/plain", t::Transformation)
     println(io, "        rotation = ", t.rotation[])
     println(io, "          origin = ", t.origin[])
     println(io, "           model = ", t.model[])
-    return println(io, "  transform_func = ", t.transform_func[])
+    println(io, "  transform_func = ", t.transform_func[])
+    return
 end
 
 struct ScalarOrVector{T}
@@ -409,13 +410,13 @@ Base.convert(::Type{<:ScalarOrVector}, x::T) where {T} = ScalarOrVector{T}(x)
 Base.convert(::Type{<:ScalarOrVector{T}}, x::ScalarOrVector{T}) where {T} = x
 Base.:(==)(a::ScalarOrVector, b::ScalarOrVector) = a.sv == b.sv
 function collect_vector(sv::ScalarOrVector, n::Int)
-    return if sv.sv isa Vector
+    if sv.sv isa Vector
         if length(sv.sv) != n
             error("Requested collected vector with $n elements, contained vector had $(length(sv.sv)) elements.")
         end
-        sv.sv
+        return sv.sv
     else
-        fill(sv.sv, n)
+        return fill(sv.sv, n)
     end
 end
 

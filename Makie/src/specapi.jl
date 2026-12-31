@@ -562,8 +562,8 @@ function Base.setproperty!(pl::PlotList, property::Symbol, value)
     if haskey(pl.attributes, property)
         return setproperty!(pl.attributes, property, value)
     end
-    return if length(pl.plots) == 1
-        setproperty!(pl.plots[1], property, value)
+    if length(pl.plots) == 1
+        return setproperty!(pl.plots[1], property, value)
     else
         error("Can't set property $property on PlotList with multiple plots.")
     end

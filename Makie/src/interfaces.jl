@@ -130,9 +130,10 @@ clip_planes_obs(parent::Scene) = parent.theme[:clip_planes]
 const PlotFunc = Type{<:AbstractPlot}
 
 function plot!(::Plot{F, Args}) where {F, Args}
-    return if !(F in atomic_functions)
+    if !(F in atomic_functions)
         error("No recipe for $(F) with args: $(Args)")
     end
+    return
 end
 
 

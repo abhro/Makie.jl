@@ -960,7 +960,8 @@ function Base.showerror(io::IO, err::InvalidAttributeError)
         println(io)
         print_columns(io, sort([string(a) for a in allowlist]); cols = displaysize(stderr)[2], rows_first = true)
     end
-    return println(io)
+    println(io)
+    return
 end
 
 function attribute_name_allowlist()

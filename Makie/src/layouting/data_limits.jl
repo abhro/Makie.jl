@@ -141,26 +141,29 @@ foreach_plot(f, s::Scene) = foreach_plot(f, s.plots)
 foreach_plot(f, list::AbstractVector) = foreach(f, list)
 
 function foreach_plot(f, plot::Plot)
-    return if isempty(plot.plots)
+    if isempty(plot.plots)
         f(plot)
     else
         foreach_plot(f, plot.plots)
     end
+    return
 end
 
 function for_each_atomic_plot(f, plot::Text)
     f(plot)
-    return f(plot.plots[1]) # linesegments for latex
+    f(plot.plots[1]) # linesegments for latex
+    return
 end
 
 function for_each_atomic_plot(f, plot::Plot)
-    return if is_atomic_plot(plot)
+    if is_atomic_plot(plot)
         f(plot)
     else
         for child in plot.plots
             for_each_atomic_plot(f, child)
         end
     end
+    return
 end
 
 function for_each_atomic_plot(f, scene::Scene)

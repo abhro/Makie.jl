@@ -99,7 +99,7 @@ module MakieDocsHelpers
             println(io)
         end
 
-        return println(
+        println(
             io, """
             <style module>
                 .container {
@@ -123,6 +123,7 @@ module MakieDocsHelpers
             </style>
             """
         )
+        return
     end
 end
 

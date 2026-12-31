@@ -575,9 +575,10 @@ function add_uv_mesh!(attr)
             diffuse = Vec3f(0), specular = Vec3f(0), shininess = 0.0f0, backlight = 0.0f0
         )
     end
-    return if !haskey(attr, :wgl_uv_transform)
+    if !haskey(attr, :wgl_uv_transform)
         Makie.add_constant!(attr, :wgl_uv_transform, Makie.uv_transform(:flip_y))
     end
+    return
 end
 
 function mesh_program(attr)

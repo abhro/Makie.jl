@@ -1,7 +1,8 @@
 function check_textsize_deprecation(@nospecialize(dictlike))
-    return if haskey(dictlike, :textsize)
+    if haskey(dictlike, :textsize)
         throw(ArgumentError("`textsize` has been renamed to `fontsize` in Makie v0.19. Please change all occurrences of `textsize` to `fontsize` or revert back to an earlier version."))
     end
+    return
 end
 
 # We sort out position vs string(-like) vs mixed arguments before convert_arguments,

@@ -55,7 +55,8 @@ end
 function Base.show(io::IO, shader::Shader)
     println(io, GLENUM(shader.typ).name, " shader: $(shader.name))")
     println(io, "source:")
-    return print_with_lines(io, String(shader.source))
+    print_with_lines(io, String(shader.source))
+    return
 end
 
 mutable struct GLProgram
@@ -297,7 +298,8 @@ function Base.show(io::IO, ::MIME"text/plain", vao::GLVertexArray)
     println(io, "GLVertexArray $(vao.id):")
     print(io, "buffers: ")
     show(io, MIME("text/plain"), vao.buffers)
-    return _print_indices(io, vao.indices)
+    _print_indices(io, vao.indices)
+    return
 end
 _print_indices(io::IO, n::Integer) = print(io, "\nindices: ", Int64(n))
 _print_indices(io::IO, is::AbstractVector{<:Integer}) = print(io, "\nindices: ", Int64.(is))
@@ -478,16 +480,18 @@ function clean_up_observables(x::GLVertexArray)
     for (_, buffer) in x.buffers
         clean_up_observables(buffer)
     end
-    return if x.indices isa GPUArray
+    if x.indices isa GPUArray
         clean_up_observables(x.indices)
     end
+    return
 end
 
 function clean_up_observables(x::T) where {T}
-    return if hasfield(T, :observers)
+    if hasfield(T, :observers)
         foreach(off, x.observers)
         empty!(x.observers)
     end
+    return
 end
 
 unsafe_free(x::GLProgram) = glDeleteProgram(x.id)

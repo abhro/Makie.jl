@@ -332,7 +332,7 @@ function barplot_labels(
     else
         bar_labels
     end
-    return if computed_labels isa AbstractVector
+    if computed_labels isa AbstractVector
         if length(computed_labels) == length(xpositions)
             attributes = text_attributes(
                 ypositions, in_y_direction, flip_labels_at, color_over_background,
@@ -363,6 +363,7 @@ function barplot_labels(
     else
         error("Unsupported label type: $(typeof(computed_labels)). Use: :x, :y, or a vector of values that can be converted to strings.")
     end
+    return
 end
 
 function Makie.plot!(p::BarPlot)
@@ -454,7 +455,8 @@ function Makie.plot!(p::BarPlot)
         highclip = p.highclip, lowclip = p.lowclip, nan_color = p.nan_color, alpha = p.alpha,
     )
 
-    return if !isnothing(p.bar_labels[])
+    if !isnothing(p.bar_labels[])
         text!(p, labels; align = label_aligns, offset = label_offsets, color = label_colors, font = p.label_font, fontsize = p.label_size, rotation = p.label_rotation)
     end
+    return
 end

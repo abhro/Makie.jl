@@ -29,7 +29,7 @@ function code_to_keyboard(code::String)
     button = replace(button, r"(.*)left" => s"left_\1")
     button = replace(button, r"(.*)right" => s"right_\1")
     sym = Symbol(button)
-    return if isdefined(Keyboard, sym)
+    if isdefined(Keyboard, sym)
         return getfield(Keyboard, sym)
     elseif sym === :backquote
         return Keyboard.grave_accent

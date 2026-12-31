@@ -233,26 +233,27 @@ Creates a texture from an Image
 Base.show(io::IO, t::Texture) = show(IOContext(io), MIME"text/plain"(), t)
 
 function Base.show(io::IOContext, mime::MIME"text/plain", t::Texture{T, D}) where {T, D}
-    return if get(io, :compact, false)
+    if get(io, :compact, false)
         println(io, "Texture$(D)D, ID: $(t.id), Size: $(size(t))")
     else
         show(io.io, mime, t)
     end
+    return
 end
 
 function Base.show(io::IO, ::MIME"text/plain", t::Texture{T, D}) where {T, D}
+    dims = reduce(size(t), init = "Dimensions: ") do v0, v1
+        v0 * "x" * string(v1)
+    end
     println(io, "Texture$(D)D: ")
     println(io, "                  ID: ", t.id)
-    println(
-        io, "                Size: ", reduce(size(t), init = "Dimensions: ") do v0, v1
-            v0 * "x" * string(v1)
-        end
-    )
+    println(io, "                Size: ", dims)
     println(io, "    Julia pixel type: ", T)
     println(io, "   OpenGL pixel type: ", GLENUM(t.pixeltype).name)
     println(io, "              Format: ", GLENUM(t.format).name)
     println(io, "     Internal format: ", GLENUM(t.internalformat).name)
-    return println(io, "          Parameters: ", t.parameters)
+    println(io, "          Parameters: ", t.parameters)
+    return
 end
 
 # GPUArray interface:

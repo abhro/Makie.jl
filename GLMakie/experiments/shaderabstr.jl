@@ -65,7 +65,7 @@ function getter_function(io::IO, ::Fragment, sampler::Sampler, name::Symbol)
     index_t = type_string(context, sampler.values)
     sampler_t = type_string(context, sampler.colors)
 
-    return println(
+    println(
         io, """
         in $(value_t) fragment_$(name)_index;
         uniform $(sampler_t) $(name)_texture;
@@ -75,11 +75,12 @@ function getter_function(io::IO, ::Fragment, sampler::Sampler, name::Symbol)
         }
         """
     )
+    return
 end
 
 function getter_function(io::IO, ::Vertex, sampler::Sampler, name::Symbol)
     index_t = type_string(context, sampler.values)
-    return println(
+    println(
         io, """
         in $(index_t) $(name)_index;
         out $(index_t) fragment_$(name)_index;
@@ -91,11 +92,12 @@ function getter_function(io::IO, ::Vertex, sampler::Sampler, name::Symbol)
         }
         """
     )
+    return
 end
 
 function getter_function(io::IO, ::Fragment, ::AbstractVector{T}, name) where {T}
     t_str = type_string(context, T)
-    return println(
+    println(
         io, """
         in $(t_str) fragment_$(name);
         $(t_str) get_$(name)(){
@@ -103,11 +105,12 @@ function getter_function(io::IO, ::Fragment, ::AbstractVector{T}, name) where {T
         }
         """
     )
+    return
 end
 
 function getter_function(io::IO, ::Vertex, ::AbstractVector{T}, name) where {T}
     t_str = type_string(context, T)
-    return println(
+    println(
         io, """
         in $(t_str) $(name);
         out $(t_str) fragment_$(name);
@@ -118,6 +121,7 @@ function getter_function(io::IO, ::Vertex, ::AbstractVector{T}, name) where {T}
         }
         """
     )
+    return
 end
 
 texsampler = Makie.sampler(rand(RGBf, 4, 4), uv)

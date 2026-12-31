@@ -979,13 +979,14 @@ function check_boxed_values(f)
     names = propertynames(f)
     name_values = map(x -> x => getfield(f, x), names)
     boxed = filter(p -> p[2] isa Core.Box, name_values)
-    return if !isempty(boxed)
+    if !isempty(boxed)
         boxed_str = map(boxed) do (k, v)
             box = isdefined(v, :contents) ? typeof(v.contents) : "#undef"
             return "$(k)::Core.Box($(box))"
         end
         error("Cannot register computation: Callback function cannot use boxed values: $(first(methods(f))), $(join(boxed_str, ",")). This might be caused by a variable of the same name existing inside and outside a `do ... end` block.")
     end
+    return
 end
 
 macro ifelse_enabled(enabled_expr, disabled_expr = :())
@@ -1328,7 +1329,8 @@ function validate_deletion(edge::ComputeEdge, force::Bool, recursive::Bool)
     if !(recursive || isempty(edge.dependents))
         error("Cannot delete node because it has children. Set `recursive = true` to also delete its children.")
     end
-    return foreach(e -> validate_deletion(e, force, recursive), edge.dependents)
+    foreach(e -> validate_deletion(e, force, recursive), edge.dependents)
+    return
 end
 
 function validate_deletion(edge::Input, force::Bool, recursive::Bool)
@@ -1336,7 +1338,8 @@ function validate_deletion(edge::Input, force::Bool, recursive::Bool)
     if !(recursive || isempty(edge.dependents))
         error("Cannot delete node because it has children. Set `recursive = true` to also delete its children.")
     end
-    return foreach(e -> validate_deletion(e, force, recursive), edge.dependents)
+    foreach(e -> validate_deletion(e, force, recursive), edge.dependents)
+    return
 end
 
 function _delete!(attr::ComputeGraph, edge::AbstractEdge, force::Bool, recursive::Bool)

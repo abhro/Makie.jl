@@ -30,7 +30,8 @@ function uniform_name_type(p::GLProgram, location)
     size = Ref{GLint}(0)
     type = Ref{GLenum}()
     glGetActiveUniform(p.id, location, bufSize, buflen, size, type, name)
-    return println(String(name), " ", buflen[], " ", size[], " ", GLENUM(type[]).name)
+    println(String(name), " ", buflen[], " ", size[], " ", GLENUM(type[]).name)
+    return
 end
 
 # display the values for uniforms in the default block
@@ -38,7 +39,8 @@ function getUniformInfo(p::GLProgram, uniName::Symbol)
     # is it a program ?
     @show program = p.id
     @show loc = glGetUniformLocation(program, uniName)
-    return @show name, typ, uniform_size = glGetActiveUniform(program, loc)
+    @show name, typ, uniform_size = glGetActiveUniform(program, loc)
+    return
 end
 
 
@@ -58,7 +60,8 @@ function getUniformInBlockInfo(p::GLProgram, blockName, uniName)
     @show uniOffset = glGetActiveUniformsiv(program, uniIndex, GL_UNIFORM_OFFSET)
     @show uniSize = glGetActiveUniformsiv(program, uniIndex, GL_UNIFORM_SIZE)
     @show uniArrayStride = glGetActiveUniformsiv(program, uniIndex, GL_UNIFORM_ARRAY_STRIDE)
-    return @show uniMatStride = glGetActiveUniformsiv(program, uniIndex, GL_UNIFORM_MATRIX_STRIDE)
+    @show uniMatStride = glGetActiveUniformsiv(program, uniIndex, GL_UNIFORM_MATRIX_STRIDE)
+    return
 end
 
 
@@ -97,13 +100,15 @@ function getProgramInfo(p::GLProgram)
     @show info = glGetProgramiv(program, GL_ACTIVE_UNIFORM_BLOCKS)
     @show info = glGetProgramiv(program, GL_ACTIVE_ATOMIC_COUNTER_BUFFERS)
     @show info = glGetProgramiv(program, GL_TRANSFORM_FEEDBACK_BUFFER_MODE)
-    return @show info = glGetProgramiv(program, GL_TRANSFORM_FEEDBACK_VARYINGS)
+    @show info = glGetProgramiv(program, GL_TRANSFORM_FEEDBACK_VARYINGS)
+    return
 end
 
 const FAILED_FREE_COUNTER = Threads.Atomic{Int}(0)
 function verify_free(obj::T, name = T) where {T}
-    return if obj.id != 0
+    if obj.id != 0
         FAILED_FREE_COUNTER[] += 1
         Core.println(Core.stderr, "Error: $name with id $(obj.id) has not been freed.")
     end
+    return
 end

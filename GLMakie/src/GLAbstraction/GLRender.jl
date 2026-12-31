@@ -99,12 +99,13 @@ function render(renderobject::RenderObject, vertexarray = renderobject.vertexarr
 end
 
 function vao_boundscheck(target::Integer, current::Integer, vao)
-    return if target <= current # assuming 0-based OpenGL indices
+    if target <= current # assuming 0-based OpenGL indices
         msg = IOBuffer()
         print(msg, "BoundsError: OpenGL vertex index $current exceeds the number of vertices $target.\n Occurred with ")
         show(msg, MIME"text/plain"(), vao)
         error(String(take!(msg)))
     end
+    return
 end
 
 # multiple index ranges

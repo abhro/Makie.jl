@@ -24,7 +24,7 @@ get_figure(::Any) = nothing
 
 
 function _validate_nt_like_keyword(@nospecialize(kw), name)
-    return if !(kw isa NamedTuple || kw isa AbstractDict{Symbol} || kw isa Attributes)
+    if !(kw isa NamedTuple || kw isa AbstractDict{Symbol} || kw isa Attributes)
         throw(
             ArgumentError(
                 """
@@ -35,12 +35,14 @@ function _validate_nt_like_keyword(@nospecialize(kw), name)
             )
         )
     end
+    return
 end
 
 function _disallow_keyword(kw, attributes)
-    return if haskey(attributes, kw)
+    if haskey(attributes, kw)
         throw(ArgumentError("You cannot pass `$kw` as a keyword argument to this plotting function. Note that `axis` can only be passed to non-mutating plotting functions (not ending with a `!`) that implicitly create an axis, and `figure` only to those that implicitly create a `Figure`."))
     end
+    return
 end
 
 # Axis type picking dispatch function

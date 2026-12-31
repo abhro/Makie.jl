@@ -1624,7 +1624,7 @@ end
 
 function categorical_colors(cs::Union{String, Symbol}, categories::Integer, cycle = false)
     cs_string = string(cs)
-    return if cs_string in all_gradient_names
+    if cs_string in all_gradient_names
         if haskey(ColorBrewer.colorSchemes, cs_string)
             return to_colormap(ColorBrewer.palette(cs_string, categories))
         else
@@ -1639,6 +1639,7 @@ function categorical_colors(cs::Union{String, Symbol}, categories::Integer, cycl
             """
         )
     end
+    return
 end
 
 """
@@ -1673,7 +1674,7 @@ For now, we support gradients from `PlotUtils` natively.
 """
 function to_colormap(cs::Union{String, Symbol})::Vector{RGBAf}
     cs_string = string(cs)
-    return if cs_string in all_gradient_names
+    if cs_string in all_gradient_names
         if cs_string in colorbrewer_8color_names # special handling for 8 color only
             return to_colormap(ColorBrewer.palette(cs_string, 8))
         else
@@ -1689,6 +1690,7 @@ function to_colormap(cs::Union{String, Symbol})::Vector{RGBAf}
             """
         )
     end
+    return
 end
 
 # Handle inbuilt PlotUtils types

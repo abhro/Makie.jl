@@ -13,7 +13,8 @@ Base.:(==)(a::RichText, b::RichText) = a.type == b.type && a.children == b.child
 Base.hash(a::RichText, b::UInt) = hash(a.type, hash(a.children, hash(a.attributes, b)))
 
 function Base.print(io::IO, r::RichText)
-    return foreach(child -> print(io, child), r.children)
+    foreach(child -> print(io, child), r.children)
+    return
 end
 
 function Base.String(r::RichText)
@@ -21,7 +22,8 @@ function Base.String(r::RichText)
 end
 
 function Base.show(io::IO, ::MIME"text/plain", r::RichText)
-    return print(io, "RichText: \"$(String(r))\"")
+    print(io, "RichText: \"$(String(r))\"")
+    return
 end
 
 """

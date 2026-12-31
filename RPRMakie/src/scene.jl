@@ -28,7 +28,7 @@ function to_rpr_object(context, matsys, scene, plot)
 end
 
 function insert_plots!(context, matsys, scene, mscene::Makie.Scene, @nospecialize(plot::Plot))
-    return if isempty(plot.plots) # if no plots inserted, this truly is an atomic
+    if isempty(plot.plots) # if no plots inserted, this truly is an atomic
         object = to_rpr_object(context, matsys, mscene, plot)
         if !isnothing(object)
             if object isa AbstractVector
@@ -42,6 +42,7 @@ function insert_plots!(context, matsys, scene, mscene::Makie.Scene, @nospecializ
             insert_plots!(context, matsys, scene, mscene, plot)
         end
     end
+    return
 end
 
 to_rpr_light(ctx, rpr_scene, light, scene) = to_rpr_light(ctx, rpr_scene, light)

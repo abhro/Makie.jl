@@ -1,9 +1,10 @@
 function Base.show(io::IO, computed::Computed)
-    return if isdefined(computed, :value) && isassigned(computed.value)
+    if isdefined(computed, :value) && isassigned(computed.value)
         print(IOContext(io, :limit => true), "Computed(:", computed.name, ", ", computed.value[], ")")
     else
         print(io, "Computed(:", computed.name, ", #undef)")
     end
+    return
 end
 
 function Base.show(io::IO, ::MIME"text/plain", computed::Computed)
@@ -21,7 +22,8 @@ function Base.show(io::IO, ::MIME"text/plain", computed::Computed)
     v = isdefined(computed, :value) && isassigned(computed.value) ? computed.value[] : "#undef"
     print(io, "  value = ")
     print(IOContext(io, :limit => true), v)
-    return print(io, "\n  dirty = ", isdirty(computed))
+    print(io, "\n  dirty = ", isdirty(computed))
+    return
 end
 
 
@@ -119,13 +121,14 @@ function Base.show(io::IO, edge::ComputeEdge)
     N1 = length(edge.inputs)
     N2 = length(edge.outputs)
     N3 = length(edge.dependents)
-    return print(
+    print(
         io, "ComputeEdge(",
         edge_callback_name(edge.callback), ", ",
         N1, " input$(N1 == 1 ? "" : 's'), ",
         N2, " output$(N2 == 1 ? "" : 's'), ",
         N3, " dependent$(N3 == 1 ? "" : 's'))"
     )
+    return
 end
 
 function Base.show(io::IO, ::MIME"text/plain", edge::ComputeEdge)
@@ -166,7 +169,8 @@ end
 
 
 function Base.show(io::IO, input::Input)
-    return print(io, "Input(:", input.name, ", ", input.value, ")")
+    print(io, "Input(:", input.name, ", ", input.value, ")")
+    return
 end
 
 function Base.show(io::IO, ::MIME"text/plain", input::Input)
@@ -225,12 +229,13 @@ function Base.show(io::IO, graph::ComputeGraph)
     N1 = length(graph.inputs)
     N2 = length(graph.outputs)
     N3 = count_edges(graph)
-    return print(
+    print(
         io, "ComputeGraph(",
         N1, " input$(N1 == 1 ? "" : 's'), ",
         N2, " output$(N2 == 1 ? "" : 's'), ",
         N3, " edge$(N3 == 1 ? "" : 's'))"
     )
+    return
 end
 
 function Base.show(io::IO, ::MIME"text/plain", graph::ComputeGraph)
@@ -346,7 +351,9 @@ function print_root_inputs(io::IO, edge::ComputeEdge)
     for input in edge.inputs
         trace_inputs!(input, root_inputs)
     end
-    return println(io, "Triggered by update of:\n  ", join(values(root_inputs), ", ", " or "))
+    println(io, "Triggered by update of:")
+    println(io, "  ", join(values(root_inputs), ", ", " or "))
+    return
 end
 function trace_inputs!(edge::ComputeEdge, root_inputs)
     foreach(c -> trace_inputs!(c, root_inputs), edge.inputs)
@@ -382,10 +389,12 @@ Traces and prints all recursive inputs to a node.
 show_inputs(node::Computed) = show_inputs(stdout, node)
 function show_inputs(io::IO, node::Computed, tab = 0)
     println(io, "    "^tab, node)
-    return show_inputs(io, node.parent, tab + 1)
+    show_inputs(io, node.parent, tab + 1)
+    return
 end
 function show_inputs(io::IO, node::Input, tab = 0)
-    return println(io, "    "^tab, node)
+    println(io, "    "^tab, node)
+    return
 end
 function show_inputs(io::IO, edge::ComputeEdge, tab = 0)
     for node in edge.inputs

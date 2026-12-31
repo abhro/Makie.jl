@@ -188,7 +188,8 @@ function update_dim_conversion!(conversions::DimConversions, dim, value)
         return
     end
     c = dim_conversion_from_args(value)
-    return conversions[dim] = c
+    conversions[dim] = c
+    return
 end
 
 function try_dim_convert(P::Type{<:Plot}, PTrait::ConversionTrait, user_attributes, args_obs::Tuple, deregister)

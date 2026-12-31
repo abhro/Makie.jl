@@ -21,7 +21,8 @@ function Base.show(io::IO, camera::Camera)
     println(io, "  projectionview: ", camera.projectionview[])
     println(io, "  resolution: ", camera.resolution[])
     println(io, "  eyeposition: ", camera.eyeposition[])
-    return println(io, "  view direction: ", camera.view_direction[])
+    println(io, "  view direction: ", camera.view_direction[])
+    return
 end
 
 function disconnect!(c::Camera)

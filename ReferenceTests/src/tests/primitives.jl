@@ -595,13 +595,14 @@ end
 function plot_test!(scene, xoffset, yoffset, inner, reverse = true, marker = create_marker)
     bpath = marker(inner)
     p = [Point2f(xoffset, yoffset) .+ 150]
-    return if reverse
+    if reverse
         scatter!(scene, p, marker = bpath, markersize = 280, color = :black)
         scatter!(scene, p, marker = Rect, markersize = 280, color = :red)
     else
         scatter!(scene, p, marker = Rect, markersize = 280, color = :red)
         scatter!(scene, p, marker = bpath, markersize = 280, color = :black)
     end
+    return
 end
 
 function plot_row!(scene, yoffset, reverse)
@@ -609,7 +610,8 @@ function plot_row!(scene, yoffset, reverse)
     plot_test!(scene, 0, yoffset + 0, 0.4, reverse)
     plot_test!(scene, 300, yoffset + 0, 0.3, reverse)
     plot_test!(scene, 600, yoffset + 0, 0.4, reverse, create_rect)
-    return plot_test!(scene, 900, yoffset + 0, 0.3, reverse, create_rect)
+    plot_test!(scene, 900, yoffset + 0, 0.3, reverse, create_rect)
+    return
 end
 
 function draw_marker_test!(scene, marker, center; markersize = 300)

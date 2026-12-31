@@ -117,8 +117,8 @@ function toglsltype_string(x::T) where {T <: Union{Real, Mat, StaticVector, Quat
 end
 #Handle GLSL structs, which need to be addressed via single fields
 function toglsltype_string(x::T) where {T}
-    return if isa_gl_struct(x)
-        string("uniform ", T.name.name)
+    if isa_gl_struct(x)
+        return string("uniform ", T.name.name)
     else
         error("can't splice $T into an OpenGL shader. Make sure all fields are of a concrete type and isbits(FieldType)-->true\n\n$x")
     end

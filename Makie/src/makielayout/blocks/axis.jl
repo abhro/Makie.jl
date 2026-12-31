@@ -852,7 +852,7 @@ function update_linked_limits!(block_limit_linking, xaxislinks, yaxislinks, tlim
 
     # only change linked axis if not prohibited from doing so because
     # we're currently being updated by another axis' link
-    return if !block_limit_linking[]
+    if !block_limit_linking[]
 
         bothlinks = intersect(xaxislinks, yaxislinks)
         xlinks = setdiff(xaxislinks, yaxislinks)
@@ -889,6 +889,7 @@ function update_linked_limits!(block_limit_linking, xaxislinks, yaxislinks, tlim
             end
         end
     end
+    return
 end
 
 """
